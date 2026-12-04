@@ -1,0 +1,53 @@
+{
+  "operationId": "fb495474-aedb-48dc-b0de-0a6a87f9762d",
+  "displayName": "Paint_Booth_TwinPaintBooth1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "124177487595598",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "BoothTempAvg",
+        "EntityTypePropertyName": "BoothTempAvg"
+      },
+      {
+        "SourceColumn": "BoothHumidityAvg",
+        "EntityTypePropertyName": "BoothHumidityAvg"
+      },
+      {
+        "SourceColumn": "BoothHumidityMax",
+        "EntityTypePropertyName": "BoothHumidityMax"
+      },
+      {
+        "SourceColumn": "AirflowVelocityAvg",
+        "EntityTypePropertyName": "AirflowVelocityAvg"
+      },
+      {
+        "SourceColumn": "DownDraftPressureAvg",
+        "EntityTypePropertyName": "DownDraftPressureAvg"
+      },
+      {
+        "SourceColumn": "PaintFlowRateAvg",
+        "EntityTypePropertyName": "PaintFlowRateAvg"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinPaintBooth1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

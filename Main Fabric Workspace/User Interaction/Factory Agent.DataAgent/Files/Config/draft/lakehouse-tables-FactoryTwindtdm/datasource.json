@@ -1,0 +1,3927 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "7746ed88-f6e2-ae73-4d85-3ba106e5a3a6",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "FactoryTwindtdm",
+  "type": "lakehouse_tables",
+  "userDescription": "All views are in schema dom. 1-minute history, not real time.\r\n- <Type>_property: one row per entity. <Type>_timeseries: one row per entity per minute. Join on EntityInstanceUID. Time column: [Timestamp] (UTC). Always filter it.\r\n- Join on AssetId, Area, Line, NodeId or DisplayName. Use relationships only if no column is shared. Never return UIDs.\r\n- Over a period: AVG of Avg columns, MIN of Min, MAX of Max. Counters (StrokeCount, TipDressCount, GoodCount, RejectCount, RunHours, EnergyKWh): MAX minus MIN.\r\n- UtilitySupply_property: SupplierAssetId = utility AssetId, SuppliedAreaId = Area_property.NodeId.\r\n- DisplayName is the VIN on Vehicle_property and VehiclePassage_property. Join them on it.\r\n- Vehicle and passage times are UTC text: FirstSeenTsText, CompletedTsText, EnterTsText, ExitTsText. Use CAST(col AS datetime2). FirstSeenTs, CompletedTs, EnterTs and ExitTs are empty: never use them.\r\n- Passage conditions: join the asset _timeseries where [Timestamp] is between EnterTsText and ExitTsText.",
+  "metadata": null,
+  "elements": [
+    {
+      "id": "208f93da-98e7-4adb-b0f2-4327ae05ba2d",
+      "is_selected": false,
+      "display_name": "Schemas",
+      "type": "schema_grouping",
+      "description": null,
+      "children": [
+        {
+          "id": "bde0527a-9c47-4592-b9f6-fd3ed6780e10",
+          "is_selected": false,
+          "display_name": "dbo",
+          "type": "lakehouse_tables.schema",
+          "description": null,
+          "children": [
+            {
+              "id": "22c0f544-8780-483e-a405-4db6185a0683",
+              "is_selected": false,
+              "display_name": "Tables",
+              "type": "table_grouping",
+              "description": null,
+              "children": [
+                {
+                  "id": "4931d6f9-c810-4b94-99cf-bf8523a4e8fc",
+                  "is_selected": false,
+                  "display_name": "biginttimeseriesvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "a35b311a-2031-4085-b2f6-209b369cdeba",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2123561e-f2ce-4f5c-b362-2a7482dc5970",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "81eb9b7e-b1a1-4f56-ac6b-175f82a63ee7",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "922eb83b-4131-49f2-a4fe-457dedc64cbc",
+                      "is_selected": true,
+                      "display_name": "PreciseTimestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b546ff01-48af-474e-b771-b416812ebe99",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b9a2b5d4-bc7b-4431-b18a-438b7d51ce24",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d131f6d1-bed0-460c-a89a-89a33af397f8",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "6660a5ff-3d42-42ad-9741-ac089105ca88",
+                  "is_selected": false,
+                  "display_name": "stringpropertyvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "fe8db62f-6eb3-4364-a243-0f8033e7b4ec",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "155be62e-ded7-4908-9c78-7061abce05ee",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "356f7943-82b4-4b7f-845a-5687563eac4f",
+                      "is_selected": true,
+                      "display_name": "PropertyDescriptorId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b1246791-64a4-4539-9c60-045399d09b70",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ba815720-cc1d-41de-9285-40d53d2d9c84",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3b840a22-9392-473a-9d28-5a1726e65e50",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "73830b66-e972-4e4d-8d71-abcc65b7f988",
+                  "is_selected": false,
+                  "display_name": "valuetype",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "f0b24455-73fb-4525-b7f1-12b0b63fae66",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9a83f693-7a61-4b61-a7e0-6f75c92dcc0a",
+                      "is_selected": true,
+                      "display_name": "ValueType",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "aa6e9c7c-01b3-46d9-b1dd-7cc313e03c0a",
+                  "is_selected": false,
+                  "display_name": "timeseriespropertydescriptor",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "1ce85485-37de-48e4-808b-8f85cdf4f76c",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c364883e-a96e-42c5-85c7-11ed035ae864",
+                      "is_selected": true,
+                      "display_name": "EntityTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "74ba73ee-e897-4c6f-91ea-d875e154cc26",
+                      "is_selected": true,
+                      "display_name": "Name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "23220c04-a7aa-4721-aee0-9691a94b7323",
+                      "is_selected": true,
+                      "display_name": "ValueTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "11fab850-1561-4b95-807c-63aec76772e0",
+                      "is_selected": true,
+                      "display_name": "UnitOfMeasureId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3b2d2343-e214-407a-90f7-142922475c2d",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "069c407a-c9d7-48f7-9692-3c6ad443a05f",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "28f03fe0-2825-4292-832a-7257e37914b4",
+                  "is_selected": false,
+                  "display_name": "boolpropertyvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "dda59e37-8f0a-49b0-a867-53b964185bfd",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "90c1ecbb-259f-4aa5-b382-31bace872a90",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5e8f2002-dac0-4c81-8d8e-f92be4fc3e5b",
+                      "is_selected": true,
+                      "display_name": "PropertyDescriptorId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fc4924f2-7ff9-4cd9-8c73-9bab870c9349",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9a6ba945-d7b2-4983-8120-9154441472c1",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9ae6f865-db96-4366-bd17-b392eea9dfe8",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "07195dfa-7e98-4004-8464-82c710fab353",
+                  "is_selected": false,
+                  "display_name": "relationshiptype",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "aec9b9cd-8e6f-497d-9e33-021b052bd663",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8fbac230-7aeb-4039-8ed6-9dc022ad3cac",
+                      "is_selected": true,
+                      "display_name": "OntologyId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "276dddc1-ca2e-4fe5-9572-7c40bac1db29",
+                      "is_selected": true,
+                      "display_name": "Name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "fe98fbea-d0f2-4144-a332-ce54a5633027",
+                  "is_selected": false,
+                  "display_name": "floattimeseriesvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "c5eb1abd-14a8-4243-8d6d-07729dd5bad9",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "14358378-d675-4a44-90e8-f5b5455f4443",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "acf383cd-6ef5-44e9-bbc1-1a803274123e",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "real",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9831a973-58f0-41e3-a663-118d69da97c9",
+                      "is_selected": true,
+                      "display_name": "PreciseTimestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "dc373eb0-2e31-497c-872a-590ed31c681c",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "21894733-cee8-48bd-bb6d-7be38c322fb7",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "7000c30f-35a5-4863-b0a8-8138da210d19",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "9e26a1b1-b2e0-4c01-8b15-4883f57e8f6b",
+                  "is_selected": false,
+                  "display_name": "entityinstance",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "6b6a77f5-654c-45d8-ac1a-bcb9f0b79f1e",
+                      "is_selected": true,
+                      "display_name": "Id1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "1b31ee71-526d-4005-aef2-cb2ac232f8d2",
+                      "is_selected": true,
+                      "display_name": "Id2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "11ef0e2a-55a2-44fb-9f49-8ff02073e9af",
+                      "is_selected": true,
+                      "display_name": "EntityTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f5225e5d-0758-45c8-a14d-6e61b8ffc615",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceDisplayId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c98a4e18-c56e-4a3f-80fb-7a1fbaabfb52",
+                  "is_selected": false,
+                  "display_name": "datetimetimeseriesvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "12edda85-2eb4-44e0-8b56-d9108d944ad3",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "950755e4-06a5-4248-8a3b-7bf5a8a3cd7c",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "74423999-54f8-4c88-951c-7637ae5a4739",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "27d854c2-64aa-4b28-91c2-04eb56cb53b7",
+                      "is_selected": true,
+                      "display_name": "PreciseTimestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "24337603-4010-4c11-b9e9-8eed9f95f77c",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d256aba8-9f70-4cdc-8067-6baf64eeb247",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5769464c-40b3-4e10-a4b6-5ae3c6b4d75c",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "f431761c-7751-4771-a38e-7d876e8cc28d",
+                  "is_selected": false,
+                  "display_name": "propertydescriptor",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "a6ec5e48-8e88-42c7-bcf7-b5795b64ce80",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "206ef323-810c-46d3-88d4-f56ee403601b",
+                      "is_selected": true,
+                      "display_name": "EntityTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "72395aca-aeda-4e3a-801e-586f69820162",
+                      "is_selected": true,
+                      "display_name": "Name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "059e9760-39f9-4a20-ab87-65dcc236d78a",
+                      "is_selected": true,
+                      "display_name": "ValueTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d5653dcd-457c-4c28-adc2-0015d396c68d",
+                      "is_selected": true,
+                      "display_name": "UnitOfMeasureId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8c9f312c-2c25-4b03-9d08-1219e1b212b9",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0e2ed82e-458d-471e-9ab4-e9f9b0616158",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "886e93b7-90de-4e91-b9ea-241d06f26fe1",
+                  "is_selected": false,
+                  "display_name": "entitytyperelationship",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "d5adbcaf-d821-4f53-985b-9c19ed6b292d",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b70be26b-c68b-42b3-be01-0e6664e1da3e",
+                      "is_selected": true,
+                      "display_name": "RelationshipTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fe972093-bc0f-4729-8e2c-5e901d002f67",
+                      "is_selected": true,
+                      "display_name": "Name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "62837da1-ca80-479e-907d-c270cde5c1ac",
+                      "is_selected": true,
+                      "display_name": "FirstEntityTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b39cf40e-0474-4976-b211-f0ee3e62d53b",
+                      "is_selected": true,
+                      "display_name": "AllowsMultipleSourceInstances",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9ce13181-77db-4a24-8a49-b538d6f6efcd",
+                      "is_selected": true,
+                      "display_name": "SecondEntityTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6a0021df-f7af-4586-9faa-d3169db605e7",
+                      "is_selected": true,
+                      "display_name": "AllowsMultipleTargetInstances",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9721b0ba-1139-4fca-88fd-96e4f76837ff",
+                      "is_selected": true,
+                      "display_name": "Inactive",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "c412dcae-283a-471f-9cfc-7bed06c00456",
+                  "is_selected": false,
+                  "display_name": "booltimeseriesvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "01289286-45eb-4976-be39-ff9417297e31",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a99917be-ed8f-4c05-a7e7-c7e1e15d58f4",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f615cdc1-4a50-435c-86a0-e058a51b507e",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5105bad8-e80a-4b57-ab82-3d366bdea21d",
+                      "is_selected": true,
+                      "display_name": "PreciseTimestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5f75f5d8-9ef7-47ae-8e1a-f5d3233280c3",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d811287d-cae3-4a1b-aebb-a1d06b641e40",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "88e27f2b-9d1b-4878-935d-eb8f6ac0accd",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "8e0cebc5-a23a-4996-b448-b46dbec196ce",
+                  "is_selected": false,
+                  "display_name": "stringtimeseriesvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "94e16240-9a99-43d5-a806-446b9fba6f7d",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c14d36d8-ed49-4870-bbaf-52428caa4f83",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "051b0e95-3858-4f61-bf90-700d698a8ce6",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f5ea68f1-e300-4943-b0d1-57795162cb49",
+                      "is_selected": true,
+                      "display_name": "PreciseTimestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "10e8d5c3-84e7-4259-8268-f4646061c312",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2f873aa2-fc22-4473-b5ba-e5a4e43d598f",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fd7c5ff2-fc54-467e-804b-154147da948a",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "14c557c4-78da-46ed-ac20-556cf5e6091c",
+                  "is_selected": false,
+                  "display_name": "unitofmeasure",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "854da6ad-df7e-486b-93e7-90c2531eefdf",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "bb0a516d-def7-4aae-8fbc-fbc9f1ad1b77",
+                      "is_selected": true,
+                      "display_name": "UnitOfMeasureFamilyId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "65f7882b-c3d2-49d0-b202-fae66ec248c1",
+                      "is_selected": true,
+                      "display_name": "UnitOfMeasure",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "049aaa25-33ca-483a-b917-810187568609",
+                      "is_selected": true,
+                      "display_name": "Abbreviation",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "9c613c77-ba8e-43dd-b3e1-c5a0030d3b57",
+                  "is_selected": false,
+                  "display_name": "timeseriesinstancedescriptor",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "a78bb5ff-d319-4545-b0bf-69f68aa730db",
+                      "is_selected": true,
+                      "display_name": "Id1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "4adc5d35-cdbb-4556-9227-6a5fa1f4993b",
+                      "is_selected": true,
+                      "display_name": "Id2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b7d0e6fe-9575-489c-ae53-f5dd48514532",
+                      "is_selected": true,
+                      "display_name": "TimeseriesPropertyDescriptorId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0060ac86-69df-46be-a511-9c1c23938320",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d27cf25c-38dc-4f69-b42a-6bb3c67d07f1",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "389290a1-85a3-4efe-af3b-8f00e5a0a264",
+                  "is_selected": false,
+                  "display_name": "unitofmeasurefamily",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "40d68acf-6674-48f9-a574-6b9f6471e2e9",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "smallint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "dc63ff75-09bf-4e3e-9bb8-15e9d076d1dd",
+                      "is_selected": true,
+                      "display_name": "Name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "2622ab74-1bd9-4a5e-a648-5d89c4a2c93d",
+                  "is_selected": false,
+                  "display_name": "relationshipinstance",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "5b2afc14-6b63-4ca5-a772-9cb217bb5fbe",
+                      "is_selected": true,
+                      "display_name": "Id1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a8d980dd-353b-48ea-8ac9-20ec033c93e2",
+                      "is_selected": true,
+                      "display_name": "Id2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "84218745-4311-440a-a7f2-38e16fa82761",
+                      "is_selected": true,
+                      "display_name": "EntityTypeRelationshipId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "528db462-5ec4-4aca-bd96-e83066ac8a50",
+                      "is_selected": true,
+                      "display_name": "ApprovalId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "char",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8408249d-fec5-4659-9a9c-50af54041424",
+                      "is_selected": true,
+                      "display_name": "SourceId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "char",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "35f94963-d186-4bb9-8351-4ba23aba3b9a",
+                      "is_selected": true,
+                      "display_name": "FirstEntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "eef4bb8e-4aca-407a-8920-f5cebf1824a8",
+                      "is_selected": true,
+                      "display_name": "FirstEntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "cad9447e-6e92-4c32-995c-b56d368ed218",
+                      "is_selected": true,
+                      "display_name": "SecondEntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "18d8b098-043d-4a1e-adf9-49dcca768e51",
+                      "is_selected": true,
+                      "display_name": "SecondEntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b7fc1ef3-d6ef-476e-b675-af3863da48be",
+                      "is_selected": true,
+                      "display_name": "SourceType",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "594d46b0-120a-49d4-b43a-d6c425b3acff",
+                  "is_selected": false,
+                  "display_name": "ontology",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "626bf79c-17b8-4fa3-a78f-abdb2ebb63da",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c109692c-e2af-4d30-981a-8e6779dd1ef5",
+                      "is_selected": true,
+                      "display_name": "Namespace",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "8a924937-3640-4261-abae-839f245bc448",
+                  "is_selected": false,
+                  "display_name": "datetimepropertyvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "c37be055-f864-407e-8f19-7f1f232400df",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "35026d85-c71f-42fa-a4f2-a5da31af4135",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a1388337-145f-4564-9eb1-ced556576eb7",
+                      "is_selected": true,
+                      "display_name": "PropertyDescriptorId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e5bcc401-2e55-4b27-9382-9fe20adc12d4",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d52e37d5-9c26-4620-8d7d-5f695efdcebf",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6c985dc9-37cd-4e13-b4b5-ad5c195d9ee1",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "50f0a629-8f76-4ed7-914e-d3706576c686",
+                  "is_selected": false,
+                  "display_name": "doublepropertyvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "5e171d2e-433e-47d4-8b11-e2434d2c9b8e",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8ffdc527-4b75-4271-9c6e-74119dfe86fe",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "eae5d837-9f05-471a-8374-72a0853df8f3",
+                      "is_selected": true,
+                      "display_name": "PropertyDescriptorId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8dcd58e7-5f95-4bbd-9bf0-b65a3b43739c",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9637efa1-744f-416e-9bf3-e1c90334919d",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8ddd662f-29c1-4c11-af4a-8451a6526ae6",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "a47fc8cf-9075-4378-9494-0d79eed88ff4",
+                  "is_selected": false,
+                  "display_name": "entitytype",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "584024f5-ad33-4bdf-acce-97f96867bb53",
+                      "is_selected": true,
+                      "display_name": "Id",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6578c526-1730-4d52-b055-f1cf6393930c",
+                      "is_selected": true,
+                      "display_name": "OntologyId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f010e9fb-6af0-4313-a98f-14bff8cbb1a9",
+                      "is_selected": true,
+                      "display_name": "BaseEntityTypeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2a085396-3888-4ad5-b276-d255ea31bf80",
+                      "is_selected": true,
+                      "display_name": "Name",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a0dd2cf2-f534-45d5-8fcf-78344c354767",
+                      "is_selected": true,
+                      "display_name": "Inactive",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "a35ddf64-8a73-4a3c-a254-27e50f375383",
+                  "is_selected": false,
+                  "display_name": "floatpropertyvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "c218eb81-b6ca-407e-99d1-c9091a0b000d",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "927edc67-8661-4807-94b1-e32aaa446ad7",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d471251d-0580-4698-8180-8a2c399f2002",
+                      "is_selected": true,
+                      "display_name": "PropertyDescriptorId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "1d4712f1-6f38-4281-a401-792f36a65e43",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "real",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b26c6965-11b5-4b42-86da-79067e054d5c",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e6763347-94b7-4875-b8f0-791ab6c5da14",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "a21436ee-258e-43d6-9d04-924d186ce361",
+                  "is_selected": false,
+                  "display_name": "bigintpropertyvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "95c61e15-234f-42d4-9ec8-7c82dd9f9d3e",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "98cf42cf-1cab-4c9d-83e9-aedf601c1b44",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ac05ba77-c17a-4a8d-b189-bca39308b93f",
+                      "is_selected": true,
+                      "display_name": "PropertyDescriptorId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f770bbfd-64d2-43a3-8abd-8532b4478ea6",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ebbd0b13-7d48-4e27-a2af-8793df203f64",
+                      "is_selected": true,
+                      "display_name": "ValidFrom",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "81e456df-926d-4bfb-89fd-8addede71fd7",
+                      "is_selected": true,
+                      "display_name": "ValidTo",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "ca34cbb5-ac89-4b53-aae4-1962e4736e10",
+                  "is_selected": false,
+                  "display_name": "doubletimeseriesvalue",
+                  "type": "lakehouse_tables.table",
+                  "description": null,
+                  "children": [
+                    {
+                      "id": "5b27a787-5b0e-4917-8497-fbd29f7c8b44",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9f6bba48-3975-4563-8e5d-f090ecce9290",
+                      "is_selected": true,
+                      "display_name": "TimeseriesInstanceDescriptorId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "362e3d72-12ff-4695-945d-cc70070c2625",
+                      "is_selected": true,
+                      "display_name": "Value",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "59d184ad-3873-4b65-b28a-07c00cfc968a",
+                      "is_selected": true,
+                      "display_name": "PreciseTimestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d421415b-996e-49ee-a6f9-2177b88f13a8",
+                      "is_selected": true,
+                      "display_name": "year",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3731f3c5-a368-4901-83d5-16bd56cf659c",
+                      "is_selected": true,
+                      "display_name": "month",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "df2eaa00-fb45-4f03-8af3-ec8a020b3002",
+                      "is_selected": true,
+                      "display_name": "day",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "int",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "fdd503e8-5530-42e5-9bdc-ce4776a63fa7",
+          "is_selected": false,
+          "display_name": "dom",
+          "type": "lakehouse_tables.schema",
+          "description": null,
+          "children": [
+            {
+              "id": "e87749ed-5a89-476f-acd5-c5367194f039",
+              "is_selected": true,
+              "display_name": "Views",
+              "type": "view_grouping",
+              "description": null,
+              "children": [
+                {
+                  "id": "85a02781-4476-460f-9773-cb45675a0bdb",
+                  "is_selected": true,
+                  "display_name": "relationships",
+                  "type": "lakehouse_tables.view",
+                  "description": "All links between twin entities, one row per link: relationship name, source and target entity type, and the UIDs of the two instances. Use only when two views share no business key column.",
+                  "children": [
+                    {
+                      "id": "7f6931cf-9fa6-4e66-8808-5538cc752d8b",
+                      "is_selected": true,
+                      "display_name": "RelationshipId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ddd84e8f-6f45-40dd-a840-81d49977b45e",
+                      "is_selected": true,
+                      "display_name": "RelationshipId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b8d59edf-5434-4362-8c46-f0a06efd503a",
+                      "is_selected": true,
+                      "display_name": "RelationshipUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b7234028-b62c-49c8-814e-75829e0f64f3",
+                      "is_selected": true,
+                      "display_name": "RelationshipName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "baec85a9-c3f0-4264-8741-daddfb87a24a",
+                      "is_selected": true,
+                      "display_name": "SourceEntityType",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "13e42764-b4e4-4767-9b0f-b013505cf9e0",
+                      "is_selected": true,
+                      "display_name": "FirstEntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "94e4b7fb-50d2-483e-ac3b-8e93351509a9",
+                      "is_selected": true,
+                      "display_name": "FirstEntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "91f137c2-7c9a-4db3-a5bb-c8439444a956",
+                      "is_selected": true,
+                      "display_name": "SourceEntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "94fdb997-b3f9-468a-aa53-826050bf983a",
+                      "is_selected": true,
+                      "display_name": "TargetEntityType",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "dadc8e89-0e18-4776-8164-926adec6b2a9",
+                      "is_selected": true,
+                      "display_name": "SecondEntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5220a02d-cee7-4f31-9799-8cbc42fa3e52",
+                      "is_selected": true,
+                      "display_name": "SecondEntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9bfc178b-4d0f-431a-9237-051445ddc3b9",
+                      "is_selected": true,
+                      "display_name": "TargetEntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "2bee162c-567d-44d5-b71c-8e46a2ab7264",
+                  "is_selected": true,
+                  "display_name": "Press_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Stamping presses in the digital twin, one row per press: asset ID, name (DisplayName), site, area and line. Join to Press_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "154eb482-7ce5-4dff-bad4-d28718a9ceae",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ab66fd58-f278-4bf9-b44c-4fff93f2d1f8",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f2c91cf8-ccfb-442b-bd10-b6fb98be9d3c",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6aa9bd6c-0722-49b7-907c-776ab6b974b7",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e1a32258-0eb5-4b05-a04d-3e03b2cf6a26",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a11342ec-65e3-4b38-b99e-9d08b513f1f0",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9c844de6-78e5-40e0-8d32-7f1079a884a7",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "04ff8387-683a-4e0c-bebe-83fe8db1d74e",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f6bc7eb5-5a7f-4b30-b580-b8a912ec8b2d",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8939eb36-e7a1-464b-9d7a-73ca69ec37a8",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "f2c2fd51-ce68-4a05-8617-83267bb7879a",
+                  "is_selected": true,
+                  "display_name": "Press_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history per press: tonnage (total, left, right), motor temperature, lube and clutch air pressure as average, minimum and maximum, plus stroke count, stroke rate and die. Not real time.",
+                  "children": [
+                    {
+                      "id": "5b723dee-842e-4fe1-9ec1-a2e193f13775",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a6c1f11f-7933-45ae-8883-25dbafb82879",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8227dd97-8a48-4f8a-b539-8ae37cde9889",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "1ec881b7-234a-4833-b005-2d1c5b050bcc",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f2cf0987-4007-48f2-bb30-75ec2d9073a1",
+                      "is_selected": true,
+                      "display_name": "ClutchAirPressureAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3582a217-e126-48f7-be95-745079f11228",
+                      "is_selected": true,
+                      "display_name": "LubePressureAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9840fd53-db7b-4317-b30a-25469ac7b061",
+                      "is_selected": true,
+                      "display_name": "MainMotorTempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "723a993a-2428-4e81-8428-7e3803e59a64",
+                      "is_selected": true,
+                      "display_name": "TonnageAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6370af04-383c-43bc-8459-c86f875af059",
+                      "is_selected": true,
+                      "display_name": "TonnageLeftAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e3d06579-6dec-4255-8a11-1c44ed90f5f6",
+                      "is_selected": true,
+                      "display_name": "TonnageRightAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "646410dc-b085-4f6c-b048-4cdf78551eaf",
+                      "is_selected": true,
+                      "display_name": "StrokeCount",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "611a22f9-1a7e-451f-89c5-4b04b6f8b7e5",
+                      "is_selected": true,
+                      "display_name": "StrokeRateMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9465f29b-9369-49d4-9cd1-58f7f446ff55",
+                      "is_selected": true,
+                      "display_name": "ClutchAirPressureMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "dfe605b8-874d-4558-a144-815c4f1e7482",
+                      "is_selected": true,
+                      "display_name": "ClutchAirPressureMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "201ef2c2-b68e-4bf2-b3b2-80d868b112c1",
+                      "is_selected": true,
+                      "display_name": "DieId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2987ab26-8a71-48b5-a1e6-d5bbb3d289fa",
+                      "is_selected": true,
+                      "display_name": "LubePressureMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "10ff97ba-ffd4-4e57-857a-3c72d64f6008",
+                      "is_selected": true,
+                      "display_name": "LubePressureMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a9204889-dfd2-4fe4-a8ec-f5eb08ae31e0",
+                      "is_selected": true,
+                      "display_name": "MainMotorTempMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ec6386c1-baca-45b0-859e-35ad24c61f56",
+                      "is_selected": true,
+                      "display_name": "MainMotorTempMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "4b84e090-70ca-4895-a06c-91bcb4524c6d",
+                      "is_selected": true,
+                      "display_name": "TonnageLeftMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "51f8511b-3e56-4011-a34f-a4b1f0f14531",
+                      "is_selected": true,
+                      "display_name": "TonnageLeftMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0a74d1eb-7045-4673-8a87-b2a7ac5fa9b6",
+                      "is_selected": true,
+                      "display_name": "TonnageMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a3e34c33-bbbb-4848-8bf8-7584e966815c",
+                      "is_selected": true,
+                      "display_name": "TonnageMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2e5c8280-8f88-41af-b3cf-ce06d40be714",
+                      "is_selected": true,
+                      "display_name": "TonnageRightMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ccaa1c11-1132-40a2-a559-ce26c7ac0f22",
+                      "is_selected": true,
+                      "display_name": "TonnageRightMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "3bd20b7d-8caa-48ca-bf68-fb3c6fbb7d94",
+                  "is_selected": true,
+                  "display_name": "Weld_Robot_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Spot-welding robots in the digital twin, one row per robot: asset ID, name (DisplayName), site, area and line (the weld cell). Join to Weld_Robot_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "dc505a0b-d17c-4bb5-8009-b3814a860510",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "03901f57-da23-4ec1-bb5c-eb638a78762a",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a17cfc69-5a08-4547-95a4-a86609dc68fe",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ae28f2ee-2051-4ba7-89b8-8d56526c41a9",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "84812ec6-459c-48ed-ac3f-bd562d27a2db",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "da05f7e5-8038-410c-926f-26fa5094b64b",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c9e2de83-6a39-4f39-ac44-e0075b3904da",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ceef22cf-d6b1-4872-83af-c62b7202b703",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "350bbb49-cd58-4e76-913e-f72695a72114",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "549ee45a-e28f-4b49-a666-9206a8e18d15",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "06044b32-a766-4cdd-8ee4-566a4b40213c",
+                  "is_selected": true,
+                  "display_name": "Weld_Robot_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history per weld robot: weld current, voltage and time, axis torques, gearbox temperatures, cycle time, welds since tip dress, tip dress count, fault code and program. Not real time.",
+                  "children": [
+                    {
+                      "id": "84d1626b-6303-4f94-b519-6f053399860b",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "75ca180e-a08e-4f8f-9941-bdd6fcd91130",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "277ed4a3-45bb-4026-b08b-2eacb75e4bce",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2f7f4075-48af-490f-b290-b850236eafb2",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "7d8bf927-97d8-4aa2-8846-5695a9175ee5",
+                      "is_selected": true,
+                      "display_name": "Axis1TorqueAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b8b728dc-0c59-4289-b031-df2e3f6648b0",
+                      "is_selected": true,
+                      "display_name": "Axis2GearboxTempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f1ed1e2f-8e3c-480d-b49d-b2425db4ad69",
+                      "is_selected": true,
+                      "display_name": "Axis2TorqueAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "81dd20df-bfb5-456d-a664-e59f970c25c5",
+                      "is_selected": true,
+                      "display_name": "Axis3GearboxTempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "661e4083-1c53-43b3-b3f9-d89eece41637",
+                      "is_selected": true,
+                      "display_name": "Axis3TorqueAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e644ac57-f4a4-463c-ae33-abf13f29d094",
+                      "is_selected": true,
+                      "display_name": "Axis4TorqueAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "adf07661-0007-4c37-b2fd-22b4763959d6",
+                      "is_selected": true,
+                      "display_name": "Axis5TorqueAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b6ce90ff-e30e-4703-b400-b7a344f6d2cd",
+                      "is_selected": true,
+                      "display_name": "Axis6TorqueAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "47e2fdcf-a866-46e3-a47f-531c004090f1",
+                      "is_selected": true,
+                      "display_name": "WeldCurrentAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3a1a3239-e2a8-4b8c-81e1-1bf15b745c73",
+                      "is_selected": true,
+                      "display_name": "WeldCurrentMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "146bc822-b0c6-4c58-aacc-f005d2f30f49",
+                      "is_selected": true,
+                      "display_name": "WeldCurrentMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "06869f51-08c1-431e-a650-da47e1434939",
+                      "is_selected": true,
+                      "display_name": "WeldVoltageAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2bdc1fc9-66c5-460a-8ca3-0a1239ac1a0e",
+                      "is_selected": true,
+                      "display_name": "WeldTimeAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "03f02504-1aee-426c-aa53-73d099156638",
+                      "is_selected": true,
+                      "display_name": "CycleTimeAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "480539a5-e2d7-48d6-ac84-69277face7b2",
+                      "is_selected": true,
+                      "display_name": "WeldsSinceDressMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "470495c9-f1f0-456a-bd78-8650b46b6dad",
+                      "is_selected": true,
+                      "display_name": "TipDressCount",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c5d2b708-581e-4ee3-9645-e3f62658ec6a",
+                      "is_selected": true,
+                      "display_name": "FaultCodeMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "43aa5824-7ddb-4236-b33b-306322206bcd",
+                      "is_selected": true,
+                      "display_name": "ProgramId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "91cd25db-6551-408d-9672-afaebf5a58d4",
+                  "is_selected": true,
+                  "display_name": "Paint_Booth_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "The paint booth in the digital twin, one row: asset ID (Booth1), name (DisplayName), site, area and line. Join to Paint_Booth_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "5a07c911-31f1-4b77-9deb-023cabf14a8e",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "57116419-e22c-4c6a-be61-1d1604a637af",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "02063fc1-0047-4290-90ae-702ec64dc213",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f096faf0-5631-4b40-b02b-071acf46e482",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a6dbd2f2-1f50-4f1d-8aaf-c1acf4ca30a7",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "1f1910da-bdd4-4736-b9c1-b9a907cb770c",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c6920f25-2072-4dae-a173-9fc7e44208e3",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c07ebbe5-7816-48bc-9efc-c70923b95fc6",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6345adfe-ffcd-4605-9b63-18b2ebe49da3",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "dfba2743-22e7-4db4-b718-f46dd1da323d",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "922598ca-affc-4723-9d7e-1f30e34c88fc",
+                  "is_selected": true,
+                  "display_name": "Paint_Booth_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history for the paint booth: temperature, humidity (average and maximum), airflow, downdraft pressure and paint flow. Use for conditions while a vehicle was being painted. Not real time.",
+                  "children": [
+                    {
+                      "id": "cba49a14-a7b0-482a-a364-5dbd6d830cb9",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "58255dc6-e789-473b-b1c6-88ef5595b7e4",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "15d01e6f-6de9-4ffc-9390-ae96bbd776ad",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fde6f1b1-bea2-467b-bee2-9869b38cfb0f",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5054c18d-3c08-498a-8485-9a52ae777ea2",
+                      "is_selected": true,
+                      "display_name": "BoothTempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "bec0f979-619e-4eb1-9f15-a2139ea2ae43",
+                      "is_selected": true,
+                      "display_name": "BoothHumidityAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0e616f14-2d49-45ae-a9da-ba0d98725f55",
+                      "is_selected": true,
+                      "display_name": "BoothHumidityMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d7d078e2-28f9-4388-8e37-13bfa72cd2e0",
+                      "is_selected": true,
+                      "display_name": "AirflowVelocityAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6405d1ff-4323-4581-9413-a145856c8957",
+                      "is_selected": true,
+                      "display_name": "DownDraftPressureAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "db2f1d69-c4b0-483b-81e4-26e29e270c98",
+                      "is_selected": true,
+                      "display_name": "PaintFlowRateAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "4f22d6b9-03b9-4e35-b6c9-78531a0b226e",
+                  "is_selected": true,
+                  "display_name": "Oven_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "The curing oven in the digital twin, one row: asset ID (Oven1), name (DisplayName), area and line. Join to Oven_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "a4ea9c8c-6b11-4d9f-b801-53e329fac000",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f35ef70c-985c-4cce-af4b-50dbe07d7bb0",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "02a1ddca-3f63-42ce-a0ba-9b3bdde34068",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "94da88cd-11f5-48a4-bcef-50fca3519fef",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e5f37a0d-bc78-4c6b-aefc-4ead1e41e255",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "74501be2-5963-4f94-acc3-74ffb676277c",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "efb20e45-ec38-4c08-a202-496502525cd8",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ac360f9a-8e8a-4420-ae23-5e7ca808f1ed",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "25cd546f-abb7-4182-9aa5-ed7feb596463",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "637d47cd-b4e8-4649-bec9-f7fa9800c93b",
+                  "is_selected": true,
+                  "display_name": "Oven_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history for the curing oven: zone 1 to 4 temperatures (zone 3 is the cure zone), conveyor speed and gas flow. Not real time.",
+                  "children": [
+                    {
+                      "id": "33526a0a-7a4b-4568-8198-0dd299ab6a4a",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "62bef023-ff07-49a8-8585-4ec67fb0d974",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9e34743b-ec91-487f-8910-5cfc33e9476c",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d98ccc0d-18be-4579-a4e1-590f309c87a7",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6e43c139-7f85-42b6-b58a-bdd44c590b75",
+                      "is_selected": true,
+                      "display_name": "ZoneTemp1Avg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "16d3ce9d-5fe3-450a-a55c-a30c4bfa496b",
+                      "is_selected": true,
+                      "display_name": "ZoneTemp2Avg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "93898b3d-5a5c-42de-8bee-4cca3d255202",
+                      "is_selected": true,
+                      "display_name": "ZoneTemp3Avg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "977926ca-5fd1-4fee-a1bf-73a5e91f5d1d",
+                      "is_selected": true,
+                      "display_name": "ZoneTemp3Max",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0f9c5796-e692-43db-add9-66ab69c57802",
+                      "is_selected": true,
+                      "display_name": "ZoneTemp4Avg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "016e660b-7491-4f6c-8db4-b44b1ac1780a",
+                      "is_selected": true,
+                      "display_name": "ConveyorSpeedAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "bbb07e69-14e2-4ebf-b16c-cb0e19cc101a",
+                      "is_selected": true,
+                      "display_name": "GasFlowAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "a8efdd73-6dd2-46a9-a236-df6cd862dcd9",
+                  "is_selected": true,
+                  "display_name": "AssemblyStation_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "General assembly stations in the digital twin, one row per station (GA-ST1 to GA-ST6): asset ID, name (DisplayName), site, area and line. Join to AssemblyStation_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "3133b66c-04b2-49d5-856f-7cc28fea7e5b",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f26bbe19-ab5a-4035-870d-106e7ac4038b",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "7649f34f-26bb-4d34-bf01-3662a6842356",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "7435684d-f4d3-4f34-951a-106b575e17be",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "bec5ceb8-d7bc-4efb-83fa-525f828133a2",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "958611b8-39a8-4d6f-97f8-ddf2a286e43e",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "06348601-a6e7-463f-8517-4bda3d256b77",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "76437587-4959-41be-947b-543e07bf8913",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e77fddce-74c0-4797-976f-b933b76a440b",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "994f7b34-47ce-4770-9780-354de5f4ba48",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "7c8e2c4d-cc83-41dd-9e40-8fa3849bd8eb",
+                  "is_selected": true,
+                  "display_name": "AssemblyStation_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history per assembly station: state at the end of the minute, whether an andon was active during the minute, and cumulative good and reject counts. Not real time.",
+                  "children": [
+                    {
+                      "id": "7b2025ca-9bc8-492b-a90e-cb79229553c9",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a394a47e-0e18-4f41-89e1-9b67e0c7bbb7",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "1b353970-f380-41cd-97cf-9335bbfec8fb",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8f6aab31-4eca-498c-85d8-8fc35559ed53",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d3eab61e-7fa8-40ec-9d3b-02019591b763",
+                      "is_selected": true,
+                      "display_name": "State",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "4ac705fa-0d37-4881-a76c-949e203df5b4",
+                      "is_selected": true,
+                      "display_name": "AndonActive",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bit",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "99c670f8-c17b-4946-8d3b-1c7f45444cae",
+                      "is_selected": true,
+                      "display_name": "GoodCount",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d2097e28-d573-4d3f-8c5e-3b4a1041c715",
+                      "is_selected": true,
+                      "display_name": "RejectCount",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "f6686b63-1892-402a-81e9-a40b065d8904",
+                  "is_selected": true,
+                  "display_name": "Compressor_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Air compressors in the digital twin, one row per compressor: asset ID, name (DisplayName), site, area, line and the areas it supplies. Join to Compressor_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "38f2bc07-db67-4c4d-b80a-51e6c4c98edc",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "53491654-e1c5-4e14-82b2-5e81547063ea",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d28e10ff-e0a6-4e7d-9c32-301887259a70",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "df932f41-d95c-49a9-877b-d99fea9a9e2b",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "30d88dcd-a9b6-47f9-bf07-502840b89424",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ea21a6e6-b154-4811-a513-9de3d6e4a706",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "dd2a855a-ba63-4ac4-9a49-f5c9143e2a1c",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5ea0fd7f-c29c-4303-89aa-0948cb78188c",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2ca5d9ea-5ab5-4bad-98a4-2cfc52d1c34e",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8fbff6e8-ea85-488b-9919-79035c82abd8",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "23668de8-9d37-4845-8651-655235b7e5dc",
+                  "is_selected": true,
+                  "display_name": "Compressor_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history per compressor: discharge pressure (average and minimum), motor current, load, discharge temperature, run hours and fault word. Not real time.",
+                  "children": [
+                    {
+                      "id": "52f838ae-4da4-466b-879d-91a7e3a0d342",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "53d85073-80c4-4d53-a07d-70ede50904e3",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c84abcab-43fe-45f6-b4c8-7c672b96d363",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "da5ef810-ddb1-43c4-b853-b7dcf40da939",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "35d5e8ee-a37a-4b71-b6ee-f0f8c2fc5050",
+                      "is_selected": true,
+                      "display_name": "DischargePressureAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ffa06d8c-5ec2-48bf-aac5-c33514d22bc5",
+                      "is_selected": true,
+                      "display_name": "DischargePressureMin",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "15103618-3834-4c1a-aae1-3d0ca602f968",
+                      "is_selected": true,
+                      "display_name": "MotorCurrentAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9d1c818b-5a69-4419-9a3d-e02a49d4c16c",
+                      "is_selected": true,
+                      "display_name": "LoadPctAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "54f6ba14-8012-484e-b1ef-c89065dd8682",
+                      "is_selected": true,
+                      "display_name": "LoadPctMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fc9af695-a8fd-4b56-b923-51835bee9a38",
+                      "is_selected": true,
+                      "display_name": "DischargeTempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5b5a1b03-741e-43f3-b472-9f8850f12b9a",
+                      "is_selected": true,
+                      "display_name": "DischargeTempMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b1f0d954-f699-4301-a873-10798b1b859d",
+                      "is_selected": true,
+                      "display_name": "RunHours",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "3403d138-6b07-4c06-84a9-5d904813a479",
+                      "is_selected": true,
+                      "display_name": "FaultWordMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "5d7db9b9-9504-4a46-abcd-d27583491bed",
+                  "is_selected": true,
+                  "display_name": "Chiller_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "The process chiller in the digital twin, one row: asset ID (Chiller1), name (DisplayName), site, area, line and the areas it supplies. Join to Chiller_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "ecac1782-b673-49e1-8be6-c2f547113143",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f49b5dc1-4388-4c9c-9b96-e651b509089f",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a00b4f85-3779-45ec-9c51-bacfa55352cb",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "7ce3b75f-055b-4bf1-8e8c-f3ecd11b66cb",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "7784fbc2-92ea-42e8-9611-a755d3996065",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8934cff4-c58f-4658-b883-1400d1fd3de8",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "d3be0e45-4f7b-4667-b64a-2e6c13b15c5d",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "16b99cd3-f956-426b-952d-322e5b3124c6",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9127e62a-46bd-4cea-9375-89feb7a95891",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "da2415d4-cf19-4013-8ce0-81209773ef1a",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "664a6b49-35b0-4c36-bd9a-0ba93d3e9ad1",
+                  "is_selected": true,
+                  "display_name": "Chiller_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history for the chiller: supply and return water temperature and status word. Not real time.",
+                  "children": [
+                    {
+                      "id": "f53a3112-3308-4835-a2bb-f6a8c30df259",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ae16e5fb-206b-4f02-a306-5d71abc49fe5",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "576f2930-20f0-4be2-96ec-4c7287a1c25d",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "b4d398b7-ced8-4ff6-ad2b-798396f43c07",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8652592f-b47a-45c5-bc7c-0506b22fa2db",
+                      "is_selected": true,
+                      "display_name": "SupplyTempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "cc183447-b354-41fa-b2a0-3fd24e4f4497",
+                      "is_selected": true,
+                      "display_name": "ReturnTempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "ece55671-45ac-49d3-9d2b-cf361a3c0dd8",
+                      "is_selected": true,
+                      "display_name": "SupplyTempMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a1852ff3-e676-460f-b1b9-194eb0f3dfb1",
+                      "is_selected": true,
+                      "display_name": "StatusWord",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "da981ad0-9e19-4d3e-8a27-c9fc02a7f36a",
+                  "is_selected": true,
+                  "display_name": "PowerMeter_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Power meters in the digital twin, one row per meter: asset ID, name (DisplayName), site, area and line. Supplies is the area the meter measures. Join to PowerMeter_timeseries on EntityInstanceUID.",
+                  "children": [
+                    {
+                      "id": "9555c0fb-2142-43fa-8d4a-f59a4b14402c",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "990e817a-e2e4-448a-9c44-4e3571222b0a",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6d931428-a5b4-472d-9c84-72f8b9168152",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "defb110f-ba9e-48a7-8db1-e7b2b1ae9524",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2682b160-d64f-42a9-a71c-8d3960d03194",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "a51ec2e4-fd55-40de-b81c-cbc8928ca41f",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5d03d65d-bda9-4a48-bcb7-597884c76e5c",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "eee632b4-ed3c-4ecc-a985-d87775d7e7d6",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "01f5208b-ef1f-4e95-a1bf-a1128cc28845",
+                      "is_selected": true,
+                      "display_name": "Supplies",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f3608028-d440-4b51-aa4c-e46a9ac485bf",
+                      "is_selected": true,
+                      "display_name": "ProcessOrder",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "793c125d-c5c0-43f5-b6fe-34a779dcac3c",
+                  "is_selected": true,
+                  "display_name": "PowerMeter_timeseries",
+                  "type": "lakehouse_tables.view",
+                  "description": "1-minute history per power meter: active power in kW (average and maximum) and cumulative energy in kWh. Not real time.",
+                  "children": [
+                    {
+                      "id": "04972179-5965-462f-8947-e4fc9256c323",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6878ab5a-1b11-4639-b246-7332d29a0318",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "538c5cac-db95-481f-b8e3-13f60837c499",
+                      "is_selected": true,
+                      "display_name": "Timestamp",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e0976518-3e97-4ce9-955a-88764d845f48",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "028df8a0-d6fd-4037-8356-7776eec04b19",
+                      "is_selected": true,
+                      "display_name": "ActivePowerAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "e06b6831-5147-4f15-8726-ca8341732bcb",
+                      "is_selected": true,
+                      "display_name": "ActivePowerMax",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2d8e60c9-2971-450e-bc69-94de2145e846",
+                      "is_selected": true,
+                      "display_name": "EnergyKWh",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "0695b95e-31b9-41c0-9149-0cc304f655a6",
+                  "is_selected": true,
+                  "display_name": "Site_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "The plant site, one row. NodeId is plant1.",
+                  "children": [
+                    {
+                      "id": "8eaaf7d3-ea10-4c43-96ec-8b62cedb26b5",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c350ddb4-d289-4287-9b27-3f9600baeca9",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5e99ad04-d8e7-478f-a5e1-e624373e9a13",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "33bd27aa-2697-456e-8ebf-b8b915128345",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "9a1587c2-4ac1-4695-b1ca-2b6cd44bc8f5",
+                      "is_selected": true,
+                      "display_name": "NodeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f25643a4-a7a7-412c-83e2-d6591664f4b6",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "29935296-7138-4ebf-b048-851d3c3f8365",
+                  "is_selected": true,
+                  "display_name": "Area_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Plant areas, one row per area: PressShop, BodyShop, PaintShop, GeneralAssembly, Utilities. NodeId looks like plant1/PressShop and is what UtilitySupply_property.SuppliedAreaId points to.",
+                  "children": [
+                    {
+                      "id": "39b4f57d-246a-4d69-b472-a14ecae8e9d5",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "4e19f2db-c53e-49a3-961c-0a1f58140fae",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "10505f9e-f4d9-42dc-bb55-4b288ca1ac96",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "c0b189fb-6df6-4ff7-9894-0b85538cce73",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5d7a7f85-2a06-4eb0-9906-f2b2f39036f9",
+                      "is_selected": true,
+                      "display_name": "NodeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6e4cad88-44c5-466d-97e4-d5a44a2be54a",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8cfc2ade-1483-4b34-9fdf-527b30260d06",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "9981b34f-f1b9-4445-b376-005731b495b1",
+                  "is_selected": true,
+                  "display_name": "Line_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Production lines and cells, one row per line, with the area each belongs to. NodeId looks like plant1/PressShop/PressLine1.",
+                  "children": [
+                    {
+                      "id": "a5d6928b-ef0c-4ad3-836d-6e6a1b113277",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0157bdcf-5548-4894-bf5e-1025e718988c",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2b218fd6-e7e2-45f2-b867-c07708c5f985",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "593bcd5e-5756-43df-aecd-5d30b0029a64",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "897575c4-cea3-438f-93ee-e0df975b2aa3",
+                      "is_selected": true,
+                      "display_name": "NodeId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6d5d6ac7-e325-47fb-8f79-20c9925d3038",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "349f961c-c9d5-4d80-a028-ac983ac1b948",
+                      "is_selected": true,
+                      "display_name": "Area",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2b9b502b-4532-4d71-8dd3-c9963030bc9d",
+                      "is_selected": true,
+                      "display_name": "Line",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "d75d16cb-b252-4efa-aab9-4c3d31587ad2",
+                  "is_selected": true,
+                  "display_name": "Vehicle_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Finished vehicles, one row per vehicle. DisplayName is the VIN. FirstSeenTsText and CompletedTsText hold the times as UTC text (cast to datetime2). FirstSeenTs and CompletedTs are always empty. Includes final inspection result (PASS or FAIL) and defect code.",
+                  "children": [
+                    {
+                      "id": "35a6a37e-d454-4fc2-a0da-03a65171da31",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6c1344a3-48bc-4308-9462-7c5c01608536",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5ed987a9-7377-4534-8d86-13a5cf8f33cb",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "8653e0d5-4a6a-44ad-b8ae-88d7db2cc4a8",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "531dd07a-0511-47f2-aad4-370dd2d03949",
+                      "is_selected": true,
+                      "display_name": "FirstSeenTs",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "2243a9e9-49be-4d20-881d-813b2b629696",
+                      "is_selected": true,
+                      "display_name": "CompletedTs",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "026f50ff-efba-453f-a1db-7afdf28763cd",
+                      "is_selected": true,
+                      "display_name": "FinalResult",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "90bb9c24-cfcb-4c8a-9461-924fbcdea4ba",
+                      "is_selected": true,
+                      "display_name": "DefectCode",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "b3956d6d-66a7-47b9-a3f5-f816b0934b62",
+                  "is_selected": true,
+                  "display_name": "VehiclePassage_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "One row per vehicle per asset it passed through (weld robots, paint booth, oven, assembly stations). DisplayName is the VIN. EnterTsText and ExitTsText hold entry and exit times as UTC text (cast to datetime2). EnterTs and ExitTs are always empty. Includes duration and weld, oven and torque values.",
+                  "children": [
+                    {
+                      "id": "76ff1d86-c985-4097-80f9-7965dc746051",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "1a7f0968-cfba-492d-aa1a-405c8bc71cdb",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "eb0b23f1-1b83-4d92-8dd2-6314acd6834a",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6e39ef8f-b608-4476-8135-1206debeb76b",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "fb74f83b-a2b2-4d9c-908b-059d15f46e83",
+                      "is_selected": true,
+                      "display_name": "AssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "93e05866-5246-4bda-a895-7fb13817515a",
+                      "is_selected": true,
+                      "display_name": "AssetType",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "092a6b83-8944-4722-ab30-1d155a5a95d3",
+                      "is_selected": true,
+                      "display_name": "EnterTs",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "245cb30d-8957-4e99-8ec6-fbdaec762614",
+                      "is_selected": true,
+                      "display_name": "ExitTs",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "datetime2",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "bc9f4123-5d01-4bd6-bc7c-8eadfbd6988d",
+                      "is_selected": true,
+                      "display_name": "DurationSec",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "0c836f0f-bbe9-4608-bc4b-c27518380a35",
+                      "is_selected": true,
+                      "display_name": "OvenZone3TempAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5f8bc66c-5d59-471c-a3f2-90ecbef0f797",
+                      "is_selected": true,
+                      "display_name": "WeldCurrentAvg",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5d65cc13-843d-4415-9ff2-65bbf5b5a785",
+                      "is_selected": true,
+                      "display_name": "TorqueAngle",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "cfd5e14e-725d-4ebc-ac75-b334527a304c",
+                      "is_selected": true,
+                      "display_name": "TorqueNm",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "float",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "91f5d0c0-0133-43d1-b211-f95a1369edc4",
+                      "is_selected": true,
+                      "display_name": "TorqueResult",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                },
+                {
+                  "id": "80a2b2db-9267-4f61-b84a-92c25bdb6017",
+                  "is_selected": true,
+                  "display_name": "UtilitySupply_property",
+                  "type": "lakehouse_tables.view",
+                  "description": "Which utility asset supplies which area, one row per pair. SupplierAssetId is the compressor, chiller or power meter. SuppliedAreaId is the NodeId of the area. SupplyType is CompressedAir, Cooling or Energy.",
+                  "children": [
+                    {
+                      "id": "25717e7a-5e1a-4304-be28-7a1746688d9a",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId1",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "caa6e7e9-a08a-475b-9c08-f4486b21fdef",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceId2",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "bigint",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "6748d33d-7623-49bd-a65a-ed44d0ba64c7",
+                      "is_selected": true,
+                      "display_name": "EntityInstanceUID",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "06b17b64-17b9-44a7-8c6a-2118e5358db9",
+                      "is_selected": true,
+                      "display_name": "DisplayName",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "4d88686c-9843-4697-a7f2-0b1da042b767",
+                      "is_selected": true,
+                      "display_name": "SuppliedAreaId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "f613dcb8-eae4-4ef1-8365-e5cf118fb22a",
+                      "is_selected": true,
+                      "display_name": "SupplyType",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "5bcb76da-a239-4639-bab9-07bd6d57f7e0",
+                      "is_selected": true,
+                      "display_name": "Site",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    },
+                    {
+                      "id": "50298df2-0e8b-46bb-abe9-f25dcae299c7",
+                      "is_selected": true,
+                      "display_name": "SupplierAssetId",
+                      "type": "lakehouse_tables.column",
+                      "data_type": "varchar",
+                      "description": null,
+                      "children": []
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

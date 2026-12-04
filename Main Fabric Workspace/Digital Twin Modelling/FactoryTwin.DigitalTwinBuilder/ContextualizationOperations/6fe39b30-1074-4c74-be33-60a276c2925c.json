@@ -1,0 +1,16 @@
+{
+  "OperationId": "6fe39b30-1074-4c74-be33-60a276c2925c",
+  "DisplayName": "Line_contains_Press_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "5708194574759804928",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "101979028988205",
+      "AttributeName": "Line"
+    },
+    "SecondColumn": {
+      "EntityId": "100953944401322",
+      "AttributeName": "Line"
+    }
+  }
+}

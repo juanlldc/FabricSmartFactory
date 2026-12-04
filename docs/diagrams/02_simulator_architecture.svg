@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1780" height="850" viewBox="0 0 1780 850">
+<rect x="0.0" y="0.0" width="1780.0" height="850.0" rx="0" ry="0" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="40.0" y="52.0" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#201F1E" text-anchor="start">Simulator architecture</text>
+<text x="40.0" y="78.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#605E5C" text-anchor="start">One Azure Container Instances group runs the plant simulator and an MQTT broker side by side.</text>
+<rect x="40.0" y="130.0" width="270.0" height="300.0" rx="10" ry="10" fill="#F3F9FD" stroke="#0063B1" stroke-width="1.6"/>
+<text x="56.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#201F1E" text-anchor="start">Azure Container Registry</text>
+<text x="56.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Private image store</text>
+<rect x="56.0" y="200.0" width="238.0" height="86.0" rx="8" ry="8" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="68.0" y="222.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">factory-sim:v1</text>
+<text x="68.0" y="242.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Built in the cloud from</text>
+<text x="68.0" y="256.9" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">simulator/ with az acr build</text>
+<rect x="56.0" y="298.0" width="238.0" height="86.0" rx="8" ry="8" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="68.0" y="320.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">eclipse-mosquitto:2</text>
+<text x="68.0" y="340.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Imported once from Docker Hub</text>
+<text x="68.0" y="354.9" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">with az acr import</text>
+<text x="56.0" y="412.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-style="italic" fill="#605E5C" text-anchor="start">Admin user enabled for image pull</text>
+<rect x="40.0" y="470.0" width="270.0" height="290.0" rx="10" ry="10" fill="#FAF9F8" stroke="#C8C6C4" stroke-width="1.2"/>
+<text x="56.0" y="500.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#201F1E" text-anchor="start">Build and deploy (Azure CLI)</text>
+<rect x="56.0" y="520.0" width="20.0" height="20.0" rx="6" ry="6" fill="#0063B1" stroke="none" stroke-width="1"/>
+<text x="66.0" y="534.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="84.0" y="534.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="start">az acr build</text>
+<text x="84.0" y="551.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">builds the simulator image</text>
+<rect x="56.0" y="569.0" width="20.0" height="20.0" rx="6" ry="6" fill="#0063B1" stroke="none" stroke-width="1"/>
+<text x="66.0" y="583.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="84.0" y="583.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="start">az acr import</text>
+<text x="84.0" y="600.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">copies Mosquitto into the registry</text>
+<rect x="56.0" y="618.0" width="20.0" height="20.0" rx="6" ry="6" fill="#0063B1" stroke="none" stroke-width="1"/>
+<text x="66.0" y="632.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="84.0" y="632.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="start">az container create</text>
+<text x="84.0" y="649.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">deploys both containers from</text>
+<text x="84.0" y="666.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">deploy/plant1.yaml</text>
+<rect x="56.0" y="684.0" width="20.0" height="20.0" rx="6" ry="6" fill="#0063B1" stroke="none" stroke-width="1"/>
+<text x="66.0" y="698.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="84.0" y="698.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="start">az container stop / start</text>
+<text x="84.0" y="715.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">pauses and resumes the group</text>
+<rect x="360.0" y="130.0" width="960.0" height="630.0" rx="12" ry="12" fill="#F3F9FD" stroke="#0063B1" stroke-width="1.8"/>
+<text x="378.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#201F1E" text-anchor="start">Azure Container Instances: container group factory-sim</text>
+<text x="378.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Linux, restart policy Always, public IP with DNS label, TCP port 1883 open</text>
+<rect x="380.0" y="200.0" width="540.0" height="540.0" rx="10" ry="10" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.4"/>
+<text x="396.0" y="228.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#201F1E" text-anchor="start">Container: simulator</text>
+<text x="396.0" y="246.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">factory_sim.py on python:3.12-slim, one process, advances once per second</text>
+<rect x="396.0" y="262.0" width="508.0" height="92.0" rx="8" ry="8" fill="#FFF8E5" stroke="#C19C00" stroke-width="1.2"/>
+<text x="408.0" y="284.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#201F1E" text-anchor="start">Scenario engine</text>
+<text x="408.0" y="304.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">8 failure scenarios. Each has a start time, duration, severity and ramp.</text>
+<text x="408.0" y="318.9" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Started from the SCENARIOS setting at launch or from the sim/control topic.</text>
+<text x="408.0" y="333.7" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Several can run at once.</text>
+<rect x="396.0" y="384.0" width="508.0" height="142.0" rx="8" ry="8" fill="#F5F5F5" stroke="#605E5C" stroke-width="1.2"/>
+<text x="408.0" y="406.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#201F1E" text-anchor="start">Plant model (shared by all three publishers)</text>
+<text x="408.0" y="428.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Vehicle flow: one VIN per 60 s takt through weld, paint, buffer and assembly</text>
+<text x="408.0" y="445.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Shift calendar: three shifts with planned breaks that stop the line</text>
+<text x="408.0" y="462.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Die changes, andon pulls and robot faults as unplanned events</text>
+<text x="408.0" y="479.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Utilities follow line load: air pressure, cooling, power per area</text>
+<text x="408.0" y="496.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Final inspection result depends on what happened to each vehicle</text>
+<path d="M 650.0 354.0 L 650.0 382.0" fill="none" stroke="#C19C00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="650.0,382.0 655.8,370.0 644.2,370.0" fill="#C19C00"/>
+<rect x="682.0" y="360.1" width="140.0" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="752.0" y="372.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">changes plant behaviour</text>
+<rect x="396.0" y="572.0" width="164.0" height="120.0" rx="8" ry="8" fill="#FFFFFF" stroke="#0078D4" stroke-width="1.8"/>
+<rect x="396.0" y="572.0" width="164.0" height="30.0" rx="8" ry="8" fill="#0078D4" stroke="#0078D4" stroke-width="1"/>
+<rect x="396.0" y="588.0" width="164.0" height="14.0" rx="0" ry="0" fill="#0078D4" stroke="none" stroke-width="1.2"/>
+<text x="478.0" y="592.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OPC UA publisher</text>
+<text x="408.0" y="626.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Presses, weld robots</text>
+<text x="408.0" y="643.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">PubSub JSON, every 1 s</text>
+<text x="408.0" y="660.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">value + status + time</text>
+<path d="M 478.0 526.0 L 478.0 570.0" fill="none" stroke="#605E5C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="478.0,570.0 483.6,558.3 472.4,558.3" fill="#605E5C"/>
+<rect x="568.0" y="572.0" width="164.0" height="120.0" rx="8" ry="8" fill="#FFFFFF" stroke="#107C10" stroke-width="1.8"/>
+<rect x="568.0" y="572.0" width="164.0" height="30.0" rx="8" ry="8" fill="#107C10" stroke="#107C10" stroke-width="1"/>
+<rect x="568.0" y="588.0" width="164.0" height="14.0" rx="0" ry="0" fill="#107C10" stroke="none" stroke-width="1.2"/>
+<text x="650.0" y="592.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Sparkplug publisher</text>
+<text x="580.0" y="626.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Booth, oven, stations</text>
+<text x="580.0" y="643.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Ignition JSON, on change</text>
+<text x="580.0" y="660.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">births and deaths</text>
+<path d="M 650.0 526.0 L 650.0 570.0" fill="none" stroke="#605E5C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="650.0,570.0 655.6,558.3 644.4,558.3" fill="#605E5C"/>
+<rect x="740.0" y="572.0" width="164.0" height="120.0" rx="8" ry="8" fill="#FFFFFF" stroke="#CA5010" stroke-width="1.8"/>
+<rect x="740.0" y="572.0" width="164.0" height="30.0" rx="8" ry="8" fill="#CA5010" stroke="#CA5010" stroke-width="1"/>
+<rect x="740.0" y="588.0" width="164.0" height="14.0" rx="0" ry="0" fill="#CA5010" stroke="none" stroke-width="1.2"/>
+<text x="822.0" y="592.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Modbus gateway</text>
+<text x="752.0" y="626.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Compressors, chiller,</text>
+<text x="752.0" y="643.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">power meters</text>
+<text x="752.0" y="660.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">raw registers, every 5 s</text>
+<path d="M 822.0 526.0 L 822.0 570.0" fill="none" stroke="#605E5C" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="822.0,570.0 827.6,558.3 816.4,558.3" fill="#605E5C"/>
+<rect x="527.4" y="540.1" width="73.2" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="564.0" y="552.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">plant state</text>
+<path d="M 478.0 692.0 L 478.0 714.0" fill="none" stroke="#201F1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 650.0 692.0 L 650.0 714.0" fill="none" stroke="#201F1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 822.0 692.0 L 822.0 714.0" fill="none" stroke="#201F1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 478.0 714.0 L 990.0 714.0" fill="none" stroke="#201F1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1020.0" y="200.0" width="280.0" height="540.0" rx="10" ry="10" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.4"/>
+<text x="1036.0" y="228.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="bold" fill="#201F1E" text-anchor="start">Container: broker</text>
+<text x="1036.0" y="246.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Eclipse Mosquitto 2</text>
+<text x="1036.0" y="260.9" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Listener 1883, username and password,</text>
+<text x="1036.0" y="275.7" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">no TLS, no persistence</text>
+<rect x="1032.0" y="300.0" width="256.0" height="196.0" rx="8" ry="8" fill="#FAF9F8" stroke="#C8C6C4" stroke-width="1"/>
+<text x="1044.0" y="322.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="start">Telemetry topics (plant data out)</text>
+<rect x="1044.0" y="334.0" width="232.0" height="36.0" rx="6" ry="6" fill="#FFFFFF" stroke="#0078D4" stroke-width="1.6"/>
+<rect x="1044.0" y="334.0" width="8.0" height="36.0" rx="0" ry="0" fill="#0078D4" stroke="none" stroke-width="1.2"/>
+<text x="1062.0" y="357.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#201F1E" text-anchor="start">opcua/json/data/#</text>
+<rect x="1044.0" y="384.0" width="232.0" height="36.0" rx="6" ry="6" fill="#FFFFFF" stroke="#107C10" stroke-width="1.6"/>
+<rect x="1044.0" y="384.0" width="8.0" height="36.0" rx="0" ry="0" fill="#107C10" stroke="none" stroke-width="1.2"/>
+<text x="1062.0" y="407.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#201F1E" text-anchor="start">spBv1.0/Plant1/#</text>
+<rect x="1044.0" y="434.0" width="232.0" height="36.0" rx="6" ry="6" fill="#FFFFFF" stroke="#CA5010" stroke-width="1.6"/>
+<rect x="1044.0" y="434.0" width="8.0" height="36.0" rx="0" ry="0" fill="#CA5010" stroke="none" stroke-width="1.2"/>
+<text x="1062.0" y="457.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#201F1E" text-anchor="start">modbus/GW-UTIL-01/#</text>
+<rect x="1032.0" y="530.0" width="256.0" height="96.0" rx="8" ry="8" fill="#FFFBEF" stroke="#C19C00" stroke-width="1"/>
+<text x="1044.0" y="552.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="start">Control topic (commands in)</text>
+<rect x="1044.0" y="564.0" width="232.0" height="36.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C19C00" stroke-width="1.6"/>
+<rect x="1044.0" y="564.0" width="8.0" height="36.0" rx="0" ry="0" fill="#C19C00" stroke="none" stroke-width="1.2"/>
+<text x="1062.0" y="587.0" font-family="Consolas, 'Courier New', monospace" font-size="11.5" fill="#201F1E" text-anchor="start">sim/control</text>
+<text x="1036.0" y="662.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Both containers share localhost,</text>
+<text x="1036.0" y="676.9" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">so the simulator connects to</text>
+<text x="1036.0" y="691.7" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">localhost:1883.</text>
+<path d="M 990.0 714.0 L 990.0 398.0 L 1030.0 398.0" fill="none" stroke="#201F1E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1030.0,398.0 1017.7,392.0 1017.7,404.0" fill="#201F1E"/>
+<rect x="962.5" y="491.1" width="55.0" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="990.0" y="503.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="middle">publish</text>
+<path d="M 1030.0 582.0 L 950.0 582.0 L 950.0 308.0 L 906.0 308.0" fill="none" stroke="#C19C00" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="906.0,308.0 918.3,314.0 918.3,302.0" fill="#C19C00"/>
+<rect x="916.4" y="421.1" width="67.3" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="950.0" y="433.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#986F0B" text-anchor="middle">subscribe</text>
+<rect x="1390.0" y="150.0" width="350.0" height="250.0" rx="10" ry="10" fill="#F1FAF1" stroke="#0B6A0B" stroke-width="1.6"/>
+<text x="1406.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#201F1E" text-anchor="start">Microsoft Fabric Eventstream</text>
+<text x="1406.0" y="200.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">MQTT source</text>
+<text x="1406.0" y="232.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Connects to</text>
+<rect x="1406.0" y="242.0" width="318.0" height="30.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="1416.0" y="262.0" font-family="Consolas, 'Courier New', monospace" font-size="10" fill="#201F1E" text-anchor="start">tcp://&lt;dns-label&gt;.&lt;region&gt;.azurecontainer.io:1883</text>
+<text x="1406.0" y="294.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">with the broker username and password.</text>
+<text x="1406.0" y="312.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Subscribes to the three telemetry topic trees.</text>
+<text x="1406.0" y="360.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">Use one client ID per source. Two sources</text>
+<text x="1406.0" y="375.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">sharing an ID disconnect each other.</text>
+<rect x="1390.0" y="470.0" width="350.0" height="290.0" rx="10" ry="10" fill="#FAF9F8" stroke="#605E5C" stroke-width="1.4"/>
+<text x="1406.0" y="500.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#201F1E" text-anchor="start">MQTT Explorer</text>
+<text x="1406.0" y="520.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Desktop app on the presenter's laptop</text>
+<text x="1406.0" y="550.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Watches the live topics and publishes</text>
+<text x="1406.0" y="568.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">scenario commands to sim/control, for example:</text>
+<rect x="1406.0" y="590.0" width="318.0" height="98.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="1416.0" y="610.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">{</text>
+<text x="1416.0" y="626.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">  "scenario": "humidity_excursion",</text>
+<text x="1416.0" y="642.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">  "action": "start",</text>
+<text x="1416.0" y="658.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">  "duration_s": 900, "ramp_s": 0</text>
+<text x="1416.0" y="674.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">}</text>
+<text x="1406.0" y="714.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Stop a scenario with</text>
+<text x="1518.0" y="714.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">"action": "stop"</text>
+<path d="M 1290.0 398.0 L 1355.0 398.0 L 1355.0 275.0 L 1388.0 275.0" fill="none" stroke="#201F1E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1388.0,275.0 1375.7,269.0 1375.7,281.0" fill="#201F1E"/>
+<rect x="1321.4" y="316.1" width="67.3" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="1355.0" y="328.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="middle">subscribe</text>
+<path d="M 1390.0 640.0 L 1355.0 640.0 L 1355.0 582.0 L 1290.0 582.0" fill="none" stroke="#C19C00" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1290.0,582.0 1302.3,588.0 1302.3,576.0" fill="#C19C00"/>
+<rect x="1327.5" y="603.1" width="55.0" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="1355.0" y="615.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#986F0B" text-anchor="middle">publish</text>
+<path d="M 310.0 280.0 L 358.0 280.0" fill="none" stroke="#0063B1" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="358.0,280.0 345.7,274.0 345.7,286.0" fill="#0063B1"/>
+<rect x="315.7" y="253.1" width="36.6" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="334.0" y="265.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-weight="bold" fill="#0063B1" text-anchor="middle">pull</text>
+<text x="40.0" y="796.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#605E5C" text-anchor="start">The simulator only makes outbound connections to the broker. The broker is the single public endpoint (port 1883).</text>
+<text x="40.0" y="816.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#605E5C" text-anchor="start">Traffic is unencrypted, which is acceptable only because every value is synthetic.</text>
+</svg>

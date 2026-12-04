@@ -1,0 +1,16 @@
+{
+  "OperationId": "8aed5df3-e151-4b71-a382-7316365028b0",
+  "DisplayName": "Paint_Booth_contains_VehiclePassage_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "7334656891066299392",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "124177487595598",
+      "AttributeName": "AssetId"
+    },
+    "SecondColumn": {
+      "EntityId": "4035505183543",
+      "AttributeName": "AssetId"
+    }
+  }
+}

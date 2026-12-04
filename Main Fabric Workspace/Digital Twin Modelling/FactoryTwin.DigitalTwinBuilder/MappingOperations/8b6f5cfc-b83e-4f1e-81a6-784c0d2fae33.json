@@ -1,0 +1,41 @@
+{
+  "operationId": "8b6f5cfc-b83e-4f1e-81a6-784c0d2fae33",
+  "displayName": "PowerMeter_TwinPowerMeter1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "66510417215642",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "ActivePowerAvg",
+        "EntityTypePropertyName": "ActivePowerAvg"
+      },
+      {
+        "SourceColumn": "ActivePowerMax",
+        "EntityTypePropertyName": "ActivePowerMax"
+      },
+      {
+        "SourceColumn": "EnergyKWh",
+        "EntityTypePropertyName": "EnergyKWh"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinPowerMeter1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

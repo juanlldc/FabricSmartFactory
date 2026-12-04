@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLQueryset",
+    "displayName": "Eventhouse Table Setup",
+    "description": "Eventhouse Table Setup"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ca12e1b4-9104-9555-41f7-796ac1c2a545"
+  }
+}

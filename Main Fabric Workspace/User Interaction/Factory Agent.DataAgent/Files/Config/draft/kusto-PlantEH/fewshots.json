@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/fewShots/1.0.0/schema.json",
+  "fewShots": [
+    {
+      "id": "12ed2023-8e38-4631-8bba-92253c9480bb",
+      "question": "What is out of range right now?\n",
+      "query": "CurrentValues()\r\n| where OutOfRange == true and IsStale == false\r\n| project Area, AssetName, TagName = DisplayName, Value = round(ValueNum, 2), Unit, LowLimit, HighLimit, ReadingTime = SourceTs, ProcessOrder\r\n| order by ProcessOrder asc\r\n| project-away ProcessOrder\r\n\r\n"
+    },
+    {
+      "id": "5ce1aa0e-6a5f-4e20-83cf-9871a7824942",
+      "question": "Which assets are not reporting data?",
+      "query": "AssetDataHealth()\r\n| where Severity == \"Critical\"\r\n| project Area, AssetName, SourceProtocol, IssueType, Detail, LastSeen\r\n"
+    },
+    {
+      "id": "b06fdce5-e93d-45dd-84eb-e55250475bd1",
+      "question": "What is the current status of the presses?",
+      "query": "PressLatest()\r\n| order by ProcessOrder asc\r\n| project AssetName, Running, DieId, StrokeRate, Tonnage, ImbalancePct, DieImbalance, MainMotorTemp, ClutchAirPressure, OutOfRangeTags, LastUpdate"
+    },
+    {
+      "id": "62831982-aa76-499a-b682-acbe68d9ea8e",
+      "question": "How many vehicles passed and failed inspection today, and what were the failure reasons?",
+      "query": "let DayStart = startofday(now() - 5h) + 5h;\r\nVehicles\r\n| where CompletedTs >= DayStart\r\n| summarize Vehicles = count() by FinalResult, DefectCode\r\n| order by FinalResult asc, Vehicles desc"
+    },
+    {
+      "id": "dbebf022-0c51-44b2-b251-eb0121cd173e",
+      "question": "What was the hourly weld current per robot over the last 24 hours?\n",
+      "query": "TagStats1m\r\n| where Ts > ago(24h) and AssetType == \"WeldRobot\" and Tag == \"WeldCurrent\"\r\n| summarize WeldCurrentAvg = round(sum(Avg * Samples) / sum(Samples), 3), WeldCurrentMax = max(Max) by AssetId, Hour = bin(Ts, 1h)\r\n| order by AssetId asc, Hour asc\r\n"
+    },
+    {
+      "id": "8df213b5-7a9e-464f-9be9-117c4fd6df8c",
+      "question": "When was the paint booth humidity above its limit in the last 24 hours?\n",
+      "query": "TagStats1m\r\n| where Ts > ago(24h) and AssetId == \"Booth1\" and Tag == \"BoothHumidity\"\r\n| lookup kind=leftouter (TagMetadata | project AssetType, Tag, HighLimit) on AssetType, Tag\r\n| where Max > HighLimit\r\n| summarize FirstMinute = min(Ts), LastMinute = max(Ts), MinutesAbove = count(), Peak = max(Max), HighLimit = take_any(HighLimit)\r\n"
+    },
+    {
+      "id": "3cd8384a-3b6a-4927-9e03-ded1eba176f4",
+      "question": "Is the plant on a break right now?",
+      "query": "PlantShiftStatus()\r\n| project Status, Shift, BreakName, MinutesLeft, PlantLocalTime"
+    }
+  ]
+}

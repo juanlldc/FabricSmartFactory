@@ -1,0 +1,52 @@
+{
+  "properties": {
+    "activities": [
+      {
+        "type": "ForEach",
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@createArray('TwinPress1m','TwinWeldRobot1m','TwinPaintBooth1m','TwinOven1m','TwinAssemblyStation1m','TwinCompressor1m','TwinChiller1m','TwinPowerMeter1m','VehiclePassage','Vehicles')",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "type": "KustoQueryLanguage",
+              "typeProperties": {
+                "command": {
+                  "value": ".set-or-append @{item()} <| @{item()}_Next()",
+                  "type": "Expression"
+                },
+                "commandTimeout": "00:20:00"
+              },
+              "linkedService": {
+                "name": "PlantEH",
+                "properties": {
+                  "type": "KustoDatabase",
+                  "typeProperties": {
+                    "endpoint": "https://eventhouse.example.invalid",
+                    "workspaceId": "00000000-0000-0000-0000-000000000000",
+                    "database": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef"
+                  },
+                  "annotations": []
+                },
+                "objectId": "c5084abc-6b38-4f49-b120-d80c33fa95c7"
+              },
+              "policy": {
+                "timeout": "0.12:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureInput": false,
+                "secureOutput": false
+              },
+              "name": "UpdateTwin",
+              "dependsOn": []
+            }
+          ]
+        },
+        "name": "ForEach1",
+        "dependsOn": []
+      }
+    ]
+  }
+}

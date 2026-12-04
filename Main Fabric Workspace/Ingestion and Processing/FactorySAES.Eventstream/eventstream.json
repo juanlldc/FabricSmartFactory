@@ -1,0 +1,582 @@
+{
+  "sources": [
+    {
+      "id": "84fde3df-f6ee-4cb4-a4c8-c8328700147c",
+      "name": "Sparkplug",
+      "type": "Mqtt",
+      "properties": {
+        "dataConnectionId": "00000000-0000-0000-0000-000000000000",
+        "serverVersion": "V5",
+        "topic": "spBv1.0/#"
+      }
+    },
+    {
+      "id": "98bf5815-f99c-4c2d-b90a-116fdd959736",
+      "name": "MODBUS",
+      "type": "Mqtt",
+      "properties": {
+        "dataConnectionId": "00000000-0000-0000-0000-000000000000",
+        "serverVersion": "V5",
+        "topic": "modbus/#"
+      },
+      "inputSchemas": [
+        {
+          "name": "135zcuk",
+          "schema": {
+            "columns": [
+              {
+                "name": "gatewayId",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "unitId",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollTimestamp",
+                "type": "DateTime",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollStatus",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "functionCode",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "registers",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "40001",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40002",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40003",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40004",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40005",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40006",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40007",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        },
+        {
+          "name": "ftc910",
+          "schema": {
+            "columns": [
+              {
+                "name": "gatewayId",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "unitId",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollTimestamp",
+                "type": "DateTime",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollStatus",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "functionCode",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "registers",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "40001",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40002",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40003",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40004",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        },
+        {
+          "name": "fyxn0v",
+          "schema": {
+            "columns": [
+              {
+                "name": "topic",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "payload",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cc9c32a9-68f3-428a-a3f4-3ee5196b464b",
+      "name": "OPCUA",
+      "type": "Mqtt",
+      "properties": {
+        "dataConnectionId": "00000000-0000-0000-0000-000000000000",
+        "serverVersion": "V5",
+        "topic": "opcua/#"
+      },
+      "inputSchemas": [
+        {
+          "name": "135zcuk",
+          "schema": {
+            "columns": [
+              {
+                "name": "gatewayId",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "unitId",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollTimestamp",
+                "type": "DateTime",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollStatus",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "functionCode",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "registers",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "40001",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40002",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40003",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40004",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40005",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40006",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40007",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        },
+        {
+          "name": "ftc910",
+          "schema": {
+            "columns": [
+              {
+                "name": "gatewayId",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "unitId",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollTimestamp",
+                "type": "DateTime",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollStatus",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "functionCode",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "registers",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "40001",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40002",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40003",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40004",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        },
+        {
+          "name": "fyxn0v",
+          "schema": {
+            "columns": [
+              {
+                "name": "topic",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "payload",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "destinations": [
+    {
+      "id": "01f52b99-9cb4-457d-b5bc-89f7a2236926",
+      "name": "OpcUaOut",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "databaseName": "PlantEH",
+        "tableName": "OpcEvents",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "SqlCode"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "SqlCode",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "864ceb24-19ba-4917-a4c9-2fb04293d996",
+      "name": "SparkplugOut",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "databaseName": "PlantEH",
+        "tableName": "SparkplugEvents",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "SqlCode"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "SqlCode",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    },
+    {
+      "id": "bda9499e-1baa-49e4-a244-4e5e45c6dc71",
+      "name": "ModbusOut",
+      "type": "Eventhouse",
+      "properties": {
+        "dataIngestionMode": "ProcessedIngestion",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "databaseName": "PlantEH",
+        "tableName": "ModbusEvents",
+        "inputSerialization": {
+          "type": "Json",
+          "properties": {
+            "encoding": "UTF8"
+          }
+        }
+      },
+      "inputNodes": [
+        {
+          "name": "SqlCode"
+        }
+      ],
+      "inputSchemas": [
+        {
+          "name": "SqlCode",
+          "schema": {
+            "columns": []
+          }
+        }
+      ]
+    }
+  ],
+  "streams": [
+    {
+      "id": "c123ccd9-d543-46b6-992b-7bcc8158e78a",
+      "name": "FactorySAES-stream",
+      "type": "DefaultStream",
+      "properties": {},
+      "inputNodes": [
+        {
+          "name": "MODBUS"
+        },
+        {
+          "name": "OPCUA"
+        },
+        {
+          "name": "Sparkplug"
+        }
+      ]
+    }
+  ],
+  "operators": [
+    {
+      "name": "SqlCode",
+      "type": "SQL",
+      "inputNodes": [
+        {
+          "name": "FactorySAES-stream"
+        }
+      ],
+      "properties": {
+        "query": "SELECT *\nINTO [OpcUaOut]\nFROM [FactorySAES-stream]\nWHERE MessageType = 'ua-data'\n\nSELECT *\nINTO [SparkplugOut]\nFROM [FactorySAES-stream]\nWHERE topic.namespace = 'spBv1.0'\n\nSELECT *\nINTO [ModbusOut]\nFROM [FactorySAES-stream]\nWHERE gatewayId IS NOT NULL",
+        "advancedSettings": {
+          "eventsOutOfOrderPolicy": "Drop",
+          "eventsOutOfOrderMaxDelayInSeconds": 0,
+          "eventsLateArrivalMaxDelayInSeconds": 5
+        }
+      },
+      "inputSchemas": [
+        {
+          "name": "FactorySAES-stream",
+          "schema": {
+            "columns": [
+              {
+                "name": "gatewayId",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "unitId",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollTimestamp",
+                "type": "DateTime",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "pollStatus",
+                "type": "Nvarchar(max)",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "functionCode",
+                "type": "BigInt",
+                "fields": null,
+                "items": null
+              },
+              {
+                "name": "registers",
+                "type": "Record",
+                "fields": [
+                  {
+                    "name": "40001",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40002",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  },
+                  {
+                    "name": "40003",
+                    "type": "BigInt",
+                    "fields": null,
+                    "items": null
+                  }
+                ],
+                "items": null
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "compatibilityLevel": "1.1"
+}

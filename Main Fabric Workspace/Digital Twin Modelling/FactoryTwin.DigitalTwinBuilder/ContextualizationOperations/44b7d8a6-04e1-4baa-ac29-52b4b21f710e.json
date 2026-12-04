@@ -1,0 +1,16 @@
+{
+  "OperationId": "44b7d8a6-04e1-4baa-ac29-52b4b21f710e",
+  "DisplayName": "Weld_Robot_contains_VehiclePassage_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "3559296239027964928",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "4729296379258",
+      "AttributeName": "AssetId"
+    },
+    "SecondColumn": {
+      "EntityId": "4035505183543",
+      "AttributeName": "AssetId"
+    }
+  }
+}

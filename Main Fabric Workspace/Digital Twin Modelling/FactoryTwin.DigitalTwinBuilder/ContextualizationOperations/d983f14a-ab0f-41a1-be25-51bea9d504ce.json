@@ -1,0 +1,16 @@
+{
+  "OperationId": "d983f14a-ab0f-41a1-be25-51bea9d504ce",
+  "DisplayName": "AssemblyStation_contains_VehiclePassage_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "2233826752946878464",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "17757017697023",
+      "AttributeName": "AssetId"
+    },
+    "SecondColumn": {
+      "EntityId": "4035505183543",
+      "AttributeName": "AssetId"
+    }
+  }
+}

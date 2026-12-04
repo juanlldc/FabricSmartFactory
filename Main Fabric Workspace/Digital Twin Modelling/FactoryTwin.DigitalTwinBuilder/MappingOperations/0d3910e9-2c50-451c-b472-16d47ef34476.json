@@ -1,0 +1,57 @@
+{
+  "operationId": "0d3910e9-2c50-451c-b472-16d47ef34476",
+  "displayName": "Oven_TwinOven1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "92493282632223",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "ZoneTemp1Avg",
+        "EntityTypePropertyName": "ZoneTemp1Avg"
+      },
+      {
+        "SourceColumn": "ZoneTemp2Avg",
+        "EntityTypePropertyName": "ZoneTemp2Avg"
+      },
+      {
+        "SourceColumn": "ZoneTemp3Avg",
+        "EntityTypePropertyName": "ZoneTemp3Avg"
+      },
+      {
+        "SourceColumn": "ZoneTemp3Max",
+        "EntityTypePropertyName": "ZoneTemp3Max"
+      },
+      {
+        "SourceColumn": "ZoneTemp4Avg",
+        "EntityTypePropertyName": "ZoneTemp4Avg"
+      },
+      {
+        "SourceColumn": "ConveyorSpeedAvg",
+        "EntityTypePropertyName": "ConveyorSpeedAvg"
+      },
+      {
+        "SourceColumn": "GasFlowAvg",
+        "EntityTypePropertyName": "GasFlowAvg"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinOven1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

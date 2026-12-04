@@ -1,0 +1,16 @@
+{
+  "OperationId": "2e00f908-446d-4051-9421-09ba217ecad7",
+  "DisplayName": "Line_contains_Oven_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "276278478872610816",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "101979028988205",
+      "AttributeName": "Line"
+    },
+    "SecondColumn": {
+      "EntityId": "92493282632223",
+      "AttributeName": "Line"
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "Id": "116368224289707",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Chiller",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "7626307947050237952",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237953",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237954",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237955",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237956",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237957",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237958",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "7626307947050237952",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237953",
+      "Name": "SupplyTempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237954",
+      "Name": "ReturnTempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237955",
+      "Name": "SupplyTempMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "7626307947050237956",
+      "Name": "StatusWord",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ]
+}

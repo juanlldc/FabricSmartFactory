@@ -1,0 +1,2305 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/operationsAgents/definition/1.0.0/schema.json",
+  "configuration": {
+    "instructions": "Business goals\n\nTell me within minutes about major process problems and major data problems at the plant1 automotive assembly plant, and stay quiet about brief or minor deviations that the dashboard already shows.\n\n*** Operational Instructions ***\n1. Alert me when \u0022ValueNum\u0022 crosses below 89 for the asset with \u0022AssetId\u0022 equal to \u0022Comp01\u0022 where \u0022Tag\u0022 is \u0022DischargePressure\u0022.\n2. Alert me when \u0022ValueNum\u0022 crosses above 75 for each asset where \u0022Tag\u0022 is \u0022BoothHumidity\u0022.\n3. Alert me when \u0022ValueNum\u0022 crosses above 12 for each asset where \u0022Tag\u0022 is \u0022WeldCurrent\u0022.\n4. Alert me when \u0022ValueNum\u0022 crosses above 64 for each asset where \u0022Tag\u0022 is \u0022Axis2GearboxTemp\u0022.\n5. Alert me when \u0022ValueNum\u0022 crosses above 70 for each asset where \u0022AssetType\u0022 is \u0022AssemblyStation\u0022 and \u0022Tag\u0022 is \u0022CycleTime\u0022.\n6. Alert me when \u0022ValueNum\u0022 crosses above 105 for each asset where \u0022Tag\u0022 is \u0022DischargeTemp\u0022.\n7. Alert me when \u0022ValueNum\u0022 crosses above 195 for each asset where \u0022Tag\u0022 is \u0022ZoneTemp3\u0022.\n8. Alert me when \u0022ValueNum\u0022 crosses above 80 for each asset where \u0022Tag\u0022 is \u0022MainMotorTemp\u0022.\n9. Alert me when \u0022ValueNum\u0022 crosses above 18 for each asset where \u0022Tag\u0022 is \u0022ReturnTemp\u0022.\n\n*** Semantic Instructions ***\n- Use only the table PlantTelemetry. Each row is one reading of one measurement on one asset.\n- The monitored object is an asset, identified by the column \u0022AssetId\u0022 in table PlantTelemetry.\n- \u0022Tag\u0022 is the name of the measurement. \u0022ValueNum\u0022 is the reading, stored as a number. \u0022Area\u0022 is the plant area of the asset. \u0022AssetType\u0022 is the kind of asset. \u0022SourceTs\u0022 is the time of the reading in UTC.\n- Every rule has the same form. Take the rows where \u0022Tag\u0022 equals the tag named in the rule. For each \u0022AssetId\u0022, compare the stored \u0022ValueNum\u0022 of the latest row with the number in the rule.\n- Nothing has to be computed, averaged, joined or looked up. Every field used is a stored column of PlantTelemetry.\n- The numbers in the rules are fixed values. They are not stored in any table and do not need to appear in the message.\n- Ignore rows where \u0022ValueNum\u0022 is empty.\n- Alert when \u0022ValueNum\u0022 is beyond the number in this run and was not beyond it in the previous run. Do not alert again while it stays beyond it.\n- The numbers are set beyond the normal operating limits on purpose, so that only major problems alert.\n- Do not alert on any tag that is not named in rules 1 to 9.\n- DischargePressure is compressed air pressure in psi. BoothHumidity is paint booth humidity in %RH. WeldCurrent is weld current in kA. Axis2GearboxTemp is robot gearbox temperature in degC. CycleTime is assembly station cycle time in seconds. DischargeTemp is compressor discharge temperature in degC. ZoneTemp3 is oven cure zone temperature in degC. MainMotorTemp is press motor temperature in degC. ReturnTemp is chiller return water temperature in degC.\n- In the message give \u0022Area\u0022, \u0022AssetId\u0022, \u0022Tag\u0022 and \u0022ValueNum\u0022, taken from the row that triggered the rule. Do not add anything else.\n- Action: send me a Teams message. Do not take any other action.",
+    "dataSources": {
+      "c5084abc-6b38-4f49-b120-d80c33fa95c7": {
+        "id": "c5084abc-6b38-4f49-b120-d80c33fa95c7",
+        "type": "KustoDatabase",
+        "workspaceId": "c08bf62f-dcd1-45c7-a8f1-7a7851262780"
+      }
+    },
+    "actions": {}
+  },
+  "playbook": {
+    "OntologyDefinitions": {
+      "AssetTelemetryReading__assembly_station_cycle_time_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest non-empty cycle time telemetry reading per assembly-station asset and tag at plant1, sourced from PlantTelemetry.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Site == \u0027plant1\u0027 and AssetType == \u0027AssemblyStation\u0027 and Tag == \u0027CycleTime\u0027 and isnotnull(ValueNum)",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__assembly_station_cycle_time_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Event timestamp of the telemetry reading, sourced from PlantTelemetry.SourceTs.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__assembly_station_cycle_time_high.AssemblyStationCycleTimeSeconds": {
+        "$type": "data",
+        "IRI": "AssemblyStationCycleTimeSeconds",
+        "DocumentId": "",
+        "Name": "AssemblyStationCycleTimeSeconds",
+        "Description": "Cycle time reading in seconds for assembly-station assets, sourced from PlantTelemetry.ValueNum after filters.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__assembly_station_cycle_time_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the triggering telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__assembly_station_cycle_time_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest telemetry row per asset and tag.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__assembly_station_cycle_time_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry measurement tag name, sourced from PlantTelemetry.Tag on the latest telemetry row per asset.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__assembly_station_cycle_time_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Raw numeric telemetry reading value from PlantTelemetry.ValueNum on the latest row per asset and tag.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__assembly_station_cycle_time_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Composite identifier for the telemetry reading, formed by concatenating AssetId and Tag with a \u0027|\u0027 separator.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingsnippet",
+          "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest Axis2 gearbox temperature telemetry per asset and tag at plant1, sourced from PlantTelemetry.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Site == \u0022plant1\u0022 and Tag == \u0022Axis2GearboxTemp\u0022",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Asset and tag identifier, concatenating AssetId and Tag from PlantTelemetry.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingsnippet",
+          "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Event timestamp of the telemetry reading, sourced from PlantTelemetry.SourceTs.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high.Axis2GearboxTempDegc": {
+        "$type": "data",
+        "IRI": "Axis2GearboxTempDegc",
+        "DocumentId": "",
+        "Name": "Axis2GearboxTempDegc",
+        "Description": "Axis2 gearbox temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for the Axis2GearboxTemp tag.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the latest reading row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest reading row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry measurement name, sourced from PlantTelemetry.Tag on the latest reading row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_axis2_gearbox_temp_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Raw numeric telemetry reading value, sourced from PlantTelemetry.ValueNum on the latest reading row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest BoothHumidity telemetry reading per asset at plant1, one row per AssetId and Tag from PlantTelemetry.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027BoothHumidity\u0027 and isnotnull(ValueNum)",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Asset and tag identifier for the reading, derived by concatenating AssetId and Tag from PlantTelemetry.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingsnippet",
+          "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Timestamp of the latest telemetry reading, sourced from PlantTelemetry.SourceTs.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset for this telemetry reading, sourced from PlantTelemetry.AssetId.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry measurement name for this reading, sourced from PlantTelemetry.Tag.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area associated with the asset for this telemetry reading, sourced from PlantTelemetry.Area.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Numeric telemetry reading value for BoothHumidity, sourced from PlantTelemetry.ValueNum.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_booth_humidity_high.BoothHumidityPercentRh": {
+        "$type": "data",
+        "IRI": "BoothHumidityPercentRh",
+        "DocumentId": "",
+        "Name": "BoothHumidityPercentRh",
+        "Description": "Paint booth humidity reading in percent relative humidity, using ValueNum from BoothHumidity rows in PlantTelemetry.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest telemetry reading per asset and tag from PlantTelemetry at plant1, after row-reducing to the most recent SourceTs per AssetId and Tag within the query window.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Asset-level identifier for the reading, sourced from PlantTelemetry.AssetId after row-reduction.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Event time of the telemetry reading, sourced from PlantTelemetry.SourceTs after row-reduction.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low.DischargePressurePsi": {
+        "$type": "data",
+        "IRI": "DischargePressurePsi",
+        "DocumentId": "",
+        "Name": "DischargePressurePsi",
+        "Description": "Compressed air discharge pressure in psi, sourced from PlantTelemetry.ValueNum for rows where Tag = \u0027DischargePressure\u0027 and AssetId = \u0027Comp01\u0027 after latest-per-asset-and-tag reduction.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the selected telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the selected telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry measurement tag name, sourced from PlantTelemetry.Tag on the selected telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_comp01_discharge_pressure_low.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Raw numeric telemetry reading value, sourced from PlantTelemetry.ValueNum on the selected telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest discharge temperature telemetry reading per asset and tag at plant1, one row per (AssetId, Tag) using the most recent SourceTs within the scheduler window.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Tag == \u0027DischargeTemp\u0027 and isnotnull(ValueNum)",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Composite identifier for the telemetry reading, formed by concatenating AssetId and Tag from PlantTelemetry.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingsnippet",
+          "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Business event time of the latest discharge temperature reading, sourced from PlantTelemetry.SourceTs.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset, sourced from the Area column on the latest PlantTelemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset, sourced from the AssetId column on the latest PlantTelemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry measurement name, sourced from the Tag column on the latest PlantTelemetry row (always \u0027DischargeTemp\u0027 for this entity).",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Numeric telemetry reading value from the latest PlantTelemetry row, before any semantic interpretation.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_discharge_temp_high.DischargeTempDegc": {
+        "$type": "data",
+        "IRI": "DischargeTempDegc",
+        "DocumentId": "",
+        "Name": "DischargeTempDegc",
+        "Description": "Compressor discharge temperature in degrees Celsius per asset and tag, using the latest PlantTelemetry row with Tag = \u0027DischargeTemp\u0027 and non-null ValueNum.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest main motor temperature telemetry reading per asset and tag at plant1, one row per AssetId\u2013Tag pair with a non-null numeric value.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027MainMotorTemp\u0027 and isnotnull(ValueNum)",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Identifier for the telemetry reading, sourced from PlantTelemetry.AssetId after row-reduction per AssetId\u2013Tag.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Event time of the telemetry reading, sourced from PlantTelemetry.SourceTs for the latest row per AssetId\u2013Tag.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high.MainMotorTempDegc": {
+        "$type": "data",
+        "IRI": "MainMotorTempDegc",
+        "DocumentId": "",
+        "Name": "MainMotorTempDegc",
+        "Description": "Main motor temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for Tag = \u0027MainMotorTemp\u0027.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset, sourced from the Area column on the latest PlantTelemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset, sourced from the AssetId column on the latest PlantTelemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry tag name for the measurement, sourced from the Tag column on the latest PlantTelemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_main_motor_temp_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Raw numeric telemetry reading value, sourced from the ValueNum column on the latest PlantTelemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest chiller return water temperature reading per asset and tag at plant1, one row per PlantTelemetry record after scoping and latest-per-asset/tag reduction.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027ReturnTemp\u0027 and isnotnull(ValueNum)",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Event timestamp of the telemetry reading, sourced from PlantTelemetry.SourceTs after latest-per-asset/tag reduction.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high.ReturnTempDegc": {
+        "$type": "data",
+        "IRI": "ReturnTempDegc",
+        "DocumentId": "",
+        "Name": "ReturnTempDegc",
+        "Description": "Chiller return water temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for ReturnTemp rows.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the latest qualifying reading row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest qualifying reading row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry measurement tag name, sourced from PlantTelemetry.Tag on the latest qualifying reading row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Raw numeric telemetry reading value, sourced from PlantTelemetry.ValueNum on the latest qualifying row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_return_temp_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Entity identifier built by concatenating AssetId and Tag with a \u0027|\u0027 separator from the latest qualifying PlantTelemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingsnippet",
+          "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest weld current telemetry reading per asset and tag at plant1, sourced from PlantTelemetry after scoping to plant1 and weld-current rows and taking the latest SourceTs per (AssetId, Tag).",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027WeldCurrent\u0027 and isnotnull(ValueNum)",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Composite identifier for the weld current telemetry reading, formed by concatenating AssetId and Tag with a pipe separator.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingsnippet",
+          "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Event timestamp of the latest weld current telemetry reading, sourced from PlantTelemetry.SourceTs.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high.WeldCurrentKa": {
+        "$type": "data",
+        "IRI": "WeldCurrentKa",
+        "DocumentId": "",
+        "Name": "WeldCurrentKa",
+        "Description": "Weld current value in kiloamps for the latest reading per asset and tag, sourced from PlantTelemetry.ValueNum after filtering to Tag == \u0027WeldCurrent\u0027 and non-null values.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset for this weld current reading, sourced from PlantTelemetry.Area.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset associated with this weld current reading, sourced from PlantTelemetry.AssetId.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry tag name for this reading, constrained to \u0027WeldCurrent\u0027, sourced from PlantTelemetry.Tag.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_weld_current_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Raw numeric telemetry value for the latest weld current reading, sourced from PlantTelemetry.ValueNum.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high": {
+        "$type": "class",
+        "IRI": "AssetTelemetryReading",
+        "DocumentId": "",
+        "Name": "AssetTelemetryReading",
+        "Description": "Latest ZoneTemp3 temperature reading per asset at plant1, one row per AssetId using the most recent non-null ValueNum within the evaluation window.",
+        "DataLink": {
+          "$type": "kustogroundingtable",
+          "TableName": "PlantTelemetry",
+          "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027ZoneTemp3\u0027 and isnotnull(ValueNum)",
+          "RowReduction": "summarize arg_max(SourceTs, *) by AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high.Id": {
+        "$type": "data",
+        "IRI": "Id",
+        "DocumentId": "",
+        "Name": "Id",
+        "Description": "Asset identifier for this telemetry reading, sourced from PlantTelemetry.AssetId after row reduction.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 0,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high.Timestamp": {
+        "$type": "data",
+        "IRI": "Timestamp",
+        "DocumentId": "",
+        "Name": "Timestamp",
+        "Description": "Event time of the telemetry reading, sourced from PlantTelemetry.SourceTs after row reduction.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "datetime",
+        "Kind": 2,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "SourceTs"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high.ZoneTemp3Degc": {
+        "$type": "data",
+        "IRI": "ZoneTemp3Degc",
+        "DocumentId": "",
+        "Name": "ZoneTemp3Degc",
+        "Description": "Oven cure zone 3 temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for Tag=\u0027ZoneTemp3\u0027 after row reduction.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high.Area": {
+        "$type": "data",
+        "IRI": "Area",
+        "DocumentId": "",
+        "Name": "Area",
+        "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the latest qualifying telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Area"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high.AssetId": {
+        "$type": "data",
+        "IRI": "AssetId",
+        "DocumentId": "",
+        "Name": "AssetId",
+        "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest qualifying telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "AssetId"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high.Tag": {
+        "$type": "data",
+        "IRI": "Tag",
+        "DocumentId": "",
+        "Name": "Tag",
+        "Description": "Telemetry tag name for this reading, sourced from PlantTelemetry.Tag on the latest qualifying telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "string",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "Tag"
+        }
+      },
+      "AssetTelemetryReading__asset_zone_temp3_high.ValueNum": {
+        "$type": "data",
+        "IRI": "ValueNum",
+        "DocumentId": "",
+        "Name": "ValueNum",
+        "Description": "Raw numeric telemetry value for this reading, sourced from PlantTelemetry.ValueNum on the latest qualifying telemetry row.",
+        "DomainClassIRI": "AssetTelemetryReading",
+        "RangeDataType": "real",
+        "Kind": 1,
+        "DataLink": {
+          "$type": "kustogroundingcol",
+          "ColumnName": "ValueNum"
+        }
+      }
+    },
+    "RuleDefinitions": {
+      "24929371-7ca4-4bce-9986-32cb1a1cd33a": {
+        "Id": "24929371-7ca4-4bce-9986-32cb1a1cd33a",
+        "Name": "Asset Comp01 Discharge Pressure Low",
+        "Description": "Alert when DischargePressure ValueNum for AssetId=Comp01 crosses below 89 psi compared to the previous run, per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "declare query_parameters(startTime:datetime, endTime:datetime);\n// AssetTelemetryReading: latest discharge pressure reading for asset Comp01 at plant1\n[\u0027PlantTelemetry\u0027] | where [\u0027SourceTs\u0027] between (startTime .. endTime)\n| where [\u0027Site\u0027] == \u0022plant1\u0022\n| where [\u0027AssetId\u0027] == \u0022Comp01\u0022\n    and [\u0027Tag\u0027] == \u0022DischargePressure\u0022\n    and [\u0027Tag\u0027] == \u0022DischargePressure\u0022\n// Ignore rows without a numeric value\n| where isnotnull([\u0027ValueNum\u0027])\n// Pick the latest reading per asset and tag by SourceTs\n| summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027]\n// Project entity fields\n| project\n    Id = [\u0027AssetId\u0027],\n    Timestamp = [\u0027SourceTs\u0027],\n    DischargePressurePsi = [\u0027ValueNum\u0027],\n    Area = [\u0027Area\u0027],\n    AssetId = [\u0027AssetId\u0027],\n    Tag = [\u0027Tag\u0027],\n    ValueNum = [\u0027ValueNum\u0027]",
+          "Description": "Alert when DischargePressure ValueNum for AssetId=Comp01 crosses below 89 psi compared to the previous run, per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "DischargePressurePsi"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "DischargePressurePsi",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u002224929371-7ca4-4bce-9986-32cb1a1cd33a\u0022 value_field=\u0022DischargePressurePsi\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\n[\u0027PlantTelemetry\u0027]\r\n| where [\u0027AssetId\u0027] == instanceId\r\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n| where [\u0027Tag\u0027] == \u0022DischargePressure\u0022\r\n| where isnotnull([\u0027ValueNum\u0027])\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesbelow",
+          "DataPropertyName": "DischargePressurePsi",
+          "Threshold": 89
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest telemetry reading per asset and tag from PlantTelemetry at plant1, after row-reducing to the most recent SourceTs per AssetId and Tag within the query window.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Asset-level identifier for the reading, sourced from PlantTelemetry.AssetId after row-reduction.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Event time of the telemetry reading, sourced from PlantTelemetry.SourceTs after row-reduction.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "DischargePressurePsi": {
+            "$type": "data",
+            "IRI": "DischargePressurePsi",
+            "DocumentId": "",
+            "Name": "DischargePressurePsi",
+            "Description": "Compressed air discharge pressure in psi, sourced from PlantTelemetry.ValueNum for rows where Tag = \u0027DischargePressure\u0027 and AssetId = \u0027Comp01\u0027 after latest-per-asset-and-tag reduction.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the selected telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the selected telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry measurement tag name, sourced from PlantTelemetry.Tag on the selected telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Raw numeric telemetry reading value, sourced from PlantTelemetry.ValueNum on the selected telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          }
+        }
+      },
+      "88a25a3a-a4d0-47a9-a1c4-9e0a887f82d7": {
+        "Id": "88a25a3a-a4d0-47a9-a1c4-9e0a887f82d7",
+        "Name": "Asset Booth Humidity High",
+        "Description": "Alert when BoothHumidity ValueNum crosses above 75 %RH per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "// AssetTelemetryReading: latest BoothHumidity telemetry per asset at plant1\ndeclare query_parameters(startTime:datetime, endTime:datetime);\nlet BoothHumidityFacts =\n    [\u0027PlantTelemetry\u0027]\n    | where [\u0027SourceTs\u0027] between (startTime .. endTime)\n    // Restrict to plant1 and BoothHumidity tag, and ignore rows without a numeric value\n    | where [\u0027Site\u0027] == \u0022plant1\u0022\n    | where [\u0027Tag\u0027] == \u0022BoothHumidity\u0022\n    | where isnotnull([\u0027ValueNum\u0027]);\nlet AssetTelemetryReading =\n    BoothHumidityFacts\n    // Pick the latest reading per AssetId\u002BTag by SourceTs\n    | summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027]\n    // Project entity fields\n    | project\n        Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027]),\n        Timestamp = [\u0027SourceTs\u0027],\n        AssetId = [\u0027AssetId\u0027],\n        Tag = [\u0027Tag\u0027],\n        Area = [\u0027Area\u0027],\n        ValueNum = [\u0027ValueNum\u0027],\n        BoothHumidityPercentRh = [\u0027ValueNum\u0027];\nAssetTelemetryReading",
+          "Description": "Alert when BoothHumidity ValueNum crosses above 75 %RH per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "BoothHumidityPercentRh"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "BoothHumidityPercentRh",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u002288a25a3a-a4d0-47a9-a1c4-9e0a887f82d7\u0022 value_field=\u0022BoothHumidityPercentRh\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\nlet BoothHumidityFacts =\r\n    [\u0027PlantTelemetry\u0027]\r\n    | where [\u0027Site\u0027] == \u0022plant1\u0022\r\n    | where [\u0027Tag\u0027] == \u0022BoothHumidity\u0022\r\n    | where isnotnull([\u0027ValueNum\u0027])\r\n    | where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n    | extend Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027])\r\n    | where Id == instanceId;\r\nBoothHumidityFacts\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "BoothHumidityPercentRh",
+          "Threshold": 75
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest BoothHumidity telemetry reading per asset at plant1, one row per AssetId and Tag from PlantTelemetry.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027BoothHumidity\u0027 and isnotnull(ValueNum)",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Asset and tag identifier for the reading, derived by concatenating AssetId and Tag from PlantTelemetry.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingsnippet",
+              "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Timestamp of the latest telemetry reading, sourced from PlantTelemetry.SourceTs.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset for this telemetry reading, sourced from PlantTelemetry.AssetId.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry measurement name for this reading, sourced from PlantTelemetry.Tag.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area associated with the asset for this telemetry reading, sourced from PlantTelemetry.Area.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Numeric telemetry reading value for BoothHumidity, sourced from PlantTelemetry.ValueNum.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "BoothHumidityPercentRh": {
+            "$type": "data",
+            "IRI": "BoothHumidityPercentRh",
+            "DocumentId": "",
+            "Name": "BoothHumidityPercentRh",
+            "Description": "Paint booth humidity reading in percent relative humidity, using ValueNum from BoothHumidity rows in PlantTelemetry.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          }
+        }
+      },
+      "3fa47bc0-b052-414c-8d99-36d4d07dc497": {
+        "Id": "3fa47bc0-b052-414c-8d99-36d4d07dc497",
+        "Name": "Asset Weld Current High",
+        "Description": "Alert when WeldCurrent ValueNum crosses above 12 kA per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "declare query_parameters(startTime:datetime, endTime:datetime);\n// AssetTelemetryReading: latest weld current telemetry per asset and tag at plant1\n[\u0027PlantTelemetry\u0027]\n| where [\u0027SourceTs\u0027] between (startTime .. endTime) // parameterized time window for latest selection\n| where [\u0027Site\u0027] == \u0022plant1\u0022 // scope to plant1 only\n| where [\u0027Tag\u0027] == \u0022WeldCurrent\u0022 // select weld current telemetry stream\n| where isnotnull([\u0027ValueNum\u0027]) // ignore rows without a numeric value\n| summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027] // latest reading per (AssetId, Tag)\n| project\n    Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027]), // composite entity identifier\n    Timestamp = [\u0027SourceTs\u0027], // event timestamp of the latest reading\n    WeldCurrentKa = [\u0027ValueNum\u0027], // weld_current_ka condition_input signal\n    Area = [\u0027Area\u0027],\n    AssetId = [\u0027AssetId\u0027],\n    Tag = [\u0027Tag\u0027],\n    ValueNum = [\u0027ValueNum\u0027]",
+          "Description": "Alert when WeldCurrent ValueNum crosses above 12 kA per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "WeldCurrentKa"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "WeldCurrentKa",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u00223fa47bc0-b052-414c-8d99-36d4d07dc497\u0022 value_field=\u0022WeldCurrentKa\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\n[\u0027PlantTelemetry\u0027]\r\n| where [\u0027Site\u0027] == \u0022plant1\u0022\r\n| where [\u0027Tag\u0027] == \u0022WeldCurrent\u0022\r\n| where isnotnull([\u0027ValueNum\u0027])\r\n| extend Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027])\r\n| where Id == instanceId\r\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "WeldCurrentKa",
+          "Threshold": 12
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest weld current telemetry reading per asset and tag at plant1, sourced from PlantTelemetry after scoping to plant1 and weld-current rows and taking the latest SourceTs per (AssetId, Tag).",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027WeldCurrent\u0027 and isnotnull(ValueNum)",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Composite identifier for the weld current telemetry reading, formed by concatenating AssetId and Tag with a pipe separator.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingsnippet",
+              "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Event timestamp of the latest weld current telemetry reading, sourced from PlantTelemetry.SourceTs.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "WeldCurrentKa": {
+            "$type": "data",
+            "IRI": "WeldCurrentKa",
+            "DocumentId": "",
+            "Name": "WeldCurrentKa",
+            "Description": "Weld current value in kiloamps for the latest reading per asset and tag, sourced from PlantTelemetry.ValueNum after filtering to Tag == \u0027WeldCurrent\u0027 and non-null values.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset for this weld current reading, sourced from PlantTelemetry.Area.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset associated with this weld current reading, sourced from PlantTelemetry.AssetId.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry tag name for this reading, constrained to \u0027WeldCurrent\u0027, sourced from PlantTelemetry.Tag.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Raw numeric telemetry value for the latest weld current reading, sourced from PlantTelemetry.ValueNum.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          }
+        }
+      },
+      "866faabe-c2dc-41e0-aeea-c870fd32add0": {
+        "Id": "866faabe-c2dc-41e0-aeea-c870fd32add0",
+        "Name": "Asset Axis2 Gearbox Temp High",
+        "Description": "Alert when Axis2GearboxTemp ValueNum crosses above 64 degC per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "// AssetTelemetryReading: latest PlantTelemetry reading per AssetId and Tag at plant1 for Axis2 gearbox temperature\ndeclare query_parameters(startTime:datetime, endTime:datetime);\nlet PlantTelemetryFiltered =\n    [\u0027PlantTelemetry\u0027]\n    // Restrict to plant1 site\n    | where [\u0027Site\u0027] == \u0022plant1\u0022\n    // Select Axis2 gearbox temperature tag\n    | where [\u0027Tag\u0027] == \u0022Axis2GearboxTemp\u0022\n    // Apply scheduler-provided time window\n    | where [\u0027SourceTs\u0027] between (startTime .. endTime)\n    // Ignore rows where ValueNum is empty\n    | where isnotnull([\u0027ValueNum\u0027]);\nlet LatestPerAssetTag =\n    PlantTelemetryFiltered\n    // Latest reading per AssetId and Tag within the window\n    | summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027];\nlet AssetTelemetryReading =\n    LatestPerAssetTag\n    | project\n        Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027]),\n        Timestamp = [\u0027SourceTs\u0027],\n        Axis2GearboxTempDegc = [\u0027ValueNum\u0027],\n        Area = [\u0027Area\u0027],\n        AssetId = [\u0027AssetId\u0027],\n        Tag = [\u0027Tag\u0027],\n        ValueNum = [\u0027ValueNum\u0027];\nAssetTelemetryReading",
+          "Description": "Alert when Axis2GearboxTemp ValueNum crosses above 64 degC per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "Axis2GearboxTempDegc"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "Axis2GearboxTempDegc",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u0022866faabe-c2dc-41e0-aeea-c870fd32add0\u0022 value_field=\u0022Axis2GearboxTempDegc\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\n[\u0027PlantTelemetry\u0027]\r\n| extend InstanceKey = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027])\r\n| where InstanceKey == instanceId\r\n| where [\u0027Site\u0027] == \u0022plant1\u0022\r\n| where [\u0027Tag\u0027] == \u0022Axis2GearboxTemp\u0022\r\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n| where isnotnull([\u0027ValueNum\u0027])\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "Axis2GearboxTempDegc",
+          "Threshold": 64
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest Axis2 gearbox temperature telemetry per asset and tag at plant1, sourced from PlantTelemetry.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Site == \u0022plant1\u0022 and Tag == \u0022Axis2GearboxTemp\u0022",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Asset and tag identifier, concatenating AssetId and Tag from PlantTelemetry.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingsnippet",
+              "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Event timestamp of the telemetry reading, sourced from PlantTelemetry.SourceTs.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "Axis2GearboxTempDegc": {
+            "$type": "data",
+            "IRI": "Axis2GearboxTempDegc",
+            "DocumentId": "",
+            "Name": "Axis2GearboxTempDegc",
+            "Description": "Axis2 gearbox temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for the Axis2GearboxTemp tag.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the latest reading row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest reading row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry measurement name, sourced from PlantTelemetry.Tag on the latest reading row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Raw numeric telemetry reading value, sourced from PlantTelemetry.ValueNum on the latest reading row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          }
+        }
+      },
+      "d2c732ed-a40b-470b-8911-710d3e5ca78f": {
+        "Id": "d2c732ed-a40b-470b-8911-710d3e5ca78f",
+        "Name": "Assembly Station Cycle Time High",
+        "Description": "Alert when CycleTime ValueNum crosses above 70 seconds for assets with AssetType=\u0027AssemblyStation\u0027 and Tag=\u0027CycleTime\u0027 at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "declare query_parameters(startTime:datetime, endTime:datetime);\n// AssemblyStationCycleTimeReadings: latest non-empty cycle time telemetry per AssemblyStation asset at plant1 within the scheduler window\nlet AssemblyStationCycleTimeReadings =\n    [\u0027PlantTelemetry\u0027]\n    | where [\u0027Site\u0027] == \u0022plant1\u0022 // restrict to plant1 as specified in the entity description\n    | where [\u0027AssetType\u0027] == \u0022AssemblyStation\u0022 // only assembly stations are in scope\n    | where [\u0027Tag\u0027] == \u0022CycleTime\u0022 // cycle time measurement tag\n    | where isnotnull([\u0027ValueNum\u0027]) // ignore rows where ValueNum is empty\n    | where [\u0027SourceTs\u0027] between (startTime .. endTime) // restrict to scheduler-provided time window\n    | summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027]; // latest reading per (AssetId, Tag)\n// AssetTelemetryReading: entity-grain projection for latest assembly station cycle time readings\nlet AssetTelemetryReading =\n    AssemblyStationCycleTimeReadings\n    | project\n        Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027]), // composite id to distinguish tags per asset\n        Timestamp = [\u0027SourceTs\u0027],\n        AssemblyStationCycleTimeSeconds = [\u0027ValueNum\u0027],\n        Area = [\u0027Area\u0027],\n        AssetId = [\u0027AssetId\u0027],\n        Tag = [\u0027Tag\u0027],\n        ValueNum = [\u0027ValueNum\u0027];\nAssetTelemetryReading",
+          "Description": "Alert when CycleTime ValueNum crosses above 70 seconds for assets with AssetType=\u0027AssemblyStation\u0027 and Tag=\u0027CycleTime\u0027 at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "AssemblyStationCycleTimeSeconds"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "AssemblyStationCycleTimeSeconds",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u0022d2c732ed-a40b-470b-8911-710d3e5ca78f\u0022 value_field=\u0022AssemblyStationCycleTimeSeconds\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\nlet AssemblyStationCycleTimeReadings =\r\n    [\u0027PlantTelemetry\u0027]\r\n    | where [\u0027Site\u0027] == \u0022plant1\u0022\r\n    | where [\u0027AssetType\u0027] == \u0022AssemblyStation\u0022\r\n    | where [\u0027Tag\u0027] == \u0022CycleTime\u0022\r\n    | where isnotnull([\u0027ValueNum\u0027])\r\n    | where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n    | extend InstanceKey = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027])\r\n    | where InstanceKey == instanceId;\r\nAssemblyStationCycleTimeReadings\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "AssemblyStationCycleTimeSeconds",
+          "Threshold": 70
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest non-empty cycle time telemetry reading per assembly-station asset and tag at plant1, sourced from PlantTelemetry.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Site == \u0027plant1\u0027 and AssetType == \u0027AssemblyStation\u0027 and Tag == \u0027CycleTime\u0027 and isnotnull(ValueNum)",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Event timestamp of the telemetry reading, sourced from PlantTelemetry.SourceTs.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "AssemblyStationCycleTimeSeconds": {
+            "$type": "data",
+            "IRI": "AssemblyStationCycleTimeSeconds",
+            "DocumentId": "",
+            "Name": "AssemblyStationCycleTimeSeconds",
+            "Description": "Cycle time reading in seconds for assembly-station assets, sourced from PlantTelemetry.ValueNum after filters.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the triggering telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest telemetry row per asset and tag.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry measurement tag name, sourced from PlantTelemetry.Tag on the latest telemetry row per asset.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Raw numeric telemetry reading value from PlantTelemetry.ValueNum on the latest row per asset and tag.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Composite identifier for the telemetry reading, formed by concatenating AssetId and Tag with a \u0027|\u0027 separator.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingsnippet",
+              "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+            }
+          }
+        }
+      },
+      "54d70911-7712-465f-bf93-4706b6b8320a": {
+        "Id": "54d70911-7712-465f-bf93-4706b6b8320a",
+        "Name": "Asset Discharge Temp High",
+        "Description": "Alert when DischargeTemp ValueNum crosses above 105 degC per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "// AssetTelemetryReading: latest discharge temperature reading per asset/tag within the scheduler-driven window\ndeclare query_parameters(startTime:datetime, endTime:datetime);\n[\u0027PlantTelemetry\u0027]\n| where [\u0027Tag\u0027] == \u0022DischargeTemp\u0022 // select discharge temperature telemetry only\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\n| where isnotnull([\u0027ValueNum\u0027])    // exclude rows without a numeric value\n| summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027] // latest reading per (AssetId, Tag)\n| project\n    Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027]),                  // composite entity id\n    Timestamp = [\u0027SourceTs\u0027],                                // business event time of latest reading\n    Area = [\u0027Area\u0027],\n    AssetId = [\u0027AssetId\u0027],\n    Tag = [\u0027Tag\u0027],\n    ValueNum = [\u0027ValueNum\u0027],\n    DischargeTempDegc = [\u0027ValueNum\u0027]                         // condition_input signal in degC",
+          "Description": "Alert when DischargeTemp ValueNum crosses above 105 degC per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "DischargeTempDegc"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "DischargeTempDegc",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u002254d70911-7712-465f-bf93-4706b6b8320a\u0022 value_field=\u0022DischargeTempDegc\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\n[\u0027PlantTelemetry\u0027]\r\n| where [\u0027Tag\u0027] == \u0022DischargeTemp\u0022\r\n| extend InstanceKey = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027])\r\n| where InstanceKey == instanceId\r\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n| where isnotnull([\u0027ValueNum\u0027])\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "DischargeTempDegc",
+          "Threshold": 105
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest discharge temperature telemetry reading per asset and tag at plant1, one row per (AssetId, Tag) using the most recent SourceTs within the scheduler window.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Tag == \u0027DischargeTemp\u0027 and isnotnull(ValueNum)",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Composite identifier for the telemetry reading, formed by concatenating AssetId and Tag from PlantTelemetry.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingsnippet",
+              "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Business event time of the latest discharge temperature reading, sourced from PlantTelemetry.SourceTs.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset, sourced from the Area column on the latest PlantTelemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset, sourced from the AssetId column on the latest PlantTelemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry measurement name, sourced from the Tag column on the latest PlantTelemetry row (always \u0027DischargeTemp\u0027 for this entity).",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Numeric telemetry reading value from the latest PlantTelemetry row, before any semantic interpretation.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "DischargeTempDegc": {
+            "$type": "data",
+            "IRI": "DischargeTempDegc",
+            "DocumentId": "",
+            "Name": "DischargeTempDegc",
+            "Description": "Compressor discharge temperature in degrees Celsius per asset and tag, using the latest PlantTelemetry row with Tag = \u0027DischargeTemp\u0027 and non-null ValueNum.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          }
+        }
+      },
+      "c62eb8fe-2907-4322-aa12-6155e96005cc": {
+        "Id": "c62eb8fe-2907-4322-aa12-6155e96005cc",
+        "Name": "Asset Zone Temp3 High",
+        "Description": "Alert when ZoneTemp3 ValueNum crosses above 195 degC per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "// AssetTelemetryReading: latest ZoneTemp3 temperature reading per asset at plant1 within a time window\ndeclare query_parameters(startTime:datetime, endTime:datetime);\n[\u0027PlantTelemetry\u0027]\n| where [\u0027SourceTs\u0027] between (startTime .. endTime) // bound fact source by evaluation window\n| where [\u0027Site\u0027] == \u0022plant1\u0022 // scope to plant1 site\n| where [\u0027Tag\u0027] == \u0022ZoneTemp3\u0022 // select ZoneTemp3 tag only\n| where isnotnull([\u0027ValueNum\u0027]) // ignore rows with empty numeric value\n| summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027] // latest reading per asset within window\n| project\n    Id = [\u0027AssetId\u0027],\n    Timestamp = [\u0027SourceTs\u0027],\n    ZoneTemp3Degc = [\u0027ValueNum\u0027],\n    Area = [\u0027Area\u0027],\n    AssetId = [\u0027AssetId\u0027],\n    Tag = [\u0027Tag\u0027],\n    ValueNum = [\u0027ValueNum\u0027]",
+          "Description": "Alert when ZoneTemp3 ValueNum crosses above 195 degC per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "ZoneTemp3Degc"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "ZoneTemp3Degc",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u0022c62eb8fe-2907-4322-aa12-6155e96005cc\u0022 value_field=\u0022ZoneTemp3Degc\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\n[\u0027PlantTelemetry\u0027]\r\n| where [\u0027AssetId\u0027] == instanceId\r\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n| where [\u0027Site\u0027] == \u0022plant1\u0022\r\n| where [\u0027Tag\u0027] == \u0022ZoneTemp3\u0022\r\n| where isnotnull([\u0027ValueNum\u0027])\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "ZoneTemp3Degc",
+          "Threshold": 195
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest ZoneTemp3 temperature reading per asset at plant1, one row per AssetId using the most recent non-null ValueNum within the evaluation window.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027ZoneTemp3\u0027 and isnotnull(ValueNum)",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Asset identifier for this telemetry reading, sourced from PlantTelemetry.AssetId after row reduction.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Event time of the telemetry reading, sourced from PlantTelemetry.SourceTs after row reduction.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "ZoneTemp3Degc": {
+            "$type": "data",
+            "IRI": "ZoneTemp3Degc",
+            "DocumentId": "",
+            "Name": "ZoneTemp3Degc",
+            "Description": "Oven cure zone 3 temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for Tag=\u0027ZoneTemp3\u0027 after row reduction.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the latest qualifying telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest qualifying telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry tag name for this reading, sourced from PlantTelemetry.Tag on the latest qualifying telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Raw numeric telemetry value for this reading, sourced from PlantTelemetry.ValueNum on the latest qualifying telemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          }
+        }
+      },
+      "6e42f2cf-54ad-41a6-aebc-d32f2074df97": {
+        "Id": "6e42f2cf-54ad-41a6-aebc-d32f2074df97",
+        "Name": "Asset Main Motor Temp High",
+        "Description": "Alert when MainMotorTemp ValueNum crosses above 80 degC per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "declare query_parameters(startTime:datetime, endTime:datetime);\n// AssetTelemetryReading: latest main motor temperature reading per asset at plant1 within the time window\n[\u0027PlantTelemetry\u0027]\n| where [\u0027Site\u0027] == \u0022plant1\u0022                               // scope to plant1\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)              // bound by activator evaluation window\n| where [\u0027Tag\u0027] == \u0022MainMotorTemp\u0022                         // main motor temperature tag only\n| where isnotnull([\u0027ValueNum\u0027])                            // ignore rows without a numeric value\n| summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027] // latest reading per AssetId\u002BTag\n| project\n    Id = [\u0027AssetId\u0027],\n    Timestamp = [\u0027SourceTs\u0027],\n    MainMotorTempDegc = [\u0027ValueNum\u0027],\n    Area = [\u0027Area\u0027],\n    AssetId = [\u0027AssetId\u0027],\n    Tag = [\u0027Tag\u0027],\n    ValueNum = [\u0027ValueNum\u0027]",
+          "Description": "Alert when MainMotorTemp ValueNum crosses above 80 degC per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "MainMotorTempDegc"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "MainMotorTempDegc",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u00226e42f2cf-54ad-41a6-aebc-d32f2074df97\u0022 value_field=\u0022MainMotorTempDegc\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\n[\u0027PlantTelemetry\u0027]\r\n| where [\u0027Site\u0027] == \u0022plant1\u0022\r\n| where [\u0027Tag\u0027] == \u0022MainMotorTemp\u0022\r\n| where isnotnull([\u0027ValueNum\u0027])\r\n| where [\u0027AssetId\u0027] == instanceId\r\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "MainMotorTempDegc",
+          "Threshold": 80
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest main motor temperature telemetry reading per asset and tag at plant1, one row per AssetId\u2013Tag pair with a non-null numeric value.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027MainMotorTemp\u0027 and isnotnull(ValueNum)",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Identifier for the telemetry reading, sourced from PlantTelemetry.AssetId after row-reduction per AssetId\u2013Tag.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Event time of the telemetry reading, sourced from PlantTelemetry.SourceTs for the latest row per AssetId\u2013Tag.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "MainMotorTempDegc": {
+            "$type": "data",
+            "IRI": "MainMotorTempDegc",
+            "DocumentId": "",
+            "Name": "MainMotorTempDegc",
+            "Description": "Main motor temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for Tag = \u0027MainMotorTemp\u0027.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset, sourced from the Area column on the latest PlantTelemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset, sourced from the AssetId column on the latest PlantTelemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry tag name for the measurement, sourced from the Tag column on the latest PlantTelemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Raw numeric telemetry reading value, sourced from the ValueNum column on the latest PlantTelemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          }
+        }
+      },
+      "478ed757-b0de-42ef-8d2a-ef4f28753a95": {
+        "Id": "478ed757-b0de-42ef-8d2a-ef4f28753a95",
+        "Name": "Asset Return Temp High",
+        "Description": "Alert when ReturnTemp ValueNum crosses above 18 degC per asset at plant1, only for major deviations.",
+        "ClassExpression": {
+          "$type": "kqldataquery",
+          "Expression": "// AssetTelemetryReading: latest PlantTelemetry return temperature reading per asset at plant1\ndeclare query_parameters(startTime:datetime, endTime:datetime);\nlet AssetTelemetryReading =\n    [\u0027PlantTelemetry\u0027]\n    | where [\u0027SourceTs\u0027] between (startTime .. endTime)\n    // Scope to plant1 and ReturnTemp tag, ignore rows without a numeric value\n    | where [\u0027Site\u0027] == \u0022plant1\u0022\n    | where [\u0027Tag\u0027] == \u0022ReturnTemp\u0022\n    | where isnotnull([\u0027ValueNum\u0027])\n    // Pick the latest reading per AssetId and Tag by SourceTs\n    | summarize arg_max([\u0027SourceTs\u0027], *) by [\u0027AssetId\u0027], [\u0027Tag\u0027]\n    // Project entity Id, Timestamp, and requested fields\n    | project\n        Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027]),\n        Timestamp = [\u0027SourceTs\u0027],\n        ReturnTempDegc = [\u0027ValueNum\u0027],\n        Area = [\u0027Area\u0027],\n        AssetId = [\u0027AssetId\u0027],\n        Tag = [\u0027Tag\u0027],\n        ValueNum = [\u0027ValueNum\u0027];\nAssetTelemetryReading",
+          "Description": "Alert when ReturnTemp ValueNum crosses above 18 degC per asset at plant1, only for major deviations.",
+          "ProjectedColumns": [
+            "Id",
+            "Timestamp",
+            "ReturnTempDegc"
+          ],
+          "TriggerType": 0,
+          "RcaSource": {
+            "$type": "kqlrcasource",
+            "SourceTable": "PlantTelemetry"
+          },
+          "ChartTemplate": {
+            "$type": "kqlcharttemplate",
+            "ValueField": "ReturnTempDegc",
+            "TemplateEnvelope": "\u003Cchart_template rule_id=\u0022478ed757-b0de-42ef-8d2a-ef4f28753a95\u0022 value_field=\u0022ReturnTempDegc\u0022 trigger_type=\u0022AttributeTrigger\u0022\u003E\u003Cquery\u003E\u003C![CDATA[declare query_parameters(instanceId:string, startTime:datetime, endTime:datetime);\r\n[\u0027PlantTelemetry\u0027]\r\n| where [\u0027Site\u0027] == \u0022plant1\u0022\r\n| where [\u0027Tag\u0027] == \u0022ReturnTemp\u0022\r\n| where isnotnull([\u0027ValueNum\u0027])\r\n| extend Id = strcat([\u0027AssetId\u0027], \u0022|\u0022, [\u0027Tag\u0027])\r\n| where Id == instanceId\r\n| where [\u0027SourceTs\u0027] between (startTime .. endTime)\r\n| project Timestamp = [\u0027SourceTs\u0027], Value = [\u0027ValueNum\u0027]]]\u003E\u003C/query\u003E\u003C/chart_template\u003E"
+          }
+        },
+        "RuleCondition": {
+          "$type": "propertychangecrossesabove",
+          "DataPropertyName": "ReturnTempDegc",
+          "Threshold": 18
+        },
+        "LocalOntology": {
+          "AssetTelemetryReading": {
+            "$type": "class",
+            "IRI": "AssetTelemetryReading",
+            "DocumentId": "",
+            "Name": "AssetTelemetryReading",
+            "Description": "Latest chiller return water temperature reading per asset and tag at plant1, one row per PlantTelemetry record after scoping and latest-per-asset/tag reduction.",
+            "DataLink": {
+              "$type": "kustogroundingtable",
+              "TableName": "PlantTelemetry",
+              "Filter": "Site == \u0027plant1\u0027 and Tag == \u0027ReturnTemp\u0027 and isnotnull(ValueNum)",
+              "RowReduction": "summarize arg_max(SourceTs, *) by AssetId, Tag"
+            }
+          },
+          "Timestamp": {
+            "$type": "data",
+            "IRI": "Timestamp",
+            "DocumentId": "",
+            "Name": "Timestamp",
+            "Description": "Event timestamp of the telemetry reading, sourced from PlantTelemetry.SourceTs after latest-per-asset/tag reduction.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "datetime",
+            "Kind": 2,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "SourceTs"
+            }
+          },
+          "ReturnTempDegc": {
+            "$type": "data",
+            "IRI": "ReturnTempDegc",
+            "DocumentId": "",
+            "Name": "ReturnTempDegc",
+            "Description": "Chiller return water temperature in degrees Celsius, sourced from PlantTelemetry.ValueNum for ReturnTemp rows.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Area": {
+            "$type": "data",
+            "IRI": "Area",
+            "DocumentId": "",
+            "Name": "Area",
+            "Description": "Plant area of the asset, sourced from PlantTelemetry.Area on the latest qualifying reading row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Area"
+            }
+          },
+          "AssetId": {
+            "$type": "data",
+            "IRI": "AssetId",
+            "DocumentId": "",
+            "Name": "AssetId",
+            "Description": "Identifier of the asset, sourced from PlantTelemetry.AssetId on the latest qualifying reading row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "AssetId"
+            }
+          },
+          "Tag": {
+            "$type": "data",
+            "IRI": "Tag",
+            "DocumentId": "",
+            "Name": "Tag",
+            "Description": "Telemetry measurement tag name, sourced from PlantTelemetry.Tag on the latest qualifying reading row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "Tag"
+            }
+          },
+          "ValueNum": {
+            "$type": "data",
+            "IRI": "ValueNum",
+            "DocumentId": "",
+            "Name": "ValueNum",
+            "Description": "Raw numeric telemetry reading value, sourced from PlantTelemetry.ValueNum on the latest qualifying row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "real",
+            "Kind": 1,
+            "DataLink": {
+              "$type": "kustogroundingcol",
+              "ColumnName": "ValueNum"
+            }
+          },
+          "Id": {
+            "$type": "data",
+            "IRI": "Id",
+            "DocumentId": "",
+            "Name": "Id",
+            "Description": "Entity identifier built by concatenating AssetId and Tag with a \u0027|\u0027 separator from the latest qualifying PlantTelemetry row.",
+            "DomainClassIRI": "AssetTelemetryReading",
+            "RangeDataType": "string",
+            "Kind": 0,
+            "DataLink": {
+              "$type": "kustogroundingsnippet",
+              "Snippet": "strcat(AssetId, \u0027|\u0027, Tag)"
+            }
+          }
+        }
+      }
+    }
+  },
+  "shouldRun": true
+}

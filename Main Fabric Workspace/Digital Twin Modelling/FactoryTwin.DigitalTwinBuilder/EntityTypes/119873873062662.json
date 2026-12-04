@@ -1,0 +1,52 @@
+{
+  "Id": "119873873062662",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Vehicle",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "7856054145034616832",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7856054145034616833",
+      "Name": "FirstSeenTs",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "7856054145034616834",
+      "Name": "CompletedTs",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "7856054145034616835",
+      "Name": "FinalResult",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7856054145034616836",
+      "Name": "DefectCode",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7856054145034616837",
+      "Name": "CompletedTsText",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "7856054145034616838",
+      "Name": "FirstSeenTsText",
+      "ValueType": "String",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": []
+}

@@ -1,0 +1,330 @@
+table WeldRobotLatest
+	lineageTag: bfce8a0c-16b6-44ab-8a0d-ce6a89d1a79a
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2503ea3e-b108-493e-ab5c-10dfa2516e87
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f086bfa4-dd27-409d-a711-f6f5110c1226
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e9eed704-aad4-4c21-8f43-d7bdb52b829a
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a92a31dc-fa0e-4360-bcee-c3ecd3d59e12
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: 84a10d88-1b4b-4fdc-8aed-82d6eb472daf
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeldCurrent
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 7b98c1ad-3bde-4f14-8e69-f1d86776bfaa
+		summarizeBy: sum
+		sourceColumn: WeldCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WeldVoltage
+		dataType: double
+		sourceProviderType: double
+		lineageTag: f2c6862b-22c7-4daa-ad68-2c7eee13c786
+		summarizeBy: sum
+		sourceColumn: WeldVoltage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column WeldTime
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: ce6e7b26-44bb-4be3-b230-d899c48a853d
+		summarizeBy: sum
+		sourceColumn: WeldTime
+
+		annotation SummarizationSetBy = Automatic
+
+	column WeldsSinceDress
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: adb5b30b-9e9c-42be-968f-99e219c78e59
+		summarizeBy: sum
+		sourceColumn: WeldsSinceDress
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipDressCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 5fb50c40-a02a-4c22-8fc4-69db30eef219
+		summarizeBy: sum
+		sourceColumn: TipDressCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column Axis1Torque
+		dataType: double
+		sourceProviderType: double
+		lineageTag: dd1aeaf1-d399-4542-9c40-1004013256b6
+		summarizeBy: sum
+		sourceColumn: Axis1Torque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis2Torque
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 54fadeb2-a7d4-4b09-b8dc-51fc6c6cdae4
+		summarizeBy: sum
+		sourceColumn: Axis2Torque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis3Torque
+		dataType: double
+		sourceProviderType: double
+		lineageTag: bba196ba-0d99-4438-b6c7-6f860438093c
+		summarizeBy: sum
+		sourceColumn: Axis3Torque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis4Torque
+		dataType: double
+		sourceProviderType: double
+		lineageTag: fc07b3c1-1c17-4e84-b9ba-dd757739040e
+		summarizeBy: sum
+		sourceColumn: Axis4Torque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis5Torque
+		dataType: double
+		sourceProviderType: double
+		lineageTag: d31e348a-04f4-423f-ac28-620874695cd2
+		summarizeBy: sum
+		sourceColumn: Axis5Torque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis6Torque
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 84f15def-c3e2-455f-a1d6-e570039371b4
+		summarizeBy: sum
+		sourceColumn: Axis6Torque
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis2GearboxTemp
+		dataType: double
+		sourceProviderType: double
+		lineageTag: aa763bb6-090b-4130-9cb2-2bf7e2a6b1d3
+		summarizeBy: sum
+		sourceColumn: Axis2GearboxTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Axis3GearboxTemp
+		dataType: double
+		sourceProviderType: double
+		lineageTag: bc7985bf-f66f-4a59-bd68-34b054ab6899
+		summarizeBy: sum
+		sourceColumn: Axis3GearboxTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ProgramId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 12adf7a9-278e-4cb0-9003-c5cc9ee642f2
+		summarizeBy: none
+		sourceColumn: ProgramId
+
+		annotation SummarizationSetBy = Automatic
+
+	column CycleTime
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 3b77322e-246d-4782-9569-ea22bdd5ff6a
+		summarizeBy: sum
+		sourceColumn: CycleTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column FaultCode
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: b38b288a-ce1a-43a3-8ac6-386269ffe516
+		summarizeBy: count
+		sourceColumn: FaultCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column VIN
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 24ec7cb0-e045-48b5-be56-d16dbc842bbc
+		summarizeBy: none
+		sourceColumn: VIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column TipWearRisk
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: fa8de985-a55b-4b9b-be76-8a119601fd5f
+		summarizeBy: none
+		sourceColumn: TipWearRisk
+
+		annotation SummarizationSetBy = Automatic
+
+	column GearboxOverTemp
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 71aa74f1-3675-41da-b959-a17839a1a0d6
+		summarizeBy: none
+		sourceColumn: GearboxOverTemp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Faulted
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 95528c1b-46f2-4259-82c7-b025c1900482
+		summarizeBy: none
+		sourceColumn: Faulted
+
+		annotation SummarizationSetBy = Automatic
+
+	column Limits
+		dataType: string
+		lineageTag: 76d2cad3-5dc4-41d3-ac98-0d78bd641cab
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: 25301cf4-123b-465e-abff-3fe24a1841d7
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: 0aa9477b-0e9c-4ffe-ace9-864a098d87ad
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaultText
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5fbfa3ab-2306-4631-a812-a2505ff060fc
+		summarizeBy: none
+		sourceColumn: FaultText
+
+		annotation SummarizationSetBy = Automatic
+
+	column Model
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 82d7450f-4c6f-453d-b029-ea5d675033fa
+		summarizeBy: none
+		sourceColumn: Model
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 02e3c693-e8a9-420a-9652-3a77dfc2a559
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d728795c-7399-499f-8d69-cf89deb87e3c
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition WeldRobotLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    WeldRobotLatest1 = Source{[Name="WeldRobotLatest"]}[Data]
+				in
+				    WeldRobotLatest1
+
+	annotation PBI_ResultType = Table
+

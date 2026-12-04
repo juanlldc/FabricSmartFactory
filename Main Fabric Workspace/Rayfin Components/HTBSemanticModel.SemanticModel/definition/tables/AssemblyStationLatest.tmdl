@@ -1,0 +1,262 @@
+table AssemblyStationLatest
+	lineageTag: 07f954c7-f463-4649-87ea-049e1e665479
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2f65f906-1516-4fbe-9f5b-029fd5ad9e1b
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d17909f4-97fe-417c-bee6-83092d8e1001
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 871d69cb-9de3-493f-82d7-ecdab4e64e33
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5e52e4ae-c97b-4965-9fa6-af92afd28942
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: ff7f0406-c300-4824-8c9f-69f745224b84
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column State
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 42afa548-39a8-4b13-929a-e26f9e932d89
+		summarizeBy: none
+		sourceColumn: State
+
+		annotation SummarizationSetBy = Automatic
+
+	column CycleTime
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 70e2f8e9-7090-452f-8561-e2f1f81e0864
+		summarizeBy: sum
+		sourceColumn: CycleTime
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CurrentVIN
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: ea12e028-1ff5-4455-8a37-24860bcb1dc8
+		summarizeBy: none
+		sourceColumn: CurrentVIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column AndonActive
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 59bdc182-8d18-4526-9925-d411038aabfd
+		summarizeBy: none
+		sourceColumn: AndonActive
+
+		annotation SummarizationSetBy = Automatic
+
+	column GoodCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 6237487e-9414-4bb4-90a8-fcdf410611d4
+		summarizeBy: sum
+		sourceColumn: GoodCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column RejectCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 64de295f-4ef0-4571-a656-158aaefae0ac
+		summarizeBy: sum
+		sourceColumn: RejectCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column TorqueNm
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 05d60fdc-abbe-4b06-94de-597bf0e4f957
+		summarizeBy: sum
+		sourceColumn: TorqueNm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TorqueAngle
+		dataType: double
+		sourceProviderType: double
+		lineageTag: d07131ee-2c80-42e4-a6ea-4f232cd9b2fe
+		summarizeBy: sum
+		sourceColumn: TorqueAngle
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TorqueResult
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 54528b39-650b-4ccd-9228-a8a873453354
+		summarizeBy: none
+		sourceColumn: TorqueResult
+
+		annotation SummarizationSetBy = Automatic
+
+	column InspectionResult
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d48f1369-cf2b-45b0-9747-70072fdde712
+		summarizeBy: none
+		sourceColumn: InspectionResult
+
+		annotation SummarizationSetBy = Automatic
+
+	column DefectCode
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 2aa081fb-9e98-4134-9a04-c54e83e64bb2
+		summarizeBy: none
+		sourceColumn: DefectCode
+
+		annotation SummarizationSetBy = Automatic
+
+	column TaktLimit
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 3292d21f-20d1-4ea0-b06e-953f5fcbd749
+		summarizeBy: sum
+		sourceColumn: TaktLimit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column OverTakt
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: b266e551-6027-4d2d-a599-fa3e7af38a9a
+		summarizeBy: none
+		sourceColumn: OverTakt
+
+		annotation SummarizationSetBy = Automatic
+
+	column Limits
+		dataType: string
+		lineageTag: 00e4177a-045b-442b-bd6e-760aa44284f5
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: 43899de2-8293-4f1f-90b1-2396130a1539
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: 677bb1ee-bd54-49ef-96a1-539ade41aa1e
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column YieldPct
+		dataType: double
+		sourceProviderType: double
+		lineageTag: b1afa719-8b70-4428-9b1a-b201c3020956
+		summarizeBy: sum
+		sourceColumn: YieldPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 5c527801-3374-4720-a9a0-c98ab02f80d9
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: eb16d4c5-ecaa-4f72-9655-8f3ac9aba9d6
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Online
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 38e32079-7b9d-4aa6-b5f3-f13be94aea94
+		summarizeBy: none
+		sourceColumn: Online
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfflineReason
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 4b227b4b-3242-49c2-bc2c-fee17efa760b
+		summarizeBy: none
+		sourceColumn: OfflineReason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AssemblyStationLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    AssemblyStationLatest1 = Source{[Name="AssemblyStationLatest"]}[Data]
+				in
+				    AssemblyStationLatest1
+
+	annotation PBI_ResultType = Table
+

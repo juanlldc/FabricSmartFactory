@@ -1,0 +1,716 @@
+// KQL script
+// Use management commands in this script to configure your database items, such as tables, functions, materialized views, and more.
+
+
+.create-merge table OpcEvents (MessageId:string, MessageType:string, PublisherId:string, Messages:dynamic, EventProcessedUtcTime:datetime, PartitionId:long, EventEnqueuedUtcTime:datetime) with (folder = "Bronze") 
+.create-merge table ModbusEvents (gatewayId:string, unitId:long, pollTimestamp:string, pollStatus:string, functionCode:long, registers:dynamic, EventProcessedUtcTime:datetime, PartitionId:long, EventEnqueuedUtcTime:datetime) with (folder = "Bronze") 
+.create-merge table SparkplugEvents (topic:dynamic, payload:dynamic, EventProcessedUtcTime:datetime, PartitionId:long, EventEnqueuedUtcTime:datetime) with (folder = "Bronze") 
+.create-merge table PlantTelemetry (SourceTs:datetime, MsgTs:datetime, Site:string, Area:string, Line:string, AssetId:string, AssetType:string, Tag:string, ValueNum:real, ValueStr:string, StatusCode:long, StatusSymbol:string, DataSetWriter:string, SequenceNumber:long, MessageId:string, SourceProtocol:string) 
+.create-merge table Assets (Site:string, Area:string, Line:string, AssetId:string, AssetType:string, AssetName:string, SourceProtocol:string, SourceAddress:string, ProcessOrder:int, Supplies:string) with (folder = "Dimensions") 
+.create-merge table TagMetadata (AssetType:string, Tag:string, DisplayName:string, Unit:string, Category:string, ValueType:string, Decimals:int, LowLimit:real, HighLimit:real, Description:string) with (folder = "Dimensions") 
+.create-merge table ShiftSchedule (Site:string, Shift:string, PeriodType:string, StartMin:int, EndMin:int, Description:string) with (folder = "Dimensions") 
+.create-merge table PlantHierarchy (NodeId:string, Level:string, Name:string, ParentId:string, Site:string, Area:string, Line:string, SortOrder_long:long, SortOrder_int:int) with (folder = "Dimensions") 
+.create-merge table AssetLocation (AssetId:string, AssetType:string, Site:string, AreaId:string, LineId:string) with (folder = "Dimensions") 
+.create-merge table AssetSupplies (SupplierAssetId:string, Site:string, SuppliedAreaId:string, SupplyType:string) with (folder = "Dimensions") 
+.create-merge table TwinPress1m (Ts:datetime, Site:string, AssetId:string, Samples:long, TonnageAvg:real, TonnageMin:real, TonnageMax:real, TonnageLeftAvg:real, TonnageLeftMin:real, TonnageLeftMax:real, TonnageRightAvg:real, TonnageRightMin:real, TonnageRightMax:real, MainMotorTempAvg:real, MainMotorTempMin:real, MainMotorTempMax:real, LubePressureAvg:real, LubePressureMin:real, LubePressureMax:real, ClutchAirPressureAvg:real, ClutchAirPressureMin:real, ClutchAirPressureMax:real, StrokeRateMax:real, StrokeCount:long, DieId:string) with (folder = "TwinTables") 
+.create-merge table TwinWeldRobot1m (Ts:datetime, Site:string, AssetId:string, Samples:long, WeldCurrentAvg:real, WeldCurrentMin:real, WeldCurrentMax:real, WeldVoltageAvg:real, WeldVoltageMin:real, WeldVoltageMax:real, WeldTimeAvg:real, WeldTimeMin:real, WeldTimeMax:real, Axis1TorqueAvg:real, Axis1TorqueMin:real, Axis1TorqueMax:real, Axis2TorqueAvg:real, Axis2TorqueMin:real, Axis2TorqueMax:real, Axis3TorqueAvg:real, Axis3TorqueMin:real, Axis3TorqueMax:real, Axis4TorqueAvg:real, Axis4TorqueMin:real, Axis4TorqueMax:real, Axis5TorqueAvg:real, Axis5TorqueMin:real, Axis5TorqueMax:real, Axis6TorqueAvg:real, Axis6TorqueMin:real, Axis6TorqueMax:real, Axis2GearboxTempAvg:real, Axis2GearboxTempMin:real, Axis2GearboxTempMax:real, Axis3GearboxTempAvg:real, Axis3GearboxTempMin:real, Axis3GearboxTempMax:real, CycleTimeAvg:real, WeldsSinceDressMax:int, TipDressCount:long, FaultCodeMax:int, ProgramId:string) with (folder = "TwinTables") 
+.create-merge table TwinPaintBooth1m (Ts:datetime, Site:string, AssetId:string, Samples:long, BoothTempAvg:real, BoothTempMin:real, BoothTempMax:real, BoothHumidityAvg:real, BoothHumidityMin:real, BoothHumidityMax:real, AirflowVelocityAvg:real, AirflowVelocityMin:real, AirflowVelocityMax:real, DownDraftPressureAvg:real, DownDraftPressureMin:real, DownDraftPressureMax:real, PaintFlowRateAvg:real, PaintFlowRateMin:real, PaintFlowRateMax:real) with (folder = "TwinTables") 
+.create-merge table TwinOven1m (Ts:datetime, Site:string, AssetId:string, Samples:long, ZoneTemp1Avg:real, ZoneTemp1Min:real, ZoneTemp1Max:real, ZoneTemp2Avg:real, ZoneTemp2Min:real, ZoneTemp2Max:real, ZoneTemp3Avg:real, ZoneTemp3Min:real, ZoneTemp3Max:real, ZoneTemp4Avg:real, ZoneTemp4Min:real, ZoneTemp4Max:real, ConveyorSpeedAvg:real, ConveyorSpeedMin:real, ConveyorSpeedMax:real, GasFlowAvg:real, GasFlowMin:real, GasFlowMax:real) with (folder = "TwinTables") 
+.create-merge table TwinAssemblyStation1m (Ts:datetime, Site:string, AssetId:string, Samples:long, State:string, AndonActive:bool, GoodCount:long, RejectCount:long) with (folder = "TwinTables") 
+.create-merge table TwinCompressor1m (Ts:datetime, Site:string, AssetId:string, Samples:long, DischargePressureAvg:real, DischargePressureMin:real, DischargePressureMax:real, MotorCurrentAvg:real, MotorCurrentMin:real, MotorCurrentMax:real, LoadPctAvg:real, LoadPctMin:real, LoadPctMax:real, DischargeTempAvg:real, DischargeTempMin:real, DischargeTempMax:real, RunHours:long, FaultWordMax:long) with (folder = "TwinTables") 
+.create-merge table TwinPowerMeter1m (Ts:datetime, Site:string, AssetId:string, Samples:long, ActivePowerAvg:real, ActivePowerMax:real, EnergyKWh:real) with (folder = "TwinTables") 
+.create-merge table TwinChiller1m (Ts:datetime, Site:string, AssetId:string, Samples:long, SupplyTempAvg:real, SupplyTempMin:real, SupplyTempMax:real, ReturnTempAvg:real, ReturnTempMin:real, ReturnTempMax:real, StatusWord:long) with (folder = "TwinTables") 
+.create-merge table VehiclePassage (VIN:string, Site:string, AssetId:string, AssetType:string, Line:string, StepOrder:int, EnterTs:datetime, ExitTs:datetime, DurationSec:long, WeldCurrentAvg:real, WeldsSinceDressMax:int, BoothHumidityAvg:real, BoothHumidityMax:real, BoothTempAvg:real, OvenZone3TempAvg:real, CycleTime:real, TorqueNm:real, TorqueAngle:real, TorqueResult:string, InspectionResult:string, DefectCode:string, EnterTsText:string, ExitTsText:string) with (folder = "TwinTables", docstring = "Completed vehicle passages per asset") 
+.create-merge table Vehicles (VIN:string, Site:string, Model:string, FirstSeenTs:datetime, CompletedTs:datetime, FinalResult:string, DefectCode:string, FirstSeenTsText:string, CompletedTsText:string) with (folder = "TwinTables", docstring = "Finished vehicles with final inspection result") 
+.create-or-alter function with (folder = "Silver", docstring = "Flatten OPC UA PubSub JSON to one row per asset/tag", skipvalidation = "true") ParseOpcUa() {
+    OpcEvents
+    | mv-expand m = Messages
+    | extend DataSetWriter = tostring(m.DataSetWriterName),
+             MsgTs = todatetime(m.Timestamp),
+             SequenceNumber = tolong(m.SequenceNumber)
+    | extend parts = split(DataSetWriter, "/")
+    | extend IsRobot = array_length(parts) == 3
+    | extend Site = tostring(split(PublisherId, ":")[2]),
+             Area = iff(IsRobot, tostring(parts[0]), "PressShop"),
+             Line = iff(IsRobot, tostring(parts[1]), tostring(parts[0])),
+             AssetId = iff(IsRobot, strcat(tostring(parts[1]), "-", tostring(parts[2])), tostring(parts[1])),
+             AssetType = iff(IsRobot, "WeldRobot", "Press")
+    | mv-expand kind=array kv = m.Payload
+    | extend Tag = tostring(kv[0]), v = kv[1]
+    | project
+        SourceTs = todatetime(v.SourceTimestamp), MsgTs,
+        Site, Area, Line, AssetId, AssetType,
+        Tag,
+        ValueNum = todouble(v.Value),
+        ValueStr = iff(isnull(todouble(v.Value)), tostring(v.Value), ""),
+        StatusCode = tolong(v.StatusCode.Code), StatusSymbol = tostring(v.StatusCode.Symbol),
+        DataSetWriter, SequenceNumber, MessageId,
+        SourceProtocol = "opcua"                       // NEW: identifies the source protocol
+}
+.create-or-alter function with (folder = "Silver", docstring = "Flatten Sparkplug (Ignition JSON) to one row per device/metric", skipvalidation = "true") ParseSparkplug() {
+    SparkplugEvents
+    | extend MsgType = tostring(topic.type)
+    // Only device births and device data carry machine values.
+    // Node births/deaths and device deaths have none; device online state gets its own table later.
+    | where MsgType in ("DBIRTH", "DDATA")
+    | extend Edge = tostring(topic.edgeNodeId),        // "Paint-Edge" or "GA-Edge"
+             Device = tostring(topic.deviceId)         // "Booth1", "Oven1", "GA-ST1".."GA-ST6"
+    // payload.metrics is an array of changed metrics: one row per metric
+    | mv-expand m = payload.metrics
+    | extend NameParts = split(tostring(m.name), "/"), // "GA/GA-ST6/Inspection/Result"
+             DataType = tostring(m.dataType),          // Float, Int64, Boolean, String
+             Q = toint(m.properties.Quality.value)     // Only present when quality isn't Good
+    | project
+        SourceTs = unixtime_milliseconds_todatetime(tolong(m.timestamp)),       // Metric time (epoch ms)
+        MsgTs = unixtime_milliseconds_todatetime(tolong(payload.timestamp)),    // Message time
+        Site = tolower(tostring(topic.groupId)),                                 // "Plant1" -> "plant1", matches OPC UA
+        Area = case(Edge == "Paint-Edge", "PaintShop", Edge == "GA-Edge", "GeneralAssembly", Edge),
+        Line = case(Edge == "Paint-Edge", "PaintLine1", Edge == "GA-Edge", "GA-Line", Edge),
+        AssetId = Device,
+        AssetType = case(Device == "Booth1", "PaintBooth",
+                         Device == "Oven1", "Oven",
+                         Device startswith "GA-ST", "AssemblyStation",
+                         "Unknown"),
+        // Drop the "Shop/Device/" prefix and keep the rest: "Inspection/Result", "Torque/TorqueNm"
+        Tag = strcat_array(array_slice(NameParts, 2, -1), "/"),
+        // Booleans become 1/0 so they can be charted; strings have no numeric value
+        ValueNum = case(DataType == "Boolean", iff(tobool(m.value), 1.0, 0.0),
+                        DataType == "String", real(null),
+                        todouble(m.value)),
+        ValueStr = iff(DataType in ("String", "Boolean"), tostring(m.value), ""),
+        // Quality mapped to the OPC UA codes, so "StatusCode != 0" works across all protocols.
+        // The simulator only adds the Quality property for Bad values; no property means Good.
+        StatusCode = iff(isnull(Q), long(0), long(2147483648)),
+        StatusSymbol = iff(isnull(Q), "Good", "Bad"),
+        DataSetWriter = strcat(tostring(topic.edgeNodeDescriptor), "/", Device),  // "Plant1/GA-Edge/GA-ST6"
+        SequenceNumber = tolong(payload.seq),         // 0-255 per edge node; gaps mean lost messages
+        MessageId = "",                               // Sparkplug has no message ID
+        SourceProtocol = "sparkplug"
+}
+.create-or-alter function with (folder = "Silver", docstring = "Decode Modbus gateway polls to one row per asset/tag", skipvalidation = "true") ParseModbus() {
+    // Unit ID -> asset context (inline because streaming ingestion blocks table references)
+    let Units = datatable(UnitId:int, AssetId:string, AssetType:string, DeviceType:string, Area:string, Line:string)
+    [
+     1,  "Comp01",       "Compressor", "compressor", "Utilities", "CompressedAir",
+     2,  "Comp02",       "Compressor", "compressor", "Utilities", "CompressedAir",
+     3,  "Comp03",       "Compressor", "compressor", "Utilities", "CompressedAir",
+     10, "Chiller1",     "Chiller",    "chiller",    "Utilities", "Cooling",
+     21, "PM-Press",     "PowerMeter", "meter",      "Utilities", "Energy",
+     22, "PM-BIW",       "PowerMeter", "meter",      "Utilities", "Energy",
+     23, "PM-Paint",     "PowerMeter", "meter",      "Utilities", "Energy",
+     24, "PM-GA",        "PowerMeter", "meter",      "Utilities", "Energy",
+     25, "PM-Utilities", "PowerMeter", "meter",      "Utilities", "Energy"
+    ];
+    // Register map: which register holds which tag, how many 16-bit words it uses, and how to scale it
+    let RegMap = datatable(DeviceType:string, Register:int, Words:int, Tag:string, Scale:real)
+    [
+     "compressor", 40001, 1, "DischargePressure", 0.1,
+     "compressor", 40002, 1, "MotorCurrent",      0.1,
+     "compressor", 40003, 1, "LoadPct",           1.0,
+     "compressor", 40004, 2, "RunHours",          1.0,
+     "compressor", 40006, 1, "FaultWord",         1.0,
+     "compressor", 40007, 1, "DischargeTemp",     0.1,
+     "chiller",    40001, 1, "SupplyTemp",        0.1,
+     "chiller",    40002, 1, "ReturnTemp",        0.1,
+     "chiller",    40003, 1, "StatusWord",        1.0,
+     "meter",      40001, 2, "ActivePower",       0.1,
+     "meter",      40003, 2, "Energy",            1.0
+    ];
+    ModbusEvents
+    | extend UnitId = toint(unitId)
+    | lookup kind=inner Units on UnitId              // Asset context for the polled unit
+    | join kind=inner RegMap on DeviceType           // One row per tag for that device type
+    | extend Hi = tolong(registers[tostring(Register)]),
+             Lo = tolong(registers[tostring(Register + 1)])
+    | extend Raw = iff(Words == 2, Hi * 65536 + Lo, Hi),   // 32-bit values: high word first
+             Ok = pollStatus == "OK"
+    | project
+        SourceTs = todatetime(pollTimestamp),
+        MsgTs = todatetime(pollTimestamp),
+        Site = "plant1",
+        Area, Line, AssetId, AssetType,
+        Tag,
+        ValueNum = iff(Ok, todouble(Raw) * Scale, real(null)),
+        ValueStr = "",
+        StatusCode = iff(Ok, long(0), long(2147483648)),
+        StatusSymbol = iff(Ok, "Good", "Bad"),
+        DataSetWriter = strcat(gatewayId, "/", UnitId),
+        SequenceNumber = long(null),
+        MessageId = "",
+        SourceProtocol = "modbus"
+}
+.create-or-alter function with (folder = "Gold", docstring = "Current value of every tag, with units, limits and freshness", skipvalidation = "true") CurrentValues() {
+    LatestTagValue
+    | lookup kind=leftouter TagMetadata on AssetType, Tag
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder, Supplies) on Site, AssetId
+    // Device state for Sparkplug assets (empty for OPC UA and Modbus)
+    | lookup kind=leftouter (SparkplugDeviceStatus() | project Site, AssetId, DeviceOnline = Online) on Site, AssetId
+    | extend AgeSec = datetime_diff('second', now(), SourceTs)
+    | extend IsStale = case(SourceProtocol == "opcua",     AgeSec > 10,
+                            SourceProtocol == "modbus",    AgeSec > 30,
+                            SourceProtocol == "sparkplug", not(coalesce(DeviceOnline, false)),
+                            false),
+             OutOfRange = (isnotnull(LowLimit)  and ValueNum < LowLimit)
+                       or (isnotnull(HighLimit) and ValueNum > HighLimit)
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per press, limits from TagMetadata", skipvalidation = "true") PressLatest() {
+    // Limits for the derived imbalance value
+    let ImbLow  = toscalar(TagMetadata | where AssetType == "Press" and Tag == "ImbalancePct" | project LowLimit);
+    let ImbHigh = toscalar(TagMetadata | where AssetType == "Press" and Tag == "ImbalancePct" | project HighLimit);
+    LatestTagValue
+    | where AssetType == "Press"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate        = max(SourceTs),
+        Tonnage           = take_anyif(ValueNum, Tag == "Tonnage"),
+        TonnageLeft       = take_anyif(ValueNum, Tag == "TonnageLeft"),
+        TonnageRight      = take_anyif(ValueNum, Tag == "TonnageRight"),
+        StrokeRate        = take_anyif(ValueNum, Tag == "StrokeRate"),
+        StrokeCount       = tolong(take_anyif(ValueNum, Tag == "StrokeCount")),
+        DieId             = take_anyif(ValueStr, Tag == "DieId"),
+        MainMotorTemp     = take_anyif(ValueNum, Tag == "MainMotorTemp"),
+        LubePressure      = take_anyif(ValueNum, Tag == "LubePressure"),
+        ClutchAirPressure = take_anyif(ValueNum, Tag == "ClutchAirPressure"),
+        MotorOverTemp     = take_anyif(IsOut, Tag == "MainMotorTemp"),
+        LowClutchAir      = take_anyif(IsOut, Tag == "ClutchAirPressure"),
+        Limits            = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags    = make_set_if(Tag, IsOut),
+        BadTags           = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    | extend Running = StrokeRate > 0
+    // Imbalance only makes sense while stamping (tonnage is 0 when stopped)
+    | extend ImbalancePct = iff(Tonnage > 0, round(100.0 * (TonnageRight - TonnageLeft) / Tonnage, 2), real(null))
+    | extend DieImbalance = coalesce(ImbalancePct < ImbLow or ImbalancePct > ImbHigh, false),
+             ImbalanceLimitPct = ImbHigh
+    // Add it to OutOfRangeTags so the status tile and any other consumer pick it up automatically
+    | extend OutOfRangeTags = iff(DieImbalance, array_concat(OutOfRangeTags, dynamic(["ImbalancePct"])), OutOfRangeTags)
+    | extend Limits = bag_merge(Limits, bag_pack("ImbalancePct", bag_pack("Low", ImbLow, "High", ImbHigh)))
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder) on Site, AssetId
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per weld robot, limits from TagMetadata", skipvalidation = "true") WeldRobotLatest() {
+    LatestTagValue
+    | where AssetType == "WeldRobot"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate       = max(SourceTs),
+        WeldCurrent      = take_anyif(ValueNum, Tag == "WeldCurrent"),
+        WeldVoltage      = take_anyif(ValueNum, Tag == "WeldVoltage"),
+        WeldTime         = toint(take_anyif(ValueNum, Tag == "WeldTime")),
+        WeldsSinceDress  = toint(take_anyif(ValueNum, Tag == "WeldsSinceDress")),
+        TipDressCount    = tolong(take_anyif(ValueNum, Tag == "TipDressCount")),
+        Axis1Torque      = take_anyif(ValueNum, Tag == "Axis1MotorTorque"),
+        Axis2Torque      = take_anyif(ValueNum, Tag == "Axis2MotorTorque"),
+        Axis3Torque      = take_anyif(ValueNum, Tag == "Axis3MotorTorque"),
+        Axis4Torque      = take_anyif(ValueNum, Tag == "Axis4MotorTorque"),
+        Axis5Torque      = take_anyif(ValueNum, Tag == "Axis5MotorTorque"),
+        Axis6Torque      = take_anyif(ValueNum, Tag == "Axis6MotorTorque"),
+        Axis2GearboxTemp = take_anyif(ValueNum, Tag == "Axis2GearboxTemp"),
+        Axis3GearboxTemp = take_anyif(ValueNum, Tag == "Axis3GearboxTemp"),
+        ProgramId        = take_anyif(ValueStr, Tag == "ProgramId"),
+        CycleTime        = take_anyif(ValueNum, Tag == "CycleTime"),
+        FaultCode        = toint(take_anyif(ValueNum, Tag == "FaultCode")),
+        VIN              = take_anyif(ValueStr, Tag == "VIN"),
+        // Named flags driven by TagMetadata (tip wear, gearbox degradation, fault)
+        TipWearRisk      = take_anyif(IsOut, Tag == "WeldCurrent"),
+        GearboxOverTemp  = take_anyif(IsOut, Tag == "Axis2GearboxTemp"),
+        Faulted          = take_anyif(IsOut, Tag == "FaultCode"),
+        Limits           = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags   = make_set_if(Tag, IsOut),
+        BadTags          = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    | extend FaultText = case(FaultCode == 0, "OK", FaultCode == 3101, "Low air pressure at weld gun", strcat("Fault ", FaultCode)),
+             Model = case(ProgramId == "P100", "Sedan", ProgramId == "P200", "SUV", ProgramId == "P300", "Pickup", "")
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder) on Site, AssetId
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per paint booth, limits from TagMetadata", skipvalidation = "true") PaintBoothLatest() {
+    LatestTagValue
+    | where AssetType == "PaintBooth"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate        = max(SourceTs),
+        BoothTemp         = take_anyif(ValueNum, Tag == "BoothTemp"),
+        BoothHumidity     = take_anyif(ValueNum, Tag == "BoothHumidity"),
+        AirflowVelocity   = take_anyif(ValueNum, Tag == "AirflowVelocity"),
+        DownDraftPressure = take_anyif(ValueNum, Tag == "DownDraftPressure"),
+        PaintFlowRate     = take_anyif(ValueNum, Tag == "PaintFlowRate"),
+        CurrentVIN        = take_anyif(ValueStr, Tag == "CurrentVIN"),
+        // Paint-blush risk driven by the BoothHumidity limits
+        HumidityRisk      = take_anyif(IsOut, Tag == "BoothHumidity"),
+        Limits            = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags    = make_set_if(Tag, IsOut),
+        BadTags           = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    | extend Spraying = PaintFlowRate > 0
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder) on Site, AssetId
+    | lookup kind=leftouter (SparkplugDeviceStatus() | project Site, AssetId, Online, OfflineReason) on Site, AssetId
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per oven, limits from TagMetadata", skipvalidation = "true") OvenLatest() {
+    LatestTagValue
+    | where AssetType == "Oven"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate     = max(SourceTs),
+        ZoneTemp1      = take_anyif(ValueNum, Tag == "ZoneTemp1"),
+        ZoneTemp2      = take_anyif(ValueNum, Tag == "ZoneTemp2"),
+        ZoneTemp3      = take_anyif(ValueNum, Tag == "ZoneTemp3"),
+        ZoneTemp4      = take_anyif(ValueNum, Tag == "ZoneTemp4"),
+        ConveyorSpeed  = take_anyif(ValueNum, Tag == "ConveyorSpeed"),
+        GasFlow        = take_anyif(ValueNum, Tag == "GasFlow"),
+        CurrentVIN     = take_anyif(ValueStr, Tag == "CurrentVIN"),
+        Limits         = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags = make_set_if(Tag, IsOut),
+        BadTags        = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    // Any zone over its limit; SetbackMode is an operating mode (break setback), so it stays a fixed rule
+    | extend ZoneOverTemp = array_length(set_intersect(OutOfRangeTags, dynamic(["ZoneTemp1","ZoneTemp2","ZoneTemp3","ZoneTemp4"]))) > 0,
+             ConveyorRunning = ConveyorSpeed > 0,
+             SetbackMode = ZoneTemp3 < 165
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder) on Site, AssetId
+    | lookup kind=leftouter (SparkplugDeviceStatus() | project Site, AssetId, Online, OfflineReason) on Site, AssetId
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per assembly station, limits from TagMetadata", skipvalidation = "true") AssemblyStationLatest() {
+    LatestTagValue
+    | where AssetType == "AssemblyStation"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate       = max(SourceTs),
+        State            = take_anyif(ValueStr, Tag == "State"),
+        CycleTime        = take_anyif(ValueNum, Tag == "CycleTime"),
+        CurrentVIN       = take_anyif(ValueStr, Tag == "CurrentVIN"),
+        AndonActive      = take_anyif(ValueNum, Tag == "AndonActive") == 1,
+        GoodCount        = tolong(take_anyif(ValueNum, Tag == "GoodCount")),
+        RejectCount      = tolong(take_anyif(ValueNum, Tag == "RejectCount")),
+        TorqueNm         = take_anyif(ValueNum, Tag == "Torque/TorqueNm"),
+        TorqueAngle      = take_anyif(ValueNum, Tag == "Torque/TorqueAngle"),
+        TorqueResult     = take_anyif(ValueStr, Tag == "Torque/TorqueResult"),
+        InspectionResult = take_anyif(ValueStr, Tag == "Inspection/Result"),
+        DefectCode       = take_anyif(ValueStr, Tag == "Inspection/DefectCode"),
+        // Takt limit comes from the CycleTime HighLimit
+        TaktLimit        = take_anyif(HighLimit, Tag == "CycleTime"),
+        OverTakt         = take_anyif(IsOut, Tag == "CycleTime"),
+        Limits           = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags   = make_set_if(Tag, IsOut),
+        BadTags          = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    | extend YieldPct = round(100.0 * GoodCount / (GoodCount + RejectCount), 2)
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder) on Site, AssetId
+    | lookup kind=leftouter (SparkplugDeviceStatus() | project Site, AssetId, Online, OfflineReason) on Site, AssetId
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per compressor, limits from TagMetadata", skipvalidation = "true") CompressorLatest() {
+    LatestTagValue
+    | where AssetType == "Compressor"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate        = max(SourceTs),
+        DischargePressure = take_anyif(ValueNum, Tag == "DischargePressure"),
+        MotorCurrent      = take_anyif(ValueNum, Tag == "MotorCurrent"),
+        LoadPct           = take_anyif(ValueNum, Tag == "LoadPct"),
+        RunHours          = tolong(take_anyif(ValueNum, Tag == "RunHours")),
+        FaultWord         = tolong(take_anyif(ValueNum, Tag == "FaultWord")),
+        DischargeTemp     = take_anyif(ValueNum, Tag == "DischargeTemp"),
+        // Header pressure check from the DischargePressure LowLimit (air leak scenario)
+        PressureLowLimit  = take_anyif(LowLimit, Tag == "DischargePressure"),
+        LowHeader         = take_anyif(IsOut, Tag == "DischargePressure"),
+        HighLoad          = take_anyif(IsOut, Tag == "LoadPct"),
+        Limits            = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags    = make_set_if(Tag, IsOut),
+        BadTags           = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    // Bit decodes are fixed device logic, not limits
+    | extend Loaded       = LoadPct > 0,
+             HighTempTrip = binary_and(FaultWord, 1) != 0,
+             Overload     = binary_and(FaultWord, 4) != 0
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder) on Site, AssetId
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per chiller, limits from TagMetadata", skipvalidation = "true") ChillerLatest() {
+    LatestTagValue
+    | where AssetType == "Chiller"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate     = max(SourceTs),
+        SupplyTemp     = take_anyif(ValueNum, Tag == "SupplyTemp"),
+        ReturnTemp     = take_anyif(ValueNum, Tag == "ReturnTemp"),
+        StatusWord     = tolong(take_anyif(ValueNum, Tag == "StatusWord")),
+        ReturnOverTemp = take_anyif(IsOut, Tag == "ReturnTemp"),
+        Limits         = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags = make_set_if(Tag, IsOut),
+        BadTags        = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    | extend Running         = binary_and(StatusWord, 1) != 0,
+             HighReturnAlarm = binary_and(StatusWord, 2) != 0,
+             DeltaT          = round(ReturnTemp - SupplyTemp, 1)
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder) on Site, AssetId
+}
+.create-or-alter function with (folder = "Gold/Latest", docstring = "Current status per power meter, limits from TagMetadata", skipvalidation = "true") PowerMeterLatest() {
+    LatestTagValue
+    | where AssetType == "PowerMeter"
+    | lookup kind=leftouter (TagMetadata | project AssetType, Tag, LowLimit, HighLimit) on AssetType, Tag
+    | extend IsOut = iff(isnotnull(ValueNum) and ((isnotnull(LowLimit) and ValueNum < LowLimit) or (isnotnull(HighLimit) and ValueNum > HighLimit)), true, false)
+    | summarize
+        LastUpdate     = max(SourceTs),
+        ActivePower    = take_anyif(ValueNum, Tag == "ActivePower"),
+        EnergyKWh      = take_anyif(ValueNum, Tag == "Energy"),
+        Limits         = make_bag_if(bag_pack(Tag, bag_pack("Low", LowLimit, "High", HighLimit)), isnotnull(LowLimit) or isnotnull(HighLimit)),
+        OutOfRangeTags = make_set_if(Tag, IsOut),
+        BadTags        = make_set_if(Tag, StatusCode != 0)
+      by Site, Area, Line, AssetId
+    | lookup kind=leftouter (Assets | project Site, AssetId, AssetName, ProcessOrder, Supplies) on Site, AssetId
+    | extend PlantSharePct = round(100.0 * ActivePower / toscalar(
+                 LatestTagValue | where AssetType == "PowerMeter" and Tag == "ActivePower" | summarize sum(ValueNum)), 1)
+}
+.create-or-alter function with (folder = "Gold", docstring = "Sparkplug device online/offline status", skipvalidation = "true") SparkplugDeviceStatus() {
+    // Heartbeat: periodic DBIRTH every 30 min + 5 min margin
+    let HeartbeatTimeout = 35m;
+    // Last time any message (DBIRTH or DDATA) arrived from each device, taken from the gold latest-value view
+    let LastSeen = LatestTagValue
+        | where SourceProtocol == "sparkplug"
+        | summarize LastSeen = max(MsgTs) by Site, AssetId;
+    // Start from the asset dimension so a device that never sent anything still appears
+    Assets
+    | where SourceProtocol == "sparkplug"
+    | project Site, AssetId, AssetName, AssetType, Area, Line
+    | lookup kind=leftouter SparkplugDeviceState on Site, AssetId
+    | lookup kind=leftouter LastSeen on Site, AssetId
+    | extend SilentSec = datetime_diff('second', now(), LastSeen)
+    | extend Online = StateMsg == "DBIRTH" and LastSeen > ago(HeartbeatTimeout)
+    | extend OfflineReason = case(
+        isempty(StateMsg),                     "Never seen",
+        StateMsg == "DDEATH",                  "Device death (DDEATH)",
+        LastSeen <= ago(HeartbeatTimeout),     "No messages within heartbeat (node or broker down)",
+        "")
+    | project Site, Area, Line, AssetId, AssetName, AssetType, Online, OfflineReason,
+              LastState = StateMsg, LastStateTs = StateTs, LastSeen, SilentSec, EdgeNodeId
+}
+.create-or-alter function with (folder = "Gold", docstring = "Current shift and break status for the plant", skipvalidation = "true") PlantShiftStatus() {
+    let UtcOffset = -5h;
+    let LocalNow = now() + UtcOffset;
+    let MinOfDay = toint(datetime_part("hour", LocalNow)) * 60 + toint(datetime_part("minute", LocalNow));
+    let IdleStations = toscalar(AssemblyStationLatest() | summarize countif(State == "Idle"));
+    // Minutes until the next break starts (wraps past midnight)
+    let NextBreakIn = toscalar(ShiftSchedule
+        | where Site == "plant1" and PeriodType == "Break"
+        | summarize min(iff(StartMin > MinOfDay, StartMin - MinOfDay, StartMin + 1440 - MinOfDay)));
+    ShiftSchedule
+    | where Site == "plant1" and MinOfDay >= StartMin and MinOfDay < EndMin
+    | summarize Shift       = take_anyif(Shift, PeriodType == "Shift"),
+                OnBreak     = countif(PeriodType == "Break") > 0,
+                BreakName   = take_anyif(Description, PeriodType == "Break"),
+                BreakEndMin = take_anyif(EndMin, PeriodType == "Break")
+    | extend Status         = iff(OnBreak, "On break", "Producing"),
+             // On break: minutes until the break ends. Producing: minutes until the next break starts.
+             MinutesLeft    = iff(OnBreak, BreakEndMin - MinOfDay, NextBreakIn),
+             PlantLocalTime = format_datetime(LocalNow, "HH:mm"),
+             IdleStations   = IdleStations,
+             LineConfirms   = iff(OnBreak, IdleStations >= 5, IdleStations == 0)
+    | project Status, Shift, BreakName, MinutesLeft, PlantLocalTime, IdleStations, LineConfirms
+}
+.create-or-alter function with (folder = "Gold", docstring = "Data health per asset: freshness, connectivity, quality", skipvalidation = "true") AssetDataHealth() {
+    // Maximum age before a feed counts as stopped (Sparkplug uses device state instead)
+    let Thresholds = datatable(SourceProtocol:string, MaxAgeSec:long)
+        ["opcua", 10, "modbus", 30, "sparkplug", 2100];
+    // Last message time and currently bad tags per asset
+    let Seen = LatestTagValue
+        | summarize LastSeen = max(MsgTs), BadTags = make_set_if(Tag, StatusCode != 0) by Site, AssetId;
+    // Start from the asset dimension so assets that never reported still appear
+    Assets
+    | project Site, Area, AssetId, AssetName, AssetType, SourceProtocol, ProcessOrder
+    | lookup kind=leftouter Seen on Site, AssetId
+    | lookup kind=leftouter (SparkplugDeviceStatus() | project Site, AssetId, Online, OfflineReason) on Site, AssetId
+    | lookup kind=leftouter Thresholds on SourceProtocol
+    | extend AgeSec = datetime_diff('second', now(), LastSeen)
+    | extend IssueType = case(
+        isnull(LastSeen),                                                  "Never seen",
+        SourceProtocol == "sparkplug" and not(coalesce(Online, false)),   "Device offline",
+        SourceProtocol != "sparkplug" and AgeSec > MaxAgeSec,             "No data",
+        array_length(BadTags) > 0,                                         "Bad quality",
+        "")
+    | extend Severity = case(IssueType in ("Never seen", "Device offline", "No data"), "Critical",
+                             IssueType == "Bad quality", "Warning",
+                             "")
+    | extend Detail = case(
+        IssueType == "Never seen",     "No data ever received",
+        IssueType == "Device offline", OfflineReason,
+        IssueType == "No data",        strcat("Last message ", AgeSec, " s ago (limit ", MaxAgeSec, " s)"),
+        IssueType == "Bad quality",    strcat("Bad readings: ", strcat_array(BadTags, ", ")),
+        "")
+}
+.create-or-alter function with (folder = "Twin", docstring = "Per-minute good-quality stats per asset and tag for one asset type", skipvalidation = "true") TwinTagMinute(typeName:string, fromTs:datetime, toTs:datetime) {
+    let Lookback = 40m;
+    PlantTelemetry
+    | where AssetType == typeName and StatusCode == 0
+    | where SourceTs >= fromTs - Lookback and SourceTs < toTs
+    | where SourceProtocol == "sparkplug" or SourceTs >= fromTs      // Only Sparkplug needs the lookback
+    | summarize arg_max(SourceTs, ValueNum, ValueStr),
+                Avg = avg(ValueNum), Min = min(ValueNum), Max = max(ValueNum), Samples = count()
+      by Site, AssetId, SourceProtocol, Tag, SrcMin = bin(SourceTs, 1m)
+    // Each Sparkplug minute is offered to the following 40 minutes; other protocols only to their own minute
+    | extend FillTo = iff(SourceProtocol == "sparkplug", SrcMin + Lookback, SrcMin)
+    | extend Ts = range(SrcMin, FillTo, 1m)
+    | mv-expand Ts to typeof(datetime)
+    | where Ts >= fromTs and Ts < toTs
+    // For each target minute, keep the most recent source minute
+    | summarize arg_max(SrcMin, ValueNum, ValueStr, Avg, Min, Max, Samples) by Site, AssetId, Tag, Ts
+    | extend Carried = SrcMin < Ts
+    | project Site, AssetId, Tag, Ts,
+              Avg = iff(Carried, ValueNum, Avg), Min = iff(Carried, ValueNum, Min), Max = iff(Carried, ValueNum, Max),
+              Last = ValueNum, LastStr = ValueStr,
+              Samples = iff(Carried, long(0), Samples)
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per power meter", skipvalidation = "true") TwinPowerMeter1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("PowerMeter", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        ActivePowerAvg = take_anyif(Avg, Tag == "ActivePower"), ActivePowerMax = take_anyif(Max, Tag == "ActivePower"),
+        EnergyKWh = take_anyif(Max, Tag == "Energy")
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per weld robot", skipvalidation = "true") TwinWeldRobot1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("WeldRobot", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        WeldCurrentAvg = take_anyif(Avg, Tag == "WeldCurrent"), WeldCurrentMin = take_anyif(Min, Tag == "WeldCurrent"), WeldCurrentMax = take_anyif(Max, Tag == "WeldCurrent"),
+        WeldVoltageAvg = take_anyif(Avg, Tag == "WeldVoltage"), WeldVoltageMin = take_anyif(Min, Tag == "WeldVoltage"), WeldVoltageMax = take_anyif(Max, Tag == "WeldVoltage"),
+        WeldTimeAvg = take_anyif(Avg, Tag == "WeldTime"), WeldTimeMin = take_anyif(Min, Tag == "WeldTime"), WeldTimeMax = take_anyif(Max, Tag == "WeldTime"),
+        Axis1TorqueAvg = take_anyif(Avg, Tag == "Axis1MotorTorque"), Axis1TorqueMin = take_anyif(Min, Tag == "Axis1MotorTorque"), Axis1TorqueMax = take_anyif(Max, Tag == "Axis1MotorTorque"),
+        Axis2TorqueAvg = take_anyif(Avg, Tag == "Axis2MotorTorque"), Axis2TorqueMin = take_anyif(Min, Tag == "Axis2MotorTorque"), Axis2TorqueMax = take_anyif(Max, Tag == "Axis2MotorTorque"),
+        Axis3TorqueAvg = take_anyif(Avg, Tag == "Axis3MotorTorque"), Axis3TorqueMin = take_anyif(Min, Tag == "Axis3MotorTorque"), Axis3TorqueMax = take_anyif(Max, Tag == "Axis3MotorTorque"),
+        Axis4TorqueAvg = take_anyif(Avg, Tag == "Axis4MotorTorque"), Axis4TorqueMin = take_anyif(Min, Tag == "Axis4MotorTorque"), Axis4TorqueMax = take_anyif(Max, Tag == "Axis4MotorTorque"),
+        Axis5TorqueAvg = take_anyif(Avg, Tag == "Axis5MotorTorque"), Axis5TorqueMin = take_anyif(Min, Tag == "Axis5MotorTorque"), Axis5TorqueMax = take_anyif(Max, Tag == "Axis5MotorTorque"),
+        Axis6TorqueAvg = take_anyif(Avg, Tag == "Axis6MotorTorque"), Axis6TorqueMin = take_anyif(Min, Tag == "Axis6MotorTorque"), Axis6TorqueMax = take_anyif(Max, Tag == "Axis6MotorTorque"),
+        Axis2GearboxTempAvg = take_anyif(Avg, Tag == "Axis2GearboxTemp"), Axis2GearboxTempMin = take_anyif(Min, Tag == "Axis2GearboxTemp"), Axis2GearboxTempMax = take_anyif(Max, Tag == "Axis2GearboxTemp"),
+        Axis3GearboxTempAvg = take_anyif(Avg, Tag == "Axis3GearboxTemp"), Axis3GearboxTempMin = take_anyif(Min, Tag == "Axis3GearboxTemp"), Axis3GearboxTempMax = take_anyif(Max, Tag == "Axis3GearboxTemp"),
+        CycleTimeAvg = take_anyif(Avg, Tag == "CycleTime"),
+        WeldsSinceDressMax = toint(take_anyif(Max, Tag == "WeldsSinceDress")),
+        TipDressCount = tolong(take_anyif(Max, Tag == "TipDressCount")),
+        FaultCodeMax = toint(take_anyif(Max, Tag == "FaultCode")),
+        ProgramId = take_anyif(LastStr, Tag == "ProgramId")
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per paint booth", skipvalidation = "true") TwinPaintBooth1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("PaintBooth", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        BoothTempAvg = take_anyif(Avg, Tag == "BoothTemp"), BoothTempMin = take_anyif(Min, Tag == "BoothTemp"), BoothTempMax = take_anyif(Max, Tag == "BoothTemp"),
+        BoothHumidityAvg = take_anyif(Avg, Tag == "BoothHumidity"), BoothHumidityMin = take_anyif(Min, Tag == "BoothHumidity"), BoothHumidityMax = take_anyif(Max, Tag == "BoothHumidity"),
+        AirflowVelocityAvg = take_anyif(Avg, Tag == "AirflowVelocity"), AirflowVelocityMin = take_anyif(Min, Tag == "AirflowVelocity"), AirflowVelocityMax = take_anyif(Max, Tag == "AirflowVelocity"),
+        DownDraftPressureAvg = take_anyif(Avg, Tag == "DownDraftPressure"), DownDraftPressureMin = take_anyif(Min, Tag == "DownDraftPressure"), DownDraftPressureMax = take_anyif(Max, Tag == "DownDraftPressure"),
+        PaintFlowRateAvg = take_anyif(Avg, Tag == "PaintFlowRate"), PaintFlowRateMin = take_anyif(Min, Tag == "PaintFlowRate"), PaintFlowRateMax = take_anyif(Max, Tag == "PaintFlowRate")
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per oven", skipvalidation = "true") TwinOven1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("Oven", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        ZoneTemp1Avg = take_anyif(Avg, Tag == "ZoneTemp1"), ZoneTemp1Min = take_anyif(Min, Tag == "ZoneTemp1"), ZoneTemp1Max = take_anyif(Max, Tag == "ZoneTemp1"),
+        ZoneTemp2Avg = take_anyif(Avg, Tag == "ZoneTemp2"), ZoneTemp2Min = take_anyif(Min, Tag == "ZoneTemp2"), ZoneTemp2Max = take_anyif(Max, Tag == "ZoneTemp2"),
+        ZoneTemp3Avg = take_anyif(Avg, Tag == "ZoneTemp3"), ZoneTemp3Min = take_anyif(Min, Tag == "ZoneTemp3"), ZoneTemp3Max = take_anyif(Max, Tag == "ZoneTemp3"),
+        ZoneTemp4Avg = take_anyif(Avg, Tag == "ZoneTemp4"), ZoneTemp4Min = take_anyif(Min, Tag == "ZoneTemp4"), ZoneTemp4Max = take_anyif(Max, Tag == "ZoneTemp4"),
+        ConveyorSpeedAvg = take_anyif(Avg, Tag == "ConveyorSpeed"), ConveyorSpeedMin = take_anyif(Min, Tag == "ConveyorSpeed"), ConveyorSpeedMax = take_anyif(Max, Tag == "ConveyorSpeed"),
+        GasFlowAvg = take_anyif(Avg, Tag == "GasFlow"), GasFlowMin = take_anyif(Min, Tag == "GasFlow"), GasFlowMax = take_anyif(Max, Tag == "GasFlow")
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per assembly station", skipvalidation = "true") TwinAssemblyStation1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("AssemblyStation", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        State = take_anyif(LastStr, Tag == "State"),                       // State at the end of the minute
+        AndonActive = take_anyif(Max, Tag == "AndonActive") == 1,          // True if an andon was active at any point in the minute
+        GoodCount = tolong(take_anyif(Max, Tag == "GoodCount")),
+        RejectCount = tolong(take_anyif(Max, Tag == "RejectCount"))
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per compressor", skipvalidation = "true") TwinCompressor1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("Compressor", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        DischargePressureAvg = take_anyif(Avg, Tag == "DischargePressure"), DischargePressureMin = take_anyif(Min, Tag == "DischargePressure"), DischargePressureMax = take_anyif(Max, Tag == "DischargePressure"),
+        MotorCurrentAvg = take_anyif(Avg, Tag == "MotorCurrent"), MotorCurrentMin = take_anyif(Min, Tag == "MotorCurrent"), MotorCurrentMax = take_anyif(Max, Tag == "MotorCurrent"),
+        LoadPctAvg = take_anyif(Avg, Tag == "LoadPct"), LoadPctMin = take_anyif(Min, Tag == "LoadPct"), LoadPctMax = take_anyif(Max, Tag == "LoadPct"),
+        DischargeTempAvg = take_anyif(Avg, Tag == "DischargeTemp"), DischargeTempMin = take_anyif(Min, Tag == "DischargeTemp"), DischargeTempMax = take_anyif(Max, Tag == "DischargeTemp"),
+        RunHours = tolong(take_anyif(Max, Tag == "RunHours")),
+        FaultWordMax = tolong(take_anyif(Max, Tag == "FaultWord"))
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per chiller", skipvalidation = "true") TwinChiller1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("Chiller", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        SupplyTempAvg = take_anyif(Avg, Tag == "SupplyTemp"), SupplyTempMin = take_anyif(Min, Tag == "SupplyTemp"), SupplyTempMax = take_anyif(Max, Tag == "SupplyTemp"),
+        ReturnTempAvg = take_anyif(Avg, Tag == "ReturnTemp"), ReturnTempMin = take_anyif(Min, Tag == "ReturnTemp"), ReturnTempMax = take_anyif(Max, Tag == "ReturnTemp"),
+        StatusWord = tolong(take_anyif(Last, Tag == "StatusWord"))
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "1-minute wide rows per press", skipvalidation = "true") TwinPress1m_Build(fromTs:datetime, toTs:datetime) {
+    TwinTagMinute("Press", fromTs, toTs)
+    | summarize
+        Samples = sum(Samples),
+        TonnageAvg = take_anyif(Avg, Tag == "Tonnage"), TonnageMin = take_anyif(Min, Tag == "Tonnage"), TonnageMax = take_anyif(Max, Tag == "Tonnage"),
+        TonnageLeftAvg = take_anyif(Avg, Tag == "TonnageLeft"), TonnageLeftMin = take_anyif(Min, Tag == "TonnageLeft"), TonnageLeftMax = take_anyif(Max, Tag == "TonnageLeft"),
+        TonnageRightAvg = take_anyif(Avg, Tag == "TonnageRight"), TonnageRightMin = take_anyif(Min, Tag == "TonnageRight"), TonnageRightMax = take_anyif(Max, Tag == "TonnageRight"),
+        MainMotorTempAvg = take_anyif(Avg, Tag == "MainMotorTemp"), MainMotorTempMin = take_anyif(Min, Tag == "MainMotorTemp"), MainMotorTempMax = take_anyif(Max, Tag == "MainMotorTemp"),
+        LubePressureAvg = take_anyif(Avg, Tag == "LubePressure"), LubePressureMin = take_anyif(Min, Tag == "LubePressure"), LubePressureMax = take_anyif(Max, Tag == "LubePressure"),
+        ClutchAirPressureAvg = take_anyif(Avg, Tag == "ClutchAirPressure"), ClutchAirPressureMin = take_anyif(Min, Tag == "ClutchAirPressure"), ClutchAirPressureMax = take_anyif(Max, Tag == "ClutchAirPressure"),
+        StrokeRateMax = take_anyif(Max, Tag == "StrokeRate"),
+        StrokeCount = tolong(take_anyif(Max, Tag == "StrokeCount")),
+        DieId = take_anyif(LastStr, Tag == "DieId")
+      by Ts, Site, AssetId
+}
+.create-or-alter function with (folder = "Twin", docstring = "Completed vehicle passages per asset, with process context", skipvalidation = "true") VehiclePassage_Build(fromTs:datetime, toTs:datetime) {
+    let Lookback = 2h;     // Far enough back to find when each vehicle arrived (covers a 30-minute break)
+    let Src = materialize(
+        PlantTelemetry
+        | where SourceTs >= fromTs - Lookback and SourceTs < toTs
+        | where AssetType in ("WeldRobot", "PaintBooth", "Oven", "AssemblyStation") and StatusCode == 0
+        | where Tag in ("VIN", "CurrentVIN", "WeldCurrent", "WeldsSinceDress", "BoothHumidity", "BoothTemp", "ZoneTemp3",
+                        "CycleTime", "Torque/TorqueNm", "Torque/TorqueAngle", "Torque/TorqueResult",
+                        "Inspection/Result", "Inspection/DefectCode")
+        | project SourceTs, Site, AssetId, AssetType, Tag, ValueNum, ValueStr);
+    let Passages = materialize(
+        Src
+        | where Tag in ("VIN", "CurrentVIN") and isnotempty(ValueStr)
+        | summarize EnterTs = min(SourceTs) by Site, AssetId, AssetType, VIN = ValueStr
+        | order by AssetId asc, EnterTs asc
+        // Exit = arrival of the next vehicle at the same asset. The vehicle still there has no exit yet.
+        | extend ExitTs = iff(next(AssetId) == AssetId, next(EnterTs), datetime(null))
+        | where isnotnull(ExitTs) and ExitTs > fromTs and ExitTs < toTs);
+    let Context = Passages
+        // Match readings to passages by minute first, then by exact time
+        | extend Bin = range(bin(EnterTs, 1m), bin(ExitTs, 1m), 1m)
+        | mv-expand Bin to typeof(datetime)
+        | join kind=inner (
+            Src
+            | where Tag !in ("VIN", "CurrentVIN")
+            | project Site, AssetId, Bin = bin(SourceTs, 1m), SourceTs, Tag, ValueNum, ValueStr
+          ) on Site, AssetId, Bin
+        // Inspection results are published at the moment the vehicle leaves; everything else while it is there
+        | where iff(Tag startswith "Inspection/", SourceTs == ExitTs, SourceTs >= EnterTs and SourceTs < ExitTs)
+        | summarize Avg = avg(ValueNum), Max = max(ValueNum), Str = take_any(ValueStr) by Site, AssetId, VIN, Tag
+        | summarize
+            WeldCurrentAvg     = take_anyif(Avg, Tag == "WeldCurrent"),
+            WeldsSinceDressMax = toint(take_anyif(Max, Tag == "WeldsSinceDress")),
+            BoothHumidityAvg   = take_anyif(Avg, Tag == "BoothHumidity"),
+            BoothHumidityMax   = take_anyif(Max, Tag == "BoothHumidity"),
+            BoothTempAvg       = take_anyif(Avg, Tag == "BoothTemp"),
+            OvenZone3TempAvg   = take_anyif(Avg, Tag == "ZoneTemp3"),
+            CycleTime          = take_anyif(Avg, Tag == "CycleTime"),
+            TorqueNm           = take_anyif(Avg, Tag == "Torque/TorqueNm"),
+            TorqueAngle        = take_anyif(Avg, Tag == "Torque/TorqueAngle"),
+            TorqueResult       = take_anyif(Str, Tag == "Torque/TorqueResult"),
+            InspectionResult   = take_anyif(Str, Tag == "Inspection/Result"),
+            DefectCode         = take_anyif(Str, Tag == "Inspection/DefectCode")
+          by Site, AssetId, VIN;
+    Passages
+    | join kind=leftouter Context on Site, AssetId, VIN
+    | lookup kind=leftouter (Assets | project Site, AssetId, Line, StepOrder = ProcessOrder) on Site, AssetId
+    // Column order must match the VehiclePassage table
+    | project VIN, Site, AssetId, AssetType, Line, StepOrder, EnterTs, ExitTs,
+              DurationSec = datetime_diff('second', ExitTs, EnterTs),
+              WeldCurrentAvg, WeldsSinceDressMax, BoothHumidityAvg, BoothHumidityMax, BoothTempAvg, OvenZone3TempAvg,
+              CycleTime, TorqueNm, TorqueAngle, TorqueResult, InspectionResult, DefectCode
+}
+.create-or-alter function with (folder = "Twin", docstring = "Finished vehicles, from VehiclePassage", skipvalidation = "true") Vehicles_Build(fromTs:datetime, toTs:datetime) {
+    VehiclePassage
+    | where AssetId == "GA-ST6" and ExitTs > fromTs and ExitTs < toTs
+    | project Site, VIN, CompletedTs = ExitTs, FinalResult = InspectionResult, DefectCode
+    | join kind=leftouter (VehiclePassage | summarize FirstSeenTs = min(EnterTs) by Site, VIN) on Site, VIN
+    | extend Model = case(substring(VIN, 3, 2) == "SD", "Sedan",
+                          substring(VIN, 3, 2) == "SU", "SUV",
+                          substring(VIN, 3, 2) == "PU", "Pickup", "")
+    // Column order must match the Vehicles table
+    | project VIN, Site, Model, FirstSeenTs, CompletedTs, FinalResult, DefectCode
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinPress1m_Next() {
+    TwinPress1m_Build(coalesce(toscalar(TwinPress1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinWeldRobot1m_Next() {
+    TwinWeldRobot1m_Build(coalesce(toscalar(TwinWeldRobot1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinPaintBooth1m_Next() {
+    TwinPaintBooth1m_Build(coalesce(toscalar(TwinPaintBooth1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinOven1m_Next() {
+    TwinOven1m_Build(coalesce(toscalar(TwinOven1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinAssemblyStation1m_Next() {
+    TwinAssemblyStation1m_Build(coalesce(toscalar(TwinAssemblyStation1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinCompressor1m_Next() {
+    TwinCompressor1m_Build(coalesce(toscalar(TwinCompressor1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinChiller1m_Next() {
+    TwinChiller1m_Build(coalesce(toscalar(TwinChiller1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") TwinPowerMeter1m_Next() {
+    TwinPowerMeter1m_Build(coalesce(toscalar(TwinPowerMeter1m | summarize max(Ts)) + 1m, bin(ago(1d), 1m)), bin(now() - 5m, 1m))
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") VehiclePassage_Next() {
+    VehiclePassage_Build(coalesce(toscalar(VehiclePassage | summarize max(ExitTs)), ago(1d)), now() - 5m)
+    | extend EnterTsText = format_datetime(EnterTs, "yyyy-MM-dd HH:mm:ss"),
+             ExitTsText = format_datetime(ExitTs, "yyyy-MM-dd HH:mm:ss")
+}
+.create-or-alter function with (folder = "Twin", skipvalidation = "true") Vehicles_Next() {
+    Vehicles_Build(coalesce(toscalar(Vehicles | summarize max(CompletedTs)), ago(1d)), now())
+    | extend FirstSeenTsText = format_datetime(FirstSeenTs, "yyyy-MM-dd HH:mm:ss"),
+             CompletedTsText = format_datetime(CompletedTs, "yyyy-MM-dd HH:mm:ss")
+}
+.create-or-alter materialized-view with (DocString = "Latest value per asset/tag (all protocols)", Folder = "Gold")  LatestTagValue on table PlantTelemetry { PlantTelemetry
+    | summarize arg_max(SourceTs, *) by Site, AssetId, Tag }
+.create-or-alter materialized-view with (DocString = "Latest good-quality value per asset/tag", Folder = "Gold")  LatestGoodTagValue on table PlantTelemetry { PlantTelemetry
+    | where StatusCode == 0
+    | summarize arg_max(SourceTs, *) by Site, AssetId, Tag }
+.create-or-alter materialized-view with (DocString = "Latest Sparkplug birth/death per device", Folder = "Gold")  SparkplugDeviceState on table SparkplugEvents { SparkplugEvents
+    | where tostring(topic.type) in ("DBIRTH", "DDEATH")
+    | extend Site       = tolower(tostring(topic.groupId)),
+             AssetId    = tostring(topic.deviceId),
+             EdgeNodeId = tostring(topic.edgeNodeId),
+             StateTs    = unixtime_milliseconds_todatetime(tolong(payload.timestamp)),
+             StateMsg   = tostring(topic.type)
+    | summarize arg_max(StateTs, StateMsg, EdgeNodeId) by Site, AssetId }
+.create-or-alter materialized-view with (DocString = "1-minute rollup per asset/tag", Folder = "Gold")  TagStats1m on table PlantTelemetry { PlantTelemetry
+    // Numeric and boolean tags, plus Bad readings so they can be counted. Text tags (VIN, DieId...) are skipped.
+    | where isnotnull(ValueNum) or StatusCode != 0
+    | summarize
+        Avg        = avg(ValueNum),               // avg/min/max ignore Bad readings, whose value is null
+        Min        = min(ValueNum),
+        Max        = max(ValueNum),               // For counters (StrokeCount, Energy) this is the end-of-minute value
+        Samples    = countif(isnotnull(ValueNum)),
+        BadSamples = countif(StatusCode != 0)
+      by Site, Area, Line, AssetId, AssetType, SourceProtocol, Tag, Ts = bin(SourceTs, 1m) }
+.create-or-alter materialized-view with (DocString = "1-hour rollup per asset/tag", Folder = "Gold")  TagStats1h on table PlantTelemetry { PlantTelemetry
+    | where isnotnull(ValueNum) or StatusCode != 0
+    | summarize
+        Avg        = avg(ValueNum),
+        Min        = min(ValueNum),
+        Max        = max(ValueNum),
+        Samples    = countif(isnotnull(ValueNum)),
+        BadSamples = countif(StatusCode != 0)
+      by Site, Area, Line, AssetId, AssetType, SourceProtocol, Tag, Ts = bin(SourceTs, 1h) }
+.alter table PlantTelemetry policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinPress1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinPress1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table TwinWeldRobot1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinWeldRobot1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table TwinPaintBooth1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinPaintBooth1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table TwinOven1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinOven1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table TwinAssemblyStation1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinAssemblyStation1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table TwinCompressor1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinCompressor1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table TwinPowerMeter1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinPowerMeter1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table TwinChiller1m policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table TwinChiller1m policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table VehiclePassage policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table VehiclePassage policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table Vehicles policy retention @'{"SoftDeletePeriod":"90.00:00:00","Recoverability":"Enabled"}'
+.alter table Vehicles policy caching hotdata = time(7.00:00:00) hotindex = time(7.00:00:00)
+.alter table PlantTelemetry policy update "[{\"IsEnabled\":true,\"Source\":\"OpcEvents\",\"Query\":\"ParseOpcUa()\",\"IsTransactional\":false,\"PropagateIngestionProperties\":false,\"ManagedIdentity\":null},{\"IsEnabled\":true,\"Source\":\"SparkplugEvents\",\"Query\":\"ParseSparkplug()\",\"IsTransactional\":false,\"PropagateIngestionProperties\":false,\"ManagedIdentity\":null},{\"IsEnabled\":true,\"Source\":\"ModbusEvents\",\"Query\":\"ParseModbus()\",\"IsTransactional\":false,\"PropagateIngestionProperties\":false,\"ManagedIdentity\":null}]"

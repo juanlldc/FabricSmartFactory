@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDashboard",
+    "displayName": "FactoryStatus",
+    "description": "FactoryStatus"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "18274bc2-a002-882b-4013-b2fbceb4d960"
+  }
+}

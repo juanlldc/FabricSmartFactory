@@ -1,0 +1,227 @@
+table OvenLatest
+	lineageTag: 23ae7a28-eb27-4bda-aecc-339f67a61cf1
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c18db3b4-c044-47aa-bc98-58cf03584667
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 7b82f131-b27e-4f5b-863e-cbf89aed4730
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b0beedf4-429f-4364-ba98-8008aab71e3d
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9d0e21ce-1b28-4054-a010-98348ac930a2
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: 9ed76469-95e9-478c-85ff-a9c5b80b9707
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZoneTemp1
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 6fb9d607-b53c-46cb-91ba-d0ce8552b8e2
+		summarizeBy: sum
+		sourceColumn: ZoneTemp1
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ZoneTemp2
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 7203c32d-a90e-47d4-adc6-911df5fc5334
+		summarizeBy: sum
+		sourceColumn: ZoneTemp2
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ZoneTemp3
+		dataType: double
+		sourceProviderType: double
+		lineageTag: adc6fd5b-c4d6-4909-902e-4cb5b0ece597
+		summarizeBy: sum
+		sourceColumn: ZoneTemp3
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ZoneTemp4
+		dataType: double
+		sourceProviderType: double
+		lineageTag: afbbe984-f8d3-4daf-9645-8b4171263d6a
+		summarizeBy: sum
+		sourceColumn: ZoneTemp4
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ConveyorSpeed
+		dataType: double
+		sourceProviderType: double
+		lineageTag: ad7c8c7f-2d79-4161-b272-fdc3894f04c1
+		summarizeBy: sum
+		sourceColumn: ConveyorSpeed
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column GasFlow
+		dataType: double
+		sourceProviderType: double
+		lineageTag: c072db34-7a90-4a2c-b9ff-d50995643a0b
+		summarizeBy: sum
+		sourceColumn: GasFlow
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CurrentVIN
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b33a9d51-a7ef-4f96-8927-e7bcab65c049
+		summarizeBy: none
+		sourceColumn: CurrentVIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column Limits
+		dataType: string
+		lineageTag: 79766b43-7355-4460-8629-0266375d1dbe
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: 6bf0a204-a0f2-4eb1-bfa3-1307655ae874
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: 5a66b639-6ca0-4562-ade2-9568cb2e9a76
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column ZoneOverTemp
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: b0985127-b18e-4ca3-b13b-da27a40fc3ea
+		summarizeBy: none
+		sourceColumn: ZoneOverTemp
+
+		annotation SummarizationSetBy = Automatic
+
+	column ConveyorRunning
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 47e73fb4-d3d1-496f-a4f1-dbc35e96de99
+		summarizeBy: none
+		sourceColumn: ConveyorRunning
+
+		annotation SummarizationSetBy = Automatic
+
+	column SetbackMode
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: c43c96eb-6fc1-48e4-8bda-c61de51dc36b
+		summarizeBy: none
+		sourceColumn: SetbackMode
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3afcae4c-6841-4459-bb8e-f1c83d8586cd
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 61738983-4fe1-4365-8492-3101317cdee9
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Online
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 9c4358bf-3c11-4222-9d66-c8a20100ad9f
+		summarizeBy: none
+		sourceColumn: Online
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfflineReason
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6a2720d4-9aec-46a9-bc6a-2947e9dae5ab
+		summarizeBy: none
+		sourceColumn: OfflineReason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition OvenLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    OvenLatest1 = Source{[Name="OvenLatest"]}[Data]
+				in
+				    OvenLatest1
+
+	annotation PBI_ResultType = Table
+

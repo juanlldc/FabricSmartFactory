@@ -1,0 +1,8 @@
+{
+  "apiUrl": "https://eastus.pbidedicated.windows.net/v1/tenants/8d4548d1-eb0b-4af4-b9fa-585fcc6f62bc/workspaces/c08bf62f-dcd1-45c7-a8f1-7a7851262780/appbackends/bca9dcc8-ebeb-42ed-8023-6c1e25d1edb5/BaaSService/",
+  "publishableKey": "pk-Yt7EMNuujacVMjspafB8",
+  "workspaceId": "c08bf62f-dcd1-45c7-a8f1-7a7851262780",
+  "itemId": "bca9dcc8-ebeb-42ed-8023-6c1e25d1edb5",
+  "tenantId": "8d4548d1-eb0b-4af4-b9fa-585fcc6f62bc",
+  "portalUrl": "https://app.fabric.microsoft.com"
+}

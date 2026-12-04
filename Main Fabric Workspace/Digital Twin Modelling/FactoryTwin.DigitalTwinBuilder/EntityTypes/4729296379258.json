@@ -1,0 +1,167 @@
+{
+  "Id": "4729296379258",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Weld_Robot",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "309939167511052288",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052289",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052290",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052291",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052292",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052293",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052294",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "309939167511052288",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052289",
+      "Name": "Axis1TorqueAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052290",
+      "Name": "Axis2GearboxTempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052291",
+      "Name": "Axis2TorqueAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052292",
+      "Name": "Axis3GearboxTempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052293",
+      "Name": "Axis3TorqueAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052294",
+      "Name": "Axis4TorqueAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052295",
+      "Name": "Axis5TorqueAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052296",
+      "Name": "Axis6TorqueAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052297",
+      "Name": "WeldCurrentAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052298",
+      "Name": "WeldCurrentMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052299",
+      "Name": "WeldCurrentMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052300",
+      "Name": "WeldVoltageAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052301",
+      "Name": "WeldTimeAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052302",
+      "Name": "CycleTimeAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052303",
+      "Name": "WeldsSinceDressMax",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052304",
+      "Name": "TipDressCount",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052305",
+      "Name": "FaultCodeMax",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "309939167511052306",
+      "Name": "ProgramId",
+      "ValueType": "String",
+      "IsLocked": false
+    }
+  ]
+}

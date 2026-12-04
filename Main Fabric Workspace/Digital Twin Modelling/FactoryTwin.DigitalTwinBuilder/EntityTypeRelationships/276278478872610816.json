@@ -1,0 +1,8 @@
+{
+  "Id": "276278478872610816",
+  "Namespace": "usertypes",
+  "RelationshipCardinality": "OneToMany",
+  "Name": "contains",
+  "FirstEntityTypeId": "101979028988205",
+  "SecondEntityTypeId": "92493282632223"
+}

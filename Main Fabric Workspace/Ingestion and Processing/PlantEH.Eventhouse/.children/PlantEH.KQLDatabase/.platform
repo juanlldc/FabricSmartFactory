@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "KQLDatabase",
+    "displayName": "PlantEH",
+    "description": "PlantEH"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef"
+  }
+}

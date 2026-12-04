@@ -1,0 +1,12 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Eventhouse",
+    "displayName": "PlantEH",
+    "description": "PlantEH"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "5c0fff12-6c82-bb09-47f4-a23b7aed781c"
+  }
+}

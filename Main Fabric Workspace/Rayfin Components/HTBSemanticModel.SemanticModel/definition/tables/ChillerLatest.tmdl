@@ -1,0 +1,176 @@
+table ChillerLatest
+	lineageTag: bbd9e6cf-f17c-46ee-a372-3786812f9e8e
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 03abcbf7-6a02-45cf-bf25-ef27c5f2f4e8
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 50f4fc8f-a7e5-4b9e-8940-8809261a65da
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 223d53f3-a398-4f18-a8b0-fcb1a749c907
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b083fb47-b9ce-435c-b029-b2ccec06b0fa
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: c76c7c00-69ba-4a31-b9d8-a34328ac5de5
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column SupplyTemp
+		dataType: double
+		sourceProviderType: double
+		lineageTag: e2be0e63-a816-46ca-af3b-a37c85be556c
+		summarizeBy: sum
+		sourceColumn: SupplyTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ReturnTemp
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 976e9840-e200-44ec-967a-5ae0ebb0c34e
+		summarizeBy: sum
+		sourceColumn: ReturnTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StatusWord
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 33c230a8-39ff-4588-8698-6e244e29b404
+		summarizeBy: sum
+		sourceColumn: StatusWord
+
+		annotation SummarizationSetBy = Automatic
+
+	column ReturnOverTemp
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 06b483d9-e555-4edf-93d7-698d7d841875
+		summarizeBy: none
+		sourceColumn: ReturnOverTemp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Limits
+		dataType: string
+		lineageTag: ac73863e-a9f8-4337-9ac8-847762548b7b
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: 96e2e078-1914-49c7-9f60-a4804d4c9a6b
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: 366ee45c-c380-4b3f-896f-d257a36807e2
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column Running
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: f6074639-054c-4ebb-a12a-00898922f84c
+		summarizeBy: none
+		sourceColumn: Running
+
+		annotation SummarizationSetBy = Automatic
+
+	column HighReturnAlarm
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 19ec512c-dc1f-498f-b5c7-0c9753b291f9
+		summarizeBy: none
+		sourceColumn: HighReturnAlarm
+
+		annotation SummarizationSetBy = Automatic
+
+	column DeltaT
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1ae099d1-eccf-4a03-85ce-9090190694dc
+		summarizeBy: sum
+		sourceColumn: DeltaT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b43464d6-06d0-494d-9776-331a5299bf3f
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: bb98ec95-a6bb-4bb7-bf94-794e4496662c
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ChillerLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    ChillerLatest1 = Source{[Name="ChillerLatest"]}[Data]
+				in
+				    ChillerLatest1
+
+	annotation PBI_ResultType = Table
+

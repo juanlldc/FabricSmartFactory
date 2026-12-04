@@ -1,0 +1,41 @@
+{
+  "operationId": "bc815f4a-1b07-4544-93b1-233060cb549b",
+  "displayName": "UtilitySupply_AssetSupplies",
+  "operationType": "Mapping",
+  "entityTypeId": "48464243591175",
+  "mappingOperationProperties": {
+    "MappingType": "NonTimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Site",
+        "EntityTypePropertyName": "Site"
+      },
+      {
+        "SourceColumn": "SuppliedAreaId",
+        "EntityTypePropertyName": "SuppliedAreaId"
+      },
+      {
+        "SourceColumn": "SupplyType",
+        "EntityTypePropertyName": "SupplyType"
+      },
+      {
+        "SourceColumn": "SupplierAssetId",
+        "EntityTypePropertyName": "SupplierAssetId"
+      }
+    ],
+    "ProcessingType": "Iterative",
+    "EntityInstanceIdSchema": [
+      "SupplierAssetId",
+      "SuppliedAreaId"
+    ],
+    "TimeseriesEntityLinkProperties": null
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "AssetSupplies",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

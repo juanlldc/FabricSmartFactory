@@ -1,0 +1,113 @@
+{
+  "operationId": "b4004576-b2a6-4089-a2a2-b5d15d9efae3",
+  "displayName": "Press_TwinPress1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "100953944401322",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "ClutchAirPressureAvg",
+        "EntityTypePropertyName": "ClutchAirPressureAvg"
+      },
+      {
+        "SourceColumn": "LubePressureAvg",
+        "EntityTypePropertyName": "LubePressureAvg"
+      },
+      {
+        "SourceColumn": "MainMotorTempAvg",
+        "EntityTypePropertyName": "MainMotorTempAvg"
+      },
+      {
+        "SourceColumn": "TonnageAvg",
+        "EntityTypePropertyName": "TonnageAvg"
+      },
+      {
+        "SourceColumn": "TonnageLeftAvg",
+        "EntityTypePropertyName": "TonnageLeftAvg"
+      },
+      {
+        "SourceColumn": "TonnageRightAvg",
+        "EntityTypePropertyName": "TonnageRightAvg"
+      },
+      {
+        "SourceColumn": "StrokeCount",
+        "EntityTypePropertyName": "StrokeCount"
+      },
+      {
+        "SourceColumn": "StrokeRateMax",
+        "EntityTypePropertyName": "StrokeRateMax"
+      },
+      {
+        "SourceColumn": "ClutchAirPressureMax",
+        "EntityTypePropertyName": "ClutchAirPressureMax"
+      },
+      {
+        "SourceColumn": "ClutchAirPressureMin",
+        "EntityTypePropertyName": "ClutchAirPressureMin"
+      },
+      {
+        "SourceColumn": "DieId",
+        "EntityTypePropertyName": "DieId"
+      },
+      {
+        "SourceColumn": "LubePressureMax",
+        "EntityTypePropertyName": "LubePressureMax"
+      },
+      {
+        "SourceColumn": "LubePressureMin",
+        "EntityTypePropertyName": "LubePressureMin"
+      },
+      {
+        "SourceColumn": "MainMotorTempMax",
+        "EntityTypePropertyName": "MainMotorTempMax"
+      },
+      {
+        "SourceColumn": "MainMotorTempMin",
+        "EntityTypePropertyName": "MainMotorTempMin"
+      },
+      {
+        "SourceColumn": "TonnageLeftMax",
+        "EntityTypePropertyName": "TonnageLeftMax"
+      },
+      {
+        "SourceColumn": "TonnageLeftMin",
+        "EntityTypePropertyName": "TonnageLeftMin"
+      },
+      {
+        "SourceColumn": "TonnageMax",
+        "EntityTypePropertyName": "TonnageMax"
+      },
+      {
+        "SourceColumn": "TonnageMin",
+        "EntityTypePropertyName": "TonnageMin"
+      },
+      {
+        "SourceColumn": "TonnageRightMax",
+        "EntityTypePropertyName": "TonnageRightMax"
+      },
+      {
+        "SourceColumn": "TonnageRightMin",
+        "EntityTypePropertyName": "TonnageRightMin"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinPress1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

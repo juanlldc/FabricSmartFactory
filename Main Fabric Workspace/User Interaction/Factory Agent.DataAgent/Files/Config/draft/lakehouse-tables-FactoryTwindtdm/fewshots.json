@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/fewShots/1.0.0/schema.json",
+  "fewShots": [
+    {
+      "id": "4063a531-9d1e-46f2-b477-04f1079e94b7",
+      "question": "Which areas does Comp02 supply?",
+      "query": "SELECT c.AssetId, a.Area AS SuppliedArea, u.SupplyType\r\nFROM dom.Compressor_property AS c\r\nJOIN dom.UtilitySupply_property AS u ON u.SupplierAssetId = c.AssetId\r\nJOIN dom.Area_property AS a ON a.NodeId = u.SuppliedAreaId\r\nWHERE c.AssetId = 'Comp02';\r\n"
+    },
+    {
+      "id": "3ef050ac-07a7-4177-ae46-0fde16dcb85e",
+      "question": "What was the hourly weld current per robot over the last 24 hours?",
+      "query": "SELECT p.AssetId,\r\n       CAST(t.[Timestamp] AS date) AS DayUtc,\r\n       DATEPART(hour, t.[Timestamp]) AS HourUtc,\r\n       AVG(t.WeldCurrentAvg) AS WeldCurrentAvg,\r\n       MAX(t.WeldCurrentMax) AS WeldCurrentMax\r\nFROM dom.Weld_Robot_timeseries AS t\r\nJOIN dom.Weld_Robot_property AS p ON p.EntityInstanceUID = t.EntityInstanceUID\r\nWHERE t.[Timestamp] >= DATEADD(hour, -24, SYSUTCDATETIME())\r\nGROUP BY p.AssetId, CAST(t.[Timestamp] AS date), DATEPART(hour, t.[Timestamp])\r\nORDER BY p.AssetId, DayUtc, HourUtc;\r\n"
+    },
+    {
+      "id": "47e89410-01fe-4248-b3e3-078b5fb5f797",
+      "question": "What was the booth humidity while vehicles that failed with paint blush were being painted?",
+      "query": "SELECT v.DisplayName AS VIN,\r\n       CAST(p.EnterTsText AS datetime2) AS EnterTs,\r\n       CAST(p.ExitTsText AS datetime2) AS ExitTs,\r\n       AVG(t.BoothHumidityAvg) AS BoothHumidityAvg,\r\n       MAX(t.BoothHumidityMax) AS BoothHumidityMax\r\nFROM dom.Vehicle_property AS v\r\nJOIN dom.VehiclePassage_property AS p\r\n  ON p.DisplayName = v.DisplayName AND p.AssetType = 'PaintBooth'\r\nJOIN dom.Paint_Booth_property AS b ON b.AssetId = p.AssetId\r\nJOIN dom.Paint_Booth_timeseries AS t\r\n  ON t.EntityInstanceUID = b.EntityInstanceUID\r\n AND t.[Timestamp] > DATEADD(minute, -1, CAST(p.EnterTsText AS datetime2))\r\n AND t.[Timestamp] < CAST(p.ExitTsText AS datetime2)\r\nWHERE v.FinalResult = 'FAIL' AND v.DefectCode = 'PAINT_BLUSH'\r\nGROUP BY v.DisplayName, p.EnterTsText, p.ExitTsText\r\nORDER BY p.EnterTsText DESC;"
+    }
+  ]
+}

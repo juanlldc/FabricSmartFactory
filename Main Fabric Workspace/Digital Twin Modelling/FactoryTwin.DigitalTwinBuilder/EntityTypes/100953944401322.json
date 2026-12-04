@@ -1,0 +1,185 @@
+{
+  "Id": "100953944401322",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Press",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "6616117700285038592",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038593",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038594",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038595",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038596",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038597",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038598",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "6616117700285038592",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038593",
+      "Name": "ClutchAirPressureAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038594",
+      "Name": "LubePressureAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038595",
+      "Name": "MainMotorTempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038596",
+      "Name": "TonnageAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038597",
+      "Name": "TonnageLeftAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038598",
+      "Name": "TonnageRightAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038599",
+      "Name": "StrokeCount",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038600",
+      "Name": "StrokeRateMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038601",
+      "Name": "ClutchAirPressureMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038602",
+      "Name": "ClutchAirPressureMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038603",
+      "Name": "DieId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038604",
+      "Name": "LubePressureMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038605",
+      "Name": "LubePressureMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038606",
+      "Name": "MainMotorTempMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038607",
+      "Name": "MainMotorTempMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038608",
+      "Name": "TonnageLeftMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038609",
+      "Name": "TonnageLeftMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038610",
+      "Name": "TonnageMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038611",
+      "Name": "TonnageMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038612",
+      "Name": "TonnageRightMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6616117700285038613",
+      "Name": "TonnageRightMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    }
+  ]
+}

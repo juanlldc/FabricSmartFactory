@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_QueryOrder = ["AssemblyStationLatest","AssetDataHealth","ChillerLatest","CompressorLatest","OvenLatest","PaintBoothLatest","PressLatest","PowerMeterLatest","WeldRobotLatest"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop"]
+
+ref table AssemblyStationLatest
+ref table AssetDataHealth
+ref table ChillerLatest
+ref table CompressorLatest
+ref table OvenLatest
+ref table PaintBoothLatest
+ref table PressLatest
+ref table PowerMeterLatest
+ref table WeldRobotLatest
+
+ref cultureInfo en-US
+

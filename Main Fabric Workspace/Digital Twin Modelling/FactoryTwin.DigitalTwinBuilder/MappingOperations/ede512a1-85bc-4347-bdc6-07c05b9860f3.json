@@ -1,0 +1,69 @@
+{
+  "operationId": "ede512a1-85bc-4347-bdc6-07c05b9860f3",
+  "displayName": "VehiclePassage_VehiclePassage",
+  "operationType": "Mapping",
+  "entityTypeId": "4035505183543",
+  "mappingOperationProperties": {
+    "MappingType": "NonTimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "AssetId",
+        "EntityTypePropertyName": "AssetId"
+      },
+      {
+        "SourceColumn": "AssetType",
+        "EntityTypePropertyName": "AssetType"
+      },
+      {
+        "SourceColumn": "VIN",
+        "EntityTypePropertyName": "DisplayName"
+      },
+      {
+        "SourceColumn": "DurationSec",
+        "EntityTypePropertyName": "DurationSec"
+      },
+      {
+        "SourceColumn": "EnterTsText",
+        "EntityTypePropertyName": "EnterTsText"
+      },
+      {
+        "SourceColumn": "ExitTsText",
+        "EntityTypePropertyName": "ExitTsText"
+      },
+      {
+        "SourceColumn": "OvenZone3TempAvg",
+        "EntityTypePropertyName": "OvenZone3TempAvg"
+      },
+      {
+        "SourceColumn": "TorqueAngle",
+        "EntityTypePropertyName": "TorqueAngle"
+      },
+      {
+        "SourceColumn": "TorqueNm",
+        "EntityTypePropertyName": "TorqueNm"
+      },
+      {
+        "SourceColumn": "TorqueResult",
+        "EntityTypePropertyName": "TorqueResult"
+      },
+      {
+        "SourceColumn": "WeldCurrentAvg",
+        "EntityTypePropertyName": "WeldCurrentAvg"
+      }
+    ],
+    "ProcessingType": "Iterative",
+    "EntityInstanceIdSchema": [
+      "VIN",
+      "AssetId"
+    ],
+    "TimeseriesEntityLinkProperties": null
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "VehiclePassage",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

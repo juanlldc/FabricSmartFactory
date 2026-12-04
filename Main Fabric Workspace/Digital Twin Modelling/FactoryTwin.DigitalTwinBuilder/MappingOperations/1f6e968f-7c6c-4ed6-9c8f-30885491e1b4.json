@@ -1,0 +1,58 @@
+{
+  "operationId": "1f6e968f-7c6c-4ed6-9c8f-30885491e1b4",
+  "displayName": "Compressor_Assets",
+  "operationType": "Mapping",
+  "entityTypeId": "51701436439277",
+  "mappingOperationProperties": {
+    "MappingType": "NonTimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Area",
+        "EntityTypePropertyName": "Area"
+      },
+      {
+        "SourceColumn": "AssetName",
+        "EntityTypePropertyName": "DisplayName"
+      },
+      {
+        "SourceColumn": "Line",
+        "EntityTypePropertyName": "Line"
+      },
+      {
+        "SourceColumn": "ProcessOrder",
+        "EntityTypePropertyName": "ProcessOrder"
+      },
+      {
+        "SourceColumn": "Site",
+        "EntityTypePropertyName": "Site"
+      },
+      {
+        "SourceColumn": "Supplies",
+        "EntityTypePropertyName": "Supplies"
+      },
+      {
+        "SourceColumn": "AssetId",
+        "EntityTypePropertyName": "AssetId"
+      }
+    ],
+    "ProcessingType": "Iterative",
+    "EntityInstanceIdSchema": [
+      "AssetId"
+    ],
+    "TimeseriesEntityLinkProperties": null
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "Assets",
+    "SourceSchema": "dbo"
+  },
+  "filters": {
+    "type": "comparison",
+    "SourceColumn": "AssetType",
+    "ComparisonOperatorKind": "Eq",
+    "Value": "Compressor",
+    "ValueType": "String"
+  }
+}

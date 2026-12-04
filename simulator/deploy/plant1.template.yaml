@@ -1,0 +1,70 @@
+# Azure Container Instances container group: MQTT broker + plant simulator.
+#
+# 1. Copy this file to plant1.yaml (plant1.yaml is ignored by Git).
+# 2. Replace every <...> placeholder. There are five different ones:
+#      <your-acr-name>      registry name, used three times
+#      <acr-username>       from: az acr credential show -n <your-acr-name> -o table
+#      <acr-password>       from the same command
+#      <unique-dns-label>   lowercase letters, numbers and hyphens, unique in the region
+#      <strong-password>    MQTT password, used twice (avoid % ! ^ & | < > if you work in cmd)
+# 3. Deploy:  az container create -g <resource-group> -f deploy/plant1.yaml
+#
+# Indentation matters. Use spaces only. ipAddress must sit at the same level as
+# osType and containers, otherwise Azure ignores it and the group gets no public IP.
+
+apiVersion: 2021-10-01
+location: eastus
+name: factory-sim
+type: Microsoft.ContainerInstance/containerGroups
+properties:
+  osType: Linux
+  restartPolicy: Always
+  imageRegistryCredentials:
+  - server: <your-acr-name>.azurecr.io
+    username: <acr-username>
+    password: <acr-password>
+  ipAddress:
+    type: Public
+    dnsNameLabel: <unique-dns-label>
+    ports:
+    - protocol: TCP
+      port: 1883
+  containers:
+  - name: broker
+    properties:
+      image: <your-acr-name>.azurecr.io/eclipse-mosquitto:2
+      ports:
+      - port: 1883
+      resources:
+        requests: {cpu: 0.5, memoryInGB: 0.5}
+      environmentVariables:
+      - name: MQTT_USER
+        value: fabric
+      - name: MQTT_PASS
+        secureValue: '<strong-password>'
+      # Mosquitto writes its own config and password file at every start,
+      # so no extra image or mounted files are needed.
+      command:
+      - /bin/sh
+      - -c
+      - |
+        printf 'listener 1883\nallow_anonymous false\npassword_file /mosquitto/config/passwd\npersistence false\n' > /mosquitto/config/mosquitto.conf
+        mosquitto_passwd -b -c /mosquitto/config/passwd "$MQTT_USER" "$MQTT_PASS"
+        chown mosquitto:mosquitto /mosquitto/config/passwd && chmod 0700 /mosquitto/config/passwd
+        exec mosquitto -c /mosquitto/config/mosquitto.conf
+  - name: simulator
+    properties:
+      image: <your-acr-name>.azurecr.io/factory-sim:v1
+      resources:
+        requests: {cpu: 0.5, memoryInGB: 0.5}
+      environmentVariables:
+      # The simulator reaches the broker on localhost:1883 (its defaults),
+      # because containers in one group share a network.
+      - name: MQTT_USER
+        value: fabric
+      - name: MQTT_PASS
+        secureValue: '<strong-password>'
+      # Optional. A fixed seed makes runs repeatable, but the simulator then reuses
+      # the same VINs after every restart.
+      # - name: SEED
+      #   value: '42'

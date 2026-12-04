@@ -1,0 +1,16 @@
+{
+  "OperationId": "18d00f22-9241-4cc9-8ab8-c09b2f9cde2e",
+  "DisplayName": "Area_contains_Line_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "318385148502373376",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "135940186961302",
+      "AttributeName": "Area"
+    },
+    "SecondColumn": {
+      "EntityId": "101979028988205",
+      "AttributeName": "Area"
+    }
+  }
+}

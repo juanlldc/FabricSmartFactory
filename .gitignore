@@ -1,0 +1,20 @@
+# Local environment settings; keep sanitized examples shareable.
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+
+# Private keys, credential bundles, and local cloud CLI state.
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ecdsa
+id_ed25519
+credentials.json
+secrets.json
+*.secrets.json
+.azure/
+.aws/

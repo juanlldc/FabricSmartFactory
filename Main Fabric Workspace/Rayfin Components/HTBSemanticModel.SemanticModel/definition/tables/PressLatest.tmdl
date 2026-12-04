@@ -1,0 +1,261 @@
+table PressLatest
+	lineageTag: 3ce9e630-3907-49bf-a5f9-0fc23fd01dc3
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: ba055c5e-b420-4e49-b75e-b4e94781c3b2
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 3bc66b5f-cf7a-4a21-ba78-894134ccff42
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 42fad064-5180-4a54-84ea-730f3bdbcf67
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a69eb442-cca0-4f80-b9be-957a3c0aa474
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: a23390a9-fa02-4384-af26-fe7974e8d41f
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column Tonnage
+		dataType: double
+		sourceProviderType: double
+		lineageTag: b2211cbc-381e-4464-b264-580e46708830
+		summarizeBy: sum
+		sourceColumn: Tonnage
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TonnageLeft
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 5904ec5c-e525-41eb-b67f-24072bf8a367
+		summarizeBy: sum
+		sourceColumn: TonnageLeft
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column TonnageRight
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 3380a718-b97d-4682-a5c4-485a37588509
+		summarizeBy: sum
+		sourceColumn: TonnageRight
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StrokeRate
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 3f1584fc-aebc-41d9-bb56-bac6b0d9e65e
+		summarizeBy: sum
+		sourceColumn: StrokeRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column StrokeCount
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 86367dcb-04d0-4b2a-a18f-32e7e0a3cb3d
+		summarizeBy: sum
+		sourceColumn: StrokeCount
+
+		annotation SummarizationSetBy = Automatic
+
+	column DieId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: aebc5793-32c9-480d-b53a-1cab05b913d2
+		summarizeBy: none
+		sourceColumn: DieId
+
+		annotation SummarizationSetBy = Automatic
+
+	column MainMotorTemp
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 102c0a74-80eb-4248-9693-ae9d7117c01d
+		summarizeBy: sum
+		sourceColumn: MainMotorTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LubePressure
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 36295d46-7fc8-482e-8d76-b6161c2839f1
+		summarizeBy: sum
+		sourceColumn: LubePressure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ClutchAirPressure
+		dataType: double
+		sourceProviderType: double
+		lineageTag: d43e9132-1a95-4900-86ad-7748216b0007
+		summarizeBy: sum
+		sourceColumn: ClutchAirPressure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MotorOverTemp
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: f46d8ec9-81c8-469b-b59e-2ad354cad2ef
+		summarizeBy: none
+		sourceColumn: MotorOverTemp
+
+		annotation SummarizationSetBy = Automatic
+
+	column LowClutchAir
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 711eb23c-06b3-4b2d-8d01-e3766d264fea
+		summarizeBy: none
+		sourceColumn: LowClutchAir
+
+		annotation SummarizationSetBy = Automatic
+
+	column Limits
+		dataType: string
+		lineageTag: 7a050c31-53b4-4990-bd85-1b4a23230f91
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: 7125cc09-d123-4517-99e3-c26019503c8c
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: 2303cc28-18e8-4bbe-9d5b-1cbaea21aa55
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column Running
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: be38e734-d241-4ca0-a322-a369e17395d0
+		summarizeBy: none
+		sourceColumn: Running
+
+		annotation SummarizationSetBy = Automatic
+
+	column ImbalancePct
+		dataType: double
+		sourceProviderType: double
+		lineageTag: a408fe1c-7824-4215-a8b2-d64ad8e24007
+		summarizeBy: sum
+		sourceColumn: ImbalancePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DieImbalance
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: d0a16c50-08b3-4cce-b8b3-48cb05450958
+		summarizeBy: none
+		sourceColumn: DieImbalance
+
+		annotation SummarizationSetBy = Automatic
+
+	column ImbalanceLimitPct
+		dataType: double
+		sourceProviderType: double
+		lineageTag: be6dac14-67c1-4f2e-8327-8f07949000ba
+		summarizeBy: sum
+		sourceColumn: ImbalanceLimitPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 485d8ac0-cf84-4325-8970-addc57ea8fd5
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 6b985564-0062-4d13-b62d-783ef092a3a5
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PressLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    PressLatest1 = Source{[Name="PressLatest"]}[Data]
+				in
+				    PressLatest1
+
+	annotation PBI_ResultType = Table
+

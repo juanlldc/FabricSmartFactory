@@ -1,0 +1,16 @@
+{
+  "OperationId": "1bd2ccbc-167b-47f7-ae8f-50ce5c586c3e",
+  "DisplayName": "Line_contains_AssemblyStation_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "1467079228487754752",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "101979028988205",
+      "AttributeName": "Line"
+    },
+    "SecondColumn": {
+      "EntityId": "17757017697023",
+      "AttributeName": "Line"
+    }
+  }
+}

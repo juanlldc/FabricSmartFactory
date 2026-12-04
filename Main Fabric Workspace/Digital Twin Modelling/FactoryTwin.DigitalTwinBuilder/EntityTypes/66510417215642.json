@@ -1,0 +1,77 @@
+{
+  "Id": "66510417215642",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "PowerMeter",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "4358826702644314112",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314113",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314114",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314115",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314116",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314117",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314118",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "4358826702644314112",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314113",
+      "Name": "ActivePowerAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314114",
+      "Name": "ActivePowerMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "4358826702644314115",
+      "Name": "EnergyKWh",
+      "ValueType": "Double",
+      "IsLocked": false
+    }
+  ]
+}

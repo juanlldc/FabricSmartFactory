@@ -1,0 +1,50 @@
+{
+  "operationId": "ad6e0cae-50e5-451f-87d1-1e5265371c5b",
+  "displayName": "Line_PlantHierarchy",
+  "operationType": "Mapping",
+  "entityTypeId": "101979028988205",
+  "mappingOperationProperties": {
+    "MappingType": "NonTimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Name",
+        "EntityTypePropertyName": "DisplayName"
+      },
+      {
+        "SourceColumn": "NodeId",
+        "EntityTypePropertyName": "NodeId"
+      },
+      {
+        "SourceColumn": "Site",
+        "EntityTypePropertyName": "Site"
+      },
+      {
+        "SourceColumn": "Area",
+        "EntityTypePropertyName": "Area"
+      },
+      {
+        "SourceColumn": "Line",
+        "EntityTypePropertyName": "Line"
+      }
+    ],
+    "ProcessingType": "Iterative",
+    "EntityInstanceIdSchema": [
+      "NodeId"
+    ],
+    "TimeseriesEntityLinkProperties": null
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "PlantHierarchy",
+    "SourceSchema": "dbo"
+  },
+  "filters": {
+    "type": "comparison",
+    "SourceColumn": "Level",
+    "ComparisonOperatorKind": "Eq",
+    "Value": "Line",
+    "ValueType": "String"
+  }
+}

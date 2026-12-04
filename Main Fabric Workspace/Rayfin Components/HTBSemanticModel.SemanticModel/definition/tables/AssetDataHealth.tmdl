@@ -1,0 +1,162 @@
+table AssetDataHealth
+	lineageTag: 31d1d1c2-6ee8-44fd-bcf2-538fed5666c9
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 464b0594-e718-45e5-a3d1-cecd858ef85d
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 9286cddb-e850-4b48-8c8c-16e6b72284e2
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 8a6ec340-2343-4284-8d66-dd2bf5dd845a
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 0c010afd-fbec-42ac-a110-627e4b1f48ef
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetType
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 85fd2816-663a-48a2-a433-f7e30ca06fee
+		summarizeBy: none
+		sourceColumn: AssetType
+
+		annotation SummarizationSetBy = Automatic
+
+	column SourceProtocol
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: fa40d902-04f9-475d-9249-b39834fda7dd
+		summarizeBy: none
+		sourceColumn: SourceProtocol
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: d8cfa04a-be69-4314-85b3-8fce382447e2
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastSeen
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: 28a547e0-61be-4967-8cd2-b157adb0dec4
+		summarizeBy: none
+		sourceColumn: LastSeen
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: 14caec2f-e4c3-477e-8f70-51b1848565a6
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column Online
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: e908bf46-cea1-47a8-a805-9d1e9d71fdc1
+		summarizeBy: none
+		sourceColumn: Online
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfflineReason
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: e0f7bab1-c144-4170-8ba4-3f0d942a1f87
+		summarizeBy: none
+		sourceColumn: OfflineReason
+
+		annotation SummarizationSetBy = Automatic
+
+	column MaxAgeSec
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 398650b0-50a2-41c6-9361-7cb1b70e378e
+		summarizeBy: sum
+		sourceColumn: MaxAgeSec
+
+		annotation SummarizationSetBy = Automatic
+
+	column AgeSec
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 22dbf0fd-6848-4af6-a974-1ece23f90b03
+		summarizeBy: sum
+		sourceColumn: AgeSec
+
+		annotation SummarizationSetBy = Automatic
+
+	column IssueType
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: fe46c51c-2e51-4d8d-a7c7-017499616e90
+		summarizeBy: none
+		sourceColumn: IssueType
+
+		annotation SummarizationSetBy = Automatic
+
+	column Severity
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a52971d4-1f83-4763-a5cb-b7ceb7a10972
+		summarizeBy: none
+		sourceColumn: Severity
+
+		annotation SummarizationSetBy = Automatic
+
+	column Detail
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6fb9789a-77ff-4218-b34d-e9d0defcf354
+		summarizeBy: none
+		sourceColumn: Detail
+
+		annotation SummarizationSetBy = Automatic
+
+	partition AssetDataHealth = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    AssetDataHealth1 = Source{[Name="AssetDataHealth"]}[Data]
+				in
+				    AssetDataHealth1
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,95 @@
+{
+  "Id": "92493282632223",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Oven",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "6061639770585366528",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366529",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366530",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366531",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366532",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366533",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "6061639770585366528",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366529",
+      "Name": "ZoneTemp1Avg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366530",
+      "Name": "ZoneTemp2Avg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366531",
+      "Name": "ZoneTemp3Avg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366532",
+      "Name": "ZoneTemp3Max",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366533",
+      "Name": "ZoneTemp4Avg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366534",
+      "Name": "ConveyorSpeedAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "6061639770585366535",
+      "Name": "GasFlowAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    }
+  ]
+}

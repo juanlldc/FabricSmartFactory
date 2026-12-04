@@ -1,0 +1,3476 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/dataAgent/definition/dataSource/1.0.0/schema.json",
+  "artifactId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+  "workspaceId": "00000000-0000-0000-0000-000000000000",
+  "dataSourceInstructions": null,
+  "displayName": "PlantEH",
+  "type": "kusto",
+  "userDescription": "Live plant data. Timestamps are UTC, plant time is UTC-5. Start of today: startofday(now() - 5h) + 5h.\r\n- Call functions with () and no arguments. Use only the selected objects.\r\n- Machine status: the Latest functions, one row per machine. Process issue: array_length(OutOfRangeTags) > 0.\r\n- Tag values across the plant: CurrentValues(). ValueNum is numeric, ValueStr is text. Process issue: OutOfRange == true and IsStale == false. Data issue: IsStale == true.\r\n- Die imbalance is only in PressLatest().\r\n- Assets not reporting: AssetDataHealth() | where Severity == \"Critical\".\r\n- Shift and breaks: PlantShiftStatus().\r\n- Vehicles: filter on CompletedTs. FinalResult is PASS or FAIL.\r\n- Trends: TagStats1m up to 2 weeks, TagStats1h beyond. Always filter Ts. Average = sum(Avg * Samples) / sum(Samples). Use min(Min) and max(Max). Counters: max(Max) - min(Min). Numeric tags only.\r\n- Limits and units: lookup TagMetadata on AssetType and Tag.\r\n- Sort assets by ProcessOrder.",
+  "metadata": null,
+  "elements": [
+    {
+      "id": "c1b9340d-06fe-45cb-96e0-f3ab44c9a646",
+      "is_selected": false,
+      "display_name": "Tables",
+      "type": "table_grouping",
+      "description": null,
+      "children": [
+        {
+          "id": "58d6af97-a1a3-45a2-b73c-47c06d183765",
+          "is_selected": false,
+          "display_name": "OpcEvents",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "MessageId",
+              "is_selected": true,
+              "display_name": "MessageId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MessageType",
+              "is_selected": true,
+              "display_name": "MessageType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PublisherId",
+              "is_selected": true,
+              "display_name": "PublisherId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Messages",
+              "is_selected": true,
+              "display_name": "Messages",
+              "type": "kusto.column",
+              "data_type": "System.Object",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EventProcessedUtcTime",
+              "is_selected": true,
+              "display_name": "EventProcessedUtcTime",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PartitionId",
+              "is_selected": true,
+              "display_name": "PartitionId",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EventEnqueuedUtcTime",
+              "is_selected": true,
+              "display_name": "EventEnqueuedUtcTime",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "f5c33d39-8bfc-4d3b-8bc0-bc2c0c4bcecb",
+          "is_selected": false,
+          "display_name": "ModbusEvents",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "gatewayId",
+              "is_selected": true,
+              "display_name": "gatewayId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "unitId",
+              "is_selected": true,
+              "display_name": "unitId",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "pollTimestamp",
+              "is_selected": true,
+              "display_name": "pollTimestamp",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "pollStatus",
+              "is_selected": true,
+              "display_name": "pollStatus",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "functionCode",
+              "is_selected": true,
+              "display_name": "functionCode",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "registers",
+              "is_selected": true,
+              "display_name": "registers",
+              "type": "kusto.column",
+              "data_type": "System.Object",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EventProcessedUtcTime",
+              "is_selected": true,
+              "display_name": "EventProcessedUtcTime",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PartitionId",
+              "is_selected": true,
+              "display_name": "PartitionId",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EventEnqueuedUtcTime",
+              "is_selected": true,
+              "display_name": "EventEnqueuedUtcTime",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "9d924db5-c9e5-425b-9c9a-3cc527a2a1da",
+          "is_selected": false,
+          "display_name": "SparkplugEvents",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "topic",
+              "is_selected": true,
+              "display_name": "topic",
+              "type": "kusto.column",
+              "data_type": "System.Object",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "payload",
+              "is_selected": true,
+              "display_name": "payload",
+              "type": "kusto.column",
+              "data_type": "System.Object",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EventProcessedUtcTime",
+              "is_selected": true,
+              "display_name": "EventProcessedUtcTime",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PartitionId",
+              "is_selected": true,
+              "display_name": "PartitionId",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EventEnqueuedUtcTime",
+              "is_selected": true,
+              "display_name": "EventEnqueuedUtcTime",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "de483c1a-cf86-4c4f-8ef5-340768bd9c32",
+          "is_selected": false,
+          "display_name": "PlantTelemetry",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "SourceTs",
+              "is_selected": true,
+              "display_name": "SourceTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MsgTs",
+              "is_selected": true,
+              "display_name": "MsgTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Area",
+              "is_selected": true,
+              "display_name": "Area",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Tag",
+              "is_selected": true,
+              "display_name": "Tag",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ValueNum",
+              "is_selected": true,
+              "display_name": "ValueNum",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ValueStr",
+              "is_selected": true,
+              "display_name": "ValueStr",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StatusCode",
+              "is_selected": true,
+              "display_name": "StatusCode",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StatusSymbol",
+              "is_selected": true,
+              "display_name": "StatusSymbol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DataSetWriter",
+              "is_selected": true,
+              "display_name": "DataSetWriter",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SequenceNumber",
+              "is_selected": true,
+              "display_name": "SequenceNumber",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MessageId",
+              "is_selected": true,
+              "display_name": "MessageId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceProtocol",
+              "is_selected": true,
+              "display_name": "SourceProtocol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "bc81897f-c16b-4b13-b65a-6da5f2d6c469",
+          "is_selected": true,
+          "display_name": "Assets",
+          "type": "kusto.table",
+          "description": "Asset master list, one row per physical asset (29): asset ID, name, type, area, line, source protocol, production order and the areas a utility asset supplies.",
+          "children": [
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Area",
+              "is_selected": true,
+              "display_name": "Area",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetName",
+              "is_selected": true,
+              "display_name": "AssetName",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceProtocol",
+              "is_selected": true,
+              "display_name": "SourceProtocol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceAddress",
+              "is_selected": true,
+              "display_name": "SourceAddress",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ProcessOrder",
+              "is_selected": true,
+              "display_name": "ProcessOrder",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Supplies",
+              "is_selected": true,
+              "display_name": "Supplies",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1bea3928-982f-419e-89ac-f4d07f51d059",
+          "is_selected": true,
+          "display_name": "TagMetadata",
+          "type": "kusto.table",
+          "description": "Tag reference, one row per asset type and tag: display name, unit, category, low and high limits, and description. The only source of limits and units.",
+          "children": [
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Tag",
+              "is_selected": true,
+              "display_name": "Tag",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DisplayName",
+              "is_selected": true,
+              "display_name": "DisplayName",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Unit",
+              "is_selected": true,
+              "display_name": "Unit",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Category",
+              "is_selected": true,
+              "display_name": "Category",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ValueType",
+              "is_selected": true,
+              "display_name": "ValueType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Decimals",
+              "is_selected": true,
+              "display_name": "Decimals",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LowLimit",
+              "is_selected": true,
+              "display_name": "LowLimit",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "HighLimit",
+              "is_selected": true,
+              "display_name": "HighLimit",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Description",
+              "is_selected": true,
+              "display_name": "Description",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "96a5cb91-6900-44ae-99fd-128069336cc3",
+          "is_selected": false,
+          "display_name": "ShiftSchedule",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Shift",
+              "is_selected": true,
+              "display_name": "Shift",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PeriodType",
+              "is_selected": true,
+              "display_name": "PeriodType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StartMin",
+              "is_selected": true,
+              "display_name": "StartMin",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EndMin",
+              "is_selected": true,
+              "display_name": "EndMin",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Description",
+              "is_selected": true,
+              "display_name": "Description",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ed758422-abff-44e5-83e2-851d9e74ddbd",
+          "is_selected": false,
+          "display_name": "PlantHierarchy",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "NodeId",
+              "is_selected": true,
+              "display_name": "NodeId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Level",
+              "is_selected": true,
+              "display_name": "Level",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Name",
+              "is_selected": true,
+              "display_name": "Name",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ParentId",
+              "is_selected": true,
+              "display_name": "ParentId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Area",
+              "is_selected": true,
+              "display_name": "Area",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SortOrder_long",
+              "is_selected": true,
+              "display_name": "SortOrder_long",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SortOrder_int",
+              "is_selected": true,
+              "display_name": "SortOrder_int",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "bea17e07-21bf-4c19-97e9-9ee9d58dea12",
+          "is_selected": false,
+          "display_name": "AssetLocation",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AreaId",
+              "is_selected": true,
+              "display_name": "AreaId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LineId",
+              "is_selected": true,
+              "display_name": "LineId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "2276646e-2fa2-4b52-b553-143e9016b4d2",
+          "is_selected": false,
+          "display_name": "AssetSupplies",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "SupplierAssetId",
+              "is_selected": true,
+              "display_name": "SupplierAssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SuppliedAreaId",
+              "is_selected": true,
+              "display_name": "SuppliedAreaId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SupplyType",
+              "is_selected": true,
+              "display_name": "SupplyType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "eba5f1d7-6968-4fbb-8134-7595e95fbb4b",
+          "is_selected": false,
+          "display_name": "TwinPress1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageAvg",
+              "is_selected": true,
+              "display_name": "TonnageAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageMin",
+              "is_selected": true,
+              "display_name": "TonnageMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageMax",
+              "is_selected": true,
+              "display_name": "TonnageMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageLeftAvg",
+              "is_selected": true,
+              "display_name": "TonnageLeftAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageLeftMin",
+              "is_selected": true,
+              "display_name": "TonnageLeftMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageLeftMax",
+              "is_selected": true,
+              "display_name": "TonnageLeftMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageRightAvg",
+              "is_selected": true,
+              "display_name": "TonnageRightAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageRightMin",
+              "is_selected": true,
+              "display_name": "TonnageRightMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TonnageRightMax",
+              "is_selected": true,
+              "display_name": "TonnageRightMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MainMotorTempAvg",
+              "is_selected": true,
+              "display_name": "MainMotorTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MainMotorTempMin",
+              "is_selected": true,
+              "display_name": "MainMotorTempMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MainMotorTempMax",
+              "is_selected": true,
+              "display_name": "MainMotorTempMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LubePressureAvg",
+              "is_selected": true,
+              "display_name": "LubePressureAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LubePressureMin",
+              "is_selected": true,
+              "display_name": "LubePressureMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LubePressureMax",
+              "is_selected": true,
+              "display_name": "LubePressureMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ClutchAirPressureAvg",
+              "is_selected": true,
+              "display_name": "ClutchAirPressureAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ClutchAirPressureMin",
+              "is_selected": true,
+              "display_name": "ClutchAirPressureMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ClutchAirPressureMax",
+              "is_selected": true,
+              "display_name": "ClutchAirPressureMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StrokeRateMax",
+              "is_selected": true,
+              "display_name": "StrokeRateMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StrokeCount",
+              "is_selected": true,
+              "display_name": "StrokeCount",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DieId",
+              "is_selected": true,
+              "display_name": "DieId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "ea668018-2dfd-405a-bb00-9e6de1a03a90",
+          "is_selected": false,
+          "display_name": "TwinWeldRobot1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldCurrentAvg",
+              "is_selected": true,
+              "display_name": "WeldCurrentAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldCurrentMin",
+              "is_selected": true,
+              "display_name": "WeldCurrentMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldCurrentMax",
+              "is_selected": true,
+              "display_name": "WeldCurrentMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldVoltageAvg",
+              "is_selected": true,
+              "display_name": "WeldVoltageAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldVoltageMin",
+              "is_selected": true,
+              "display_name": "WeldVoltageMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldVoltageMax",
+              "is_selected": true,
+              "display_name": "WeldVoltageMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldTimeAvg",
+              "is_selected": true,
+              "display_name": "WeldTimeAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldTimeMin",
+              "is_selected": true,
+              "display_name": "WeldTimeMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldTimeMax",
+              "is_selected": true,
+              "display_name": "WeldTimeMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis1TorqueAvg",
+              "is_selected": true,
+              "display_name": "Axis1TorqueAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis1TorqueMin",
+              "is_selected": true,
+              "display_name": "Axis1TorqueMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis1TorqueMax",
+              "is_selected": true,
+              "display_name": "Axis1TorqueMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis2TorqueAvg",
+              "is_selected": true,
+              "display_name": "Axis2TorqueAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis2TorqueMin",
+              "is_selected": true,
+              "display_name": "Axis2TorqueMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis2TorqueMax",
+              "is_selected": true,
+              "display_name": "Axis2TorqueMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis3TorqueAvg",
+              "is_selected": true,
+              "display_name": "Axis3TorqueAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis3TorqueMin",
+              "is_selected": true,
+              "display_name": "Axis3TorqueMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis3TorqueMax",
+              "is_selected": true,
+              "display_name": "Axis3TorqueMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis4TorqueAvg",
+              "is_selected": true,
+              "display_name": "Axis4TorqueAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis4TorqueMin",
+              "is_selected": true,
+              "display_name": "Axis4TorqueMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis4TorqueMax",
+              "is_selected": true,
+              "display_name": "Axis4TorqueMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis5TorqueAvg",
+              "is_selected": true,
+              "display_name": "Axis5TorqueAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis5TorqueMin",
+              "is_selected": true,
+              "display_name": "Axis5TorqueMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis5TorqueMax",
+              "is_selected": true,
+              "display_name": "Axis5TorqueMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis6TorqueAvg",
+              "is_selected": true,
+              "display_name": "Axis6TorqueAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis6TorqueMin",
+              "is_selected": true,
+              "display_name": "Axis6TorqueMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis6TorqueMax",
+              "is_selected": true,
+              "display_name": "Axis6TorqueMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis2GearboxTempAvg",
+              "is_selected": true,
+              "display_name": "Axis2GearboxTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis2GearboxTempMin",
+              "is_selected": true,
+              "display_name": "Axis2GearboxTempMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis2GearboxTempMax",
+              "is_selected": true,
+              "display_name": "Axis2GearboxTempMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis3GearboxTempAvg",
+              "is_selected": true,
+              "display_name": "Axis3GearboxTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis3GearboxTempMin",
+              "is_selected": true,
+              "display_name": "Axis3GearboxTempMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Axis3GearboxTempMax",
+              "is_selected": true,
+              "display_name": "Axis3GearboxTempMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "CycleTimeAvg",
+              "is_selected": true,
+              "display_name": "CycleTimeAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldsSinceDressMax",
+              "is_selected": true,
+              "display_name": "WeldsSinceDressMax",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TipDressCount",
+              "is_selected": true,
+              "display_name": "TipDressCount",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "FaultCodeMax",
+              "is_selected": true,
+              "display_name": "FaultCodeMax",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ProgramId",
+              "is_selected": true,
+              "display_name": "ProgramId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "02e5d479-2417-409b-b6c7-aaa2f147c789",
+          "is_selected": false,
+          "display_name": "TwinPaintBooth1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothTempAvg",
+              "is_selected": true,
+              "display_name": "BoothTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothTempMin",
+              "is_selected": true,
+              "display_name": "BoothTempMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothTempMax",
+              "is_selected": true,
+              "display_name": "BoothTempMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothHumidityAvg",
+              "is_selected": true,
+              "display_name": "BoothHumidityAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothHumidityMin",
+              "is_selected": true,
+              "display_name": "BoothHumidityMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothHumidityMax",
+              "is_selected": true,
+              "display_name": "BoothHumidityMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AirflowVelocityAvg",
+              "is_selected": true,
+              "display_name": "AirflowVelocityAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AirflowVelocityMin",
+              "is_selected": true,
+              "display_name": "AirflowVelocityMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AirflowVelocityMax",
+              "is_selected": true,
+              "display_name": "AirflowVelocityMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DownDraftPressureAvg",
+              "is_selected": true,
+              "display_name": "DownDraftPressureAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DownDraftPressureMin",
+              "is_selected": true,
+              "display_name": "DownDraftPressureMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DownDraftPressureMax",
+              "is_selected": true,
+              "display_name": "DownDraftPressureMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PaintFlowRateAvg",
+              "is_selected": true,
+              "display_name": "PaintFlowRateAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PaintFlowRateMin",
+              "is_selected": true,
+              "display_name": "PaintFlowRateMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "PaintFlowRateMax",
+              "is_selected": true,
+              "display_name": "PaintFlowRateMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "dbfd42a5-e1df-41fb-a32a-1f28eee17db0",
+          "is_selected": false,
+          "display_name": "TwinOven1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp1Avg",
+              "is_selected": true,
+              "display_name": "ZoneTemp1Avg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp1Min",
+              "is_selected": true,
+              "display_name": "ZoneTemp1Min",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp1Max",
+              "is_selected": true,
+              "display_name": "ZoneTemp1Max",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp2Avg",
+              "is_selected": true,
+              "display_name": "ZoneTemp2Avg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp2Min",
+              "is_selected": true,
+              "display_name": "ZoneTemp2Min",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp2Max",
+              "is_selected": true,
+              "display_name": "ZoneTemp2Max",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp3Avg",
+              "is_selected": true,
+              "display_name": "ZoneTemp3Avg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp3Min",
+              "is_selected": true,
+              "display_name": "ZoneTemp3Min",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp3Max",
+              "is_selected": true,
+              "display_name": "ZoneTemp3Max",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp4Avg",
+              "is_selected": true,
+              "display_name": "ZoneTemp4Avg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp4Min",
+              "is_selected": true,
+              "display_name": "ZoneTemp4Min",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ZoneTemp4Max",
+              "is_selected": true,
+              "display_name": "ZoneTemp4Max",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ConveyorSpeedAvg",
+              "is_selected": true,
+              "display_name": "ConveyorSpeedAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ConveyorSpeedMin",
+              "is_selected": true,
+              "display_name": "ConveyorSpeedMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ConveyorSpeedMax",
+              "is_selected": true,
+              "display_name": "ConveyorSpeedMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "GasFlowAvg",
+              "is_selected": true,
+              "display_name": "GasFlowAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "GasFlowMin",
+              "is_selected": true,
+              "display_name": "GasFlowMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "GasFlowMax",
+              "is_selected": true,
+              "display_name": "GasFlowMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "a33d29c5-aeb3-4f64-8dbc-fa300f47f7b9",
+          "is_selected": false,
+          "display_name": "TwinAssemblyStation1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "State",
+              "is_selected": true,
+              "display_name": "State",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AndonActive",
+              "is_selected": true,
+              "display_name": "AndonActive",
+              "type": "kusto.column",
+              "data_type": "System.SByte",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "GoodCount",
+              "is_selected": true,
+              "display_name": "GoodCount",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "RejectCount",
+              "is_selected": true,
+              "display_name": "RejectCount",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "1d161c67-9012-4d19-a759-0dba1b75fdbb",
+          "is_selected": false,
+          "display_name": "TwinCompressor1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DischargePressureAvg",
+              "is_selected": true,
+              "display_name": "DischargePressureAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DischargePressureMin",
+              "is_selected": true,
+              "display_name": "DischargePressureMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DischargePressureMax",
+              "is_selected": true,
+              "display_name": "DischargePressureMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MotorCurrentAvg",
+              "is_selected": true,
+              "display_name": "MotorCurrentAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MotorCurrentMin",
+              "is_selected": true,
+              "display_name": "MotorCurrentMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MotorCurrentMax",
+              "is_selected": true,
+              "display_name": "MotorCurrentMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LoadPctAvg",
+              "is_selected": true,
+              "display_name": "LoadPctAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LoadPctMin",
+              "is_selected": true,
+              "display_name": "LoadPctMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "LoadPctMax",
+              "is_selected": true,
+              "display_name": "LoadPctMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DischargeTempAvg",
+              "is_selected": true,
+              "display_name": "DischargeTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DischargeTempMin",
+              "is_selected": true,
+              "display_name": "DischargeTempMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DischargeTempMax",
+              "is_selected": true,
+              "display_name": "DischargeTempMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "RunHours",
+              "is_selected": true,
+              "display_name": "RunHours",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "FaultWordMax",
+              "is_selected": true,
+              "display_name": "FaultWordMax",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "0dc12aca-b077-4edd-b8a9-b257568dc942",
+          "is_selected": false,
+          "display_name": "TwinPowerMeter1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ActivePowerAvg",
+              "is_selected": true,
+              "display_name": "ActivePowerAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ActivePowerMax",
+              "is_selected": true,
+              "display_name": "ActivePowerMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EnergyKWh",
+              "is_selected": true,
+              "display_name": "EnergyKWh",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "3a85769d-e754-4eee-8bce-210cfe7d5cfe",
+          "is_selected": false,
+          "display_name": "TwinChiller1m",
+          "type": "kusto.table",
+          "description": null,
+          "children": [
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SupplyTempAvg",
+              "is_selected": true,
+              "display_name": "SupplyTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SupplyTempMin",
+              "is_selected": true,
+              "display_name": "SupplyTempMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SupplyTempMax",
+              "is_selected": true,
+              "display_name": "SupplyTempMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ReturnTempAvg",
+              "is_selected": true,
+              "display_name": "ReturnTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ReturnTempMin",
+              "is_selected": true,
+              "display_name": "ReturnTempMin",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ReturnTempMax",
+              "is_selected": true,
+              "display_name": "ReturnTempMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StatusWord",
+              "is_selected": true,
+              "display_name": "StatusWord",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "26966728-bd88-4077-bdf8-a25811d9b2ec",
+          "is_selected": false,
+          "display_name": "VehiclePassage",
+          "type": "kusto.table",
+          "description": "Completed vehicle passages per asset",
+          "children": [
+            {
+              "id": "VIN",
+              "is_selected": true,
+              "display_name": "VIN",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StepOrder",
+              "is_selected": true,
+              "display_name": "StepOrder",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EnterTs",
+              "is_selected": true,
+              "display_name": "EnterTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ExitTs",
+              "is_selected": true,
+              "display_name": "ExitTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DurationSec",
+              "is_selected": true,
+              "display_name": "DurationSec",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldCurrentAvg",
+              "is_selected": true,
+              "display_name": "WeldCurrentAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "WeldsSinceDressMax",
+              "is_selected": true,
+              "display_name": "WeldsSinceDressMax",
+              "type": "kusto.column",
+              "data_type": "System.Int32",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothHumidityAvg",
+              "is_selected": true,
+              "display_name": "BoothHumidityAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothHumidityMax",
+              "is_selected": true,
+              "display_name": "BoothHumidityMax",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BoothTempAvg",
+              "is_selected": true,
+              "display_name": "BoothTempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "OvenZone3TempAvg",
+              "is_selected": true,
+              "display_name": "OvenZone3TempAvg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "CycleTime",
+              "is_selected": true,
+              "display_name": "CycleTime",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TorqueNm",
+              "is_selected": true,
+              "display_name": "TorqueNm",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TorqueAngle",
+              "is_selected": true,
+              "display_name": "TorqueAngle",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "TorqueResult",
+              "is_selected": true,
+              "display_name": "TorqueResult",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "InspectionResult",
+              "is_selected": true,
+              "display_name": "InspectionResult",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DefectCode",
+              "is_selected": true,
+              "display_name": "DefectCode",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "81d294b6-4106-48a2-ba65-d88fd21b63f6",
+          "is_selected": true,
+          "display_name": "Vehicles",
+          "type": "kusto.table",
+          "description": "Finished vehicles, one row per vehicle that has left final inspection: VIN, model, first seen and completion times, final result (PASS or FAIL) and defect code. Use for production and quality counts. Runs 5 to 10 minutes behind the line.",
+          "children": [
+            {
+              "id": "VIN",
+              "is_selected": true,
+              "display_name": "VIN",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Model",
+              "is_selected": true,
+              "display_name": "Model",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "FirstSeenTs",
+              "is_selected": true,
+              "display_name": "FirstSeenTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "CompletedTs",
+              "is_selected": true,
+              "display_name": "CompletedTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "FinalResult",
+              "is_selected": true,
+              "display_name": "FinalResult",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DefectCode",
+              "is_selected": true,
+              "display_name": "DefectCode",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "f835905c-d06f-4c32-8d4e-1a0281acda45",
+      "is_selected": false,
+      "display_name": "Functions",
+      "type": "function_grouping",
+      "description": null,
+      "children": [
+        {
+          "id": "ce7f9197-8ebe-42a0-9a2e-194ae3814e84",
+          "is_selected": false,
+          "display_name": "ParseOpcUa",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "59cca5ca-4eb7-4ad3-b3d2-401dc96aac2b",
+          "is_selected": false,
+          "display_name": "ParseSparkplug",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "a1470618-c5f1-406b-b53f-d811f4c4e10e",
+          "is_selected": false,
+          "display_name": "ParseModbus",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f35037a2-5009-4ccb-946c-91759a02398c",
+          "is_selected": true,
+          "display_name": "CurrentValues",
+          "type": "kusto.function",
+          "description": "Current value of every tag on every asset, one row per asset and tag, with unit, limits, and OutOfRange and IsStale flags. Use for current readings of specific tags and for listing everything out of range across the plant.",
+          "children": []
+        },
+        {
+          "id": "0fda9741-aa53-44d2-8f7f-083932fc3d32",
+          "is_selected": true,
+          "display_name": "PressLatest",
+          "type": "kusto.function",
+          "description": "Current status of the 4 stamping presses, one row per press: tonnage, stroke rate, die, motor temperature, pressures, die imbalance and out-of-range tags. Use for questions about the presses right now.",
+          "children": []
+        },
+        {
+          "id": "4efa8045-a0a3-49bf-8f3c-9ed30fabef86",
+          "is_selected": true,
+          "display_name": "WeldRobotLatest",
+          "type": "kusto.function",
+          "description": "Current status of the 8 spot-welding robots, one row per robot: weld current, voltage, tip wear counters, axis torques, gearbox temperatures, fault code and the VIN in the cell. Use for questions about the weld robots right now.",
+          "children": []
+        },
+        {
+          "id": "914840b2-c8c1-491c-8dce-ad7fa29dbe6f",
+          "is_selected": false,
+          "display_name": "PaintBoothLatest",
+          "type": "kusto.function",
+          "description": "Current status of the paint booth (Booth1), one row: temperature, humidity, airflow, paint flow, the VIN being painted, humidity risk and online state. Use for questions about the paint booth right now.",
+          "children": []
+        },
+        {
+          "id": "142f865f-58ac-451a-ad6e-594fe4ec4c23",
+          "is_selected": true,
+          "display_name": "OvenLatest",
+          "type": "kusto.function",
+          "description": "Current status of the curing oven (Oven1), one row: four zone temperatures, conveyor speed, gas flow, the VIN in the oven, setback mode and online state. Use for questions about the oven right now.",
+          "children": []
+        },
+        {
+          "id": "f2059f3f-edaf-4069-a98c-42cc925eaf55",
+          "is_selected": true,
+          "display_name": "AssemblyStationLatest",
+          "type": "kusto.function",
+          "description": "Current status of the 6 general assembly stations (GA-ST1 to GA-ST6), one row per station: state, cycle time, current VIN, andon, torque result, counts and online state. GA-ST6 also has the latest inspection result.",
+          "children": []
+        },
+        {
+          "id": "256ba4f5-2205-470f-8ca3-5223edf25d2c",
+          "is_selected": true,
+          "display_name": "CompressorLatest",
+          "type": "kusto.function",
+          "description": "Current status of the 3 air compressors, one row per compressor: discharge (header) pressure, motor current, load, run hours, discharge temperature and decoded fault flags. Use for compressed air questions right now.",
+          "children": []
+        },
+        {
+          "id": "2239e509-b68a-4b07-b56e-a018e73c240c",
+          "is_selected": true,
+          "display_name": "ChillerLatest",
+          "type": "kusto.function",
+          "description": "Current status of the process chiller (Chiller1), one row: supply and return water temperature, temperature difference, running flag and high return temperature alarm.",
+          "children": []
+        },
+        {
+          "id": "be76158c-84f9-47ee-8bbc-8579753286bc",
+          "is_selected": true,
+          "display_name": "PowerMeterLatest",
+          "type": "kusto.function",
+          "description": "Current power (kW) and cumulative energy (kWh) per power meter, one row per meter (5 meters: one per shop plus utilities), with the area each meter measures and its share of plant power.",
+          "children": []
+        },
+        {
+          "id": "60f49399-752a-4499-b69c-edfb5de50976",
+          "is_selected": true,
+          "display_name": "SparkplugDeviceStatus",
+          "type": "kusto.function",
+          "description": "Online or offline status of the 8 Sparkplug devices (paint booth, oven, assembly stations), one row per device, with the reason when offline and when it was last heard from.",
+          "children": []
+        },
+        {
+          "id": "03a55316-420f-4ebe-ab2b-b50f88b89546",
+          "is_selected": true,
+          "display_name": "PlantShiftStatus",
+          "type": "kusto.function",
+          "description": "Current shift and planned break status for the plant, one row: producing or on break, the shift (A, B, C), the break name and minutes left. Use to tell planned stops from problems.",
+          "children": []
+        },
+        {
+          "id": "7eea02c6-6493-4a56-8980-1cb1915a3f06",
+          "is_selected": true,
+          "display_name": "AssetDataHealth",
+          "type": "kusto.function",
+          "description": "Data health of every asset, one row per asset: when it last reported and whether it has a data issue (never seen, device offline, no data, bad quality), with severity. Use to find assets that are not reporting or whose data cannot be trusted.",
+          "children": []
+        },
+        {
+          "id": "86e301c1-cc55-4bd5-a638-3a84cb4669a7",
+          "is_selected": false,
+          "display_name": "TwinTagMinute",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0d87d7e8-9745-4d99-b2f8-20f326a2fe63",
+          "is_selected": false,
+          "display_name": "TwinPowerMeter1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "1986424c-cbf4-4aa7-b068-c0f41d9be9dc",
+          "is_selected": false,
+          "display_name": "TwinWeldRobot1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f4d599cc-e83a-4b70-8bbf-1f7db52aab74",
+          "is_selected": false,
+          "display_name": "TwinPaintBooth1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f9de8089-eb4c-4f16-ba08-a8bd72018bbe",
+          "is_selected": false,
+          "display_name": "TwinOven1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "389b67eb-23ce-40c6-8657-a19e1d457882",
+          "is_selected": false,
+          "display_name": "TwinAssemblyStation1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "f154c68b-ff70-4e30-9a6d-5f7a793f19cb",
+          "is_selected": false,
+          "display_name": "TwinCompressor1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "3c61b147-b786-44ec-8973-f39dbabac2b2",
+          "is_selected": false,
+          "display_name": "TwinChiller1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "16d987da-e55d-43ae-aa25-e284d4c04316",
+          "is_selected": false,
+          "display_name": "TwinPress1m_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "afbfaa2a-84d1-4a22-b9a7-44b59b0f84db",
+          "is_selected": false,
+          "display_name": "VehiclePassage_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "be9841ea-83f5-46f5-9c4c-e6e3d18410ff",
+          "is_selected": false,
+          "display_name": "Vehicles_Build",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "2117275d-1dff-4916-b171-53f584dbee78",
+          "is_selected": false,
+          "display_name": "TwinPress1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "33cfd64d-49ad-4ce8-82ca-c7c8ce4214ab",
+          "is_selected": false,
+          "display_name": "TwinWeldRobot1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0d3011e3-5d16-4d7c-ba59-ff94852f6b00",
+          "is_selected": false,
+          "display_name": "TwinPaintBooth1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "fd8e01e1-0628-48bb-a9b7-59c54703fab8",
+          "is_selected": false,
+          "display_name": "TwinOven1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5b895e47-0446-4f77-a375-0341b9f02c81",
+          "is_selected": false,
+          "display_name": "TwinAssemblyStation1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "5ca05514-186b-4289-a4a0-2685b0455ddd",
+          "is_selected": false,
+          "display_name": "TwinCompressor1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "0b7b1121-26be-4c2e-b18a-4903c3ab146e",
+          "is_selected": false,
+          "display_name": "TwinChiller1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "4377316a-ed8d-4b77-8bfb-a20c7d5623b0",
+          "is_selected": false,
+          "display_name": "TwinPowerMeter1m_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "55a44787-895e-47d0-9222-828bc69f21f6",
+          "is_selected": false,
+          "display_name": "VehiclePassage_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        },
+        {
+          "id": "b29e54b6-d1bd-428d-bb21-3803ee8e9bab",
+          "is_selected": false,
+          "display_name": "Vehicles_Next",
+          "type": "kusto.function",
+          "description": null,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": "acb75a7d-f1d9-48d6-bd5d-b12a23f63e79",
+      "is_selected": false,
+      "display_name": "Shortcuts",
+      "type": "shortcut_grouping",
+      "description": null,
+      "children": []
+    },
+    {
+      "id": "503ec6fb-ccce-473f-9472-a7e3eaa3a4e2",
+      "is_selected": false,
+      "display_name": "Materialized Views",
+      "type": "materialized_view_grouping",
+      "description": null,
+      "children": [
+        {
+          "id": "f996631c-5860-40c6-918d-edc0445224cf",
+          "is_selected": false,
+          "display_name": "LatestTagValue",
+          "type": "kusto.materialized_view",
+          "description": "Latest value per asset/tag (all protocols)",
+          "children": [
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Tag",
+              "is_selected": true,
+              "display_name": "Tag",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceTs",
+              "is_selected": true,
+              "display_name": "SourceTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MsgTs",
+              "is_selected": true,
+              "display_name": "MsgTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Area",
+              "is_selected": true,
+              "display_name": "Area",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ValueNum",
+              "is_selected": true,
+              "display_name": "ValueNum",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ValueStr",
+              "is_selected": true,
+              "display_name": "ValueStr",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StatusCode",
+              "is_selected": true,
+              "display_name": "StatusCode",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StatusSymbol",
+              "is_selected": true,
+              "display_name": "StatusSymbol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DataSetWriter",
+              "is_selected": true,
+              "display_name": "DataSetWriter",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SequenceNumber",
+              "is_selected": true,
+              "display_name": "SequenceNumber",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MessageId",
+              "is_selected": true,
+              "display_name": "MessageId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceProtocol",
+              "is_selected": true,
+              "display_name": "SourceProtocol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "5a3fd66e-90be-4c89-9fb1-7e9002728649",
+          "is_selected": false,
+          "display_name": "LatestGoodTagValue",
+          "type": "kusto.materialized_view",
+          "description": "Latest good-quality value per asset/tag",
+          "children": [
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Tag",
+              "is_selected": true,
+              "display_name": "Tag",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceTs",
+              "is_selected": true,
+              "display_name": "SourceTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MsgTs",
+              "is_selected": true,
+              "display_name": "MsgTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Area",
+              "is_selected": true,
+              "display_name": "Area",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ValueNum",
+              "is_selected": true,
+              "display_name": "ValueNum",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "ValueStr",
+              "is_selected": true,
+              "display_name": "ValueStr",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StatusCode",
+              "is_selected": true,
+              "display_name": "StatusCode",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StatusSymbol",
+              "is_selected": true,
+              "display_name": "StatusSymbol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "DataSetWriter",
+              "is_selected": true,
+              "display_name": "DataSetWriter",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SequenceNumber",
+              "is_selected": true,
+              "display_name": "SequenceNumber",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "MessageId",
+              "is_selected": true,
+              "display_name": "MessageId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceProtocol",
+              "is_selected": true,
+              "display_name": "SourceProtocol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "34aaaff3-a10a-4971-b2b0-112abb655e9c",
+          "is_selected": false,
+          "display_name": "SparkplugDeviceState",
+          "type": "kusto.materialized_view",
+          "description": "Latest Sparkplug birth/death per device",
+          "children": [
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StateTs",
+              "is_selected": true,
+              "display_name": "StateTs",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "StateMsg",
+              "is_selected": true,
+              "display_name": "StateMsg",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "EdgeNodeId",
+              "is_selected": true,
+              "display_name": "EdgeNodeId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "c6fe4445-8669-4d62-a26c-bd91b81d0b24",
+          "is_selected": true,
+          "display_name": "TagStats1m",
+          "type": "kusto.materialized_view",
+          "description": "History at 1-minute resolution: average, minimum, maximum and sample counts per asset, numeric tag and minute. Use for trends and past excursions over hours to about two weeks.",
+          "children": [
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Area",
+              "is_selected": true,
+              "display_name": "Area",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceProtocol",
+              "is_selected": true,
+              "display_name": "SourceProtocol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Tag",
+              "is_selected": true,
+              "display_name": "Tag",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Avg",
+              "is_selected": true,
+              "display_name": "Avg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Min",
+              "is_selected": true,
+              "display_name": "Min",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Max",
+              "is_selected": true,
+              "display_name": "Max",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BadSamples",
+              "is_selected": true,
+              "display_name": "BadSamples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "20749d88-4890-4436-8cc5-1156881b7aa6",
+          "is_selected": true,
+          "display_name": "TagStats1h",
+          "type": "kusto.materialized_view",
+          "description": "History at 1-hour resolution: average, minimum, maximum and sample counts per asset, numeric tag and hour. Use for trends over weeks to months.",
+          "children": [
+            {
+              "id": "Site",
+              "is_selected": true,
+              "display_name": "Site",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Area",
+              "is_selected": true,
+              "display_name": "Area",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Line",
+              "is_selected": true,
+              "display_name": "Line",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetId",
+              "is_selected": true,
+              "display_name": "AssetId",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "AssetType",
+              "is_selected": true,
+              "display_name": "AssetType",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "SourceProtocol",
+              "is_selected": true,
+              "display_name": "SourceProtocol",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Tag",
+              "is_selected": true,
+              "display_name": "Tag",
+              "type": "kusto.column",
+              "data_type": "System.String",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Ts",
+              "is_selected": true,
+              "display_name": "Ts",
+              "type": "kusto.column",
+              "data_type": "System.DateTime",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Avg",
+              "is_selected": true,
+              "display_name": "Avg",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Min",
+              "is_selected": true,
+              "display_name": "Min",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Max",
+              "is_selected": true,
+              "display_name": "Max",
+              "type": "kusto.column",
+              "data_type": "System.Double",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "Samples",
+              "is_selected": true,
+              "display_name": "Samples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            },
+            {
+              "id": "BadSamples",
+              "is_selected": true,
+              "display_name": "BadSamples",
+              "type": "kusto.column",
+              "data_type": "System.Int64",
+              "description": null,
+              "children": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

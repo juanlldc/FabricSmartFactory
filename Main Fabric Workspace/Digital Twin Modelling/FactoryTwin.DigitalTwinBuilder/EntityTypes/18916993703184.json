@@ -1,0 +1,28 @@
+{
+  "Id": "18916993703184",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Site",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "1239744099331866624",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1239744099331866625",
+      "Name": "NodeId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1239744099331866626",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": []
+}

@@ -1,0 +1,16 @@
+{
+  "OperationId": "c857988d-0d40-470e-b7cb-e4185374b68f",
+  "DisplayName": "Area_isSuppliedBy_UtilitySupply_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "1943231932609225728",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "135940186961302",
+      "AttributeName": "NodeId"
+    },
+    "SecondColumn": {
+      "EntityId": "48464243591175",
+      "AttributeName": "SuppliedAreaId"
+    }
+  }
+}

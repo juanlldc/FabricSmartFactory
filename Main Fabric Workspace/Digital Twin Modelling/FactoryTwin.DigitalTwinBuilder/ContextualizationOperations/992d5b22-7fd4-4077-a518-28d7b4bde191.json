@@ -1,0 +1,16 @@
+{
+  "OperationId": "992d5b22-7fd4-4077-a518-28d7b4bde191",
+  "DisplayName": "Oven_contains_VehiclePassage_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "5193039540998204416",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "92493282632223",
+      "AttributeName": "AssetId"
+    },
+    "SecondColumn": {
+      "EntityId": "4035505183543",
+      "AttributeName": "AssetId"
+    }
+  }
+}

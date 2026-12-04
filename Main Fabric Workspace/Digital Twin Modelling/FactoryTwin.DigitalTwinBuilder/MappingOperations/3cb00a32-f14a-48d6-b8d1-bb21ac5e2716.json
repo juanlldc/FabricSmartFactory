@@ -1,0 +1,44 @@
+{
+  "operationId": "3cb00a32-f14a-48d6-b8d1-bb21ac5e2716",
+  "displayName": "Vehicle_Vehicles",
+  "operationType": "Mapping",
+  "entityTypeId": "119873873062662",
+  "mappingOperationProperties": {
+    "MappingType": "NonTimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "CompletedTsText",
+        "EntityTypePropertyName": "CompletedTsText"
+      },
+      {
+        "SourceColumn": "DefectCode",
+        "EntityTypePropertyName": "DefectCode"
+      },
+      {
+        "SourceColumn": "VIN",
+        "EntityTypePropertyName": "DisplayName"
+      },
+      {
+        "SourceColumn": "FinalResult",
+        "EntityTypePropertyName": "FinalResult"
+      },
+      {
+        "SourceColumn": "FirstSeenTsText",
+        "EntityTypePropertyName": "FirstSeenTsText"
+      }
+    ],
+    "ProcessingType": "Iterative",
+    "EntityInstanceIdSchema": [
+      "VIN"
+    ],
+    "TimeseriesEntityLinkProperties": null
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "Vehicles",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

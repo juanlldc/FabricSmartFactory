@@ -1,0 +1,228 @@
+table CompressorLatest
+	lineageTag: caabbc09-1491-4daf-b359-b88926b0a050
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 91fbf087-ba2b-4da9-a5dc-1376ab04a982
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 6aaf96c2-0d8a-45a6-97ca-3e430f9ab097
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: f2d73593-bb46-44ba-baa3-b076676e5575
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c0608247-b9ca-4e34-9e96-4135f15ae55d
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: b7c905b6-265c-4e4b-8c87-fc7d47b8d7a0
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column DischargePressure
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 9cdad56f-1bcf-442d-90b1-9904d9e75a56
+		summarizeBy: sum
+		sourceColumn: DischargePressure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column MotorCurrent
+		dataType: double
+		sourceProviderType: double
+		lineageTag: be15ce91-1465-4392-bdbb-b9398394e7cd
+		summarizeBy: sum
+		sourceColumn: MotorCurrent
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LoadPct
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 2d839d79-fb2c-4637-a49c-36f13eda91b9
+		summarizeBy: sum
+		sourceColumn: LoadPct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column RunHours
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: 0c8e43a3-42b4-4dc7-bf51-2cd4ad04e792
+		summarizeBy: sum
+		sourceColumn: RunHours
+
+		annotation SummarizationSetBy = Automatic
+
+	column FaultWord
+		dataType: int64
+		formatString: 0
+		sourceProviderType: bigint
+		lineageTag: cf49810a-8d42-4eeb-9eb7-c9a2550db9aa
+		summarizeBy: sum
+		sourceColumn: FaultWord
+
+		annotation SummarizationSetBy = Automatic
+
+	column DischargeTemp
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 4bca370e-94e1-4214-a341-4dbfb61d5820
+		summarizeBy: sum
+		sourceColumn: DischargeTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PressureLowLimit
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 948cf2e7-91be-4e61-b4ca-0d3adee7625b
+		summarizeBy: sum
+		sourceColumn: PressureLowLimit
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column LowHeader
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 738827f9-32d4-4241-9500-eb7ef17ca8eb
+		summarizeBy: none
+		sourceColumn: LowHeader
+
+		annotation SummarizationSetBy = Automatic
+
+	column HighLoad
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 6f0e4bb7-b5b3-4974-a7ae-4058208e0b34
+		summarizeBy: none
+		sourceColumn: HighLoad
+
+		annotation SummarizationSetBy = Automatic
+
+	column Limits
+		dataType: string
+		lineageTag: d0bec105-4c3d-4344-83db-79e737f57687
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: d4bf9f2a-df10-48cd-bdf4-e5d5e9840301
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: 99c2237b-3c9c-45ed-a791-e642fb76936e
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column Loaded
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 9f4d1fec-5d18-489b-b8c2-43c72e2980ae
+		summarizeBy: none
+		sourceColumn: Loaded
+
+		annotation SummarizationSetBy = Automatic
+
+	column HighTempTrip
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: f8fe5b4a-4511-4998-922e-c2b90c68b31d
+		summarizeBy: none
+		sourceColumn: HighTempTrip
+
+		annotation SummarizationSetBy = Automatic
+
+	column Overload
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 0ff8df9e-fed3-42db-9637-1927b771cf4c
+		summarizeBy: none
+		sourceColumn: Overload
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: c530c4a3-0d40-4542-8388-5002889a44e0
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: a7deaf09-5b43-449c-a205-f4b98e57a4fc
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CompressorLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    CompressorLatest1 = Source{[Name="CompressorLatest"]}[Data]
+				in
+				    CompressorLatest1
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,52 @@
+{
+  "operationId": "b01f6736-79ee-444f-b245-178c25a945af",
+  "displayName": "Chiller_Assets",
+  "operationType": "Mapping",
+  "entityTypeId": "116368224289707",
+  "mappingOperationProperties": {
+    "MappingType": "NonTimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "AssetName",
+        "EntityTypePropertyName": "DisplayName"
+      },
+      {
+        "SourceColumn": "AssetId",
+        "EntityTypePropertyName": "AssetId"
+      },
+      {
+        "SourceColumn": "Site",
+        "EntityTypePropertyName": "Site"
+      },
+      {
+        "SourceColumn": "Area",
+        "EntityTypePropertyName": "Area"
+      },
+      {
+        "SourceColumn": "Line",
+        "EntityTypePropertyName": "Line"
+      },
+      {
+        "SourceColumn": "Supplies",
+        "EntityTypePropertyName": "Supplies"
+      },
+      {
+        "SourceColumn": "ProcessOrder",
+        "EntityTypePropertyName": "ProcessOrder"
+      }
+    ],
+    "ProcessingType": "Iterative",
+    "EntityInstanceIdSchema": [
+      "AssetId"
+    ],
+    "TimeseriesEntityLinkProperties": null
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "Assets",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

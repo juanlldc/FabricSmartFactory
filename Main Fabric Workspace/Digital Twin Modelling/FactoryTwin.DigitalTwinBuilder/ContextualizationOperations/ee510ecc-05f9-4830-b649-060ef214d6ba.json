@@ -1,0 +1,16 @@
+{
+  "OperationId": "ee510ecc-05f9-4830-b649-060ef214d6ba",
+  "DisplayName": "Vehicle_contains_VehiclePassage_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "148866220728160256",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "119873873062662",
+      "AttributeName": "DisplayName"
+    },
+    "SecondColumn": {
+      "EntityId": "4035505183543",
+      "AttributeName": "DisplayName"
+    }
+  }
+}

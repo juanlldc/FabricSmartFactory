@@ -1,0 +1,113 @@
+{
+  "Id": "51701436439277",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Compressor",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "3388305338484457472",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457473",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457474",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457475",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457476",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457477",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457478",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "3388305338484457472",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457473",
+      "Name": "DischargePressureAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457474",
+      "Name": "DischargePressureMin",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457475",
+      "Name": "MotorCurrentAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457476",
+      "Name": "LoadPctAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457477",
+      "Name": "LoadPctMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457478",
+      "Name": "DischargeTempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457479",
+      "Name": "DischargeTempMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457480",
+      "Name": "RunHours",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "3388305338484457481",
+      "Name": "FaultWordMax",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "EmailTech"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1a6511b8-eeb0-9d33-410b-ffa2439a4b2a"
+  }
+}

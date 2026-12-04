@@ -1,0 +1,1962 @@
+{
+  "schema_version": 93,
+  "flavor": "RTDashboard_Regular",
+  "changeDetection": {
+    "kind": "liveUpdates",
+    "minRefreshRate": "30s",
+    "fallbackRefreshRate": "1m",
+    "minRefreshRate_V2": "30s",
+    "minRefreshRate_V3": "30s"
+  },
+  "tiles": [
+    {
+      "id": "225d6b3c-84d6-40bb-8978-bce3430a9b70",
+      "title": "Plant Status",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 0,
+        "y": 1,
+        "width": 3,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "ceb04561-ac28-409f-bdad-46c69de639de"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "6faf8ef0-b179-470f-a65e-4136ea18c69f",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "On break"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "39a93bf5-8de1-4223-acf9-5ef9264389b0",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Producing"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e1b003ed-7b4c-4eb1-bf15-9f602d9b0751",
+      "title": "Remaining Time",
+      "hideTitle": true,
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 0,
+        "y": 4,
+        "width": 8,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "9bea9fca-4d74-4a6f-92ac-5c491fe87f1b"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Display",
+        "colorRulesDisabled": false,
+        "colorRules": []
+      }
+    },
+    {
+      "id": "7bed840b-eb62-4558-856b-4eba2707dbfa",
+      "title": "Current Issues",
+      "visualType": "table",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 0,
+        "y": 7,
+        "width": 8,
+        "height": 12
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "061e4dd6-88e8-41ee-8eff-c1885d590b19"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    },
+    {
+      "id": "3d9453e4-c2be-4bf0-afdc-26f53dcc04eb",
+      "title": "Issues Needing Attention",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 3,
+        "y": 1,
+        "width": 5,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "44f48e52-39a1-455b-b7bb-61fd50b47c63"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "89b5d277-f642-4331-a666-6f96fa1c33dc",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": ">=",
+                "column": null,
+                "values": [
+                  "1"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "8fd9cf4e-b34c-4afc-a6ae-c2855abb1437",
+      "title": "",
+      "hideTitle": true,
+      "visualType": "designTile",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 8,
+        "height": 1
+      },
+      "visualOptions": {
+        "designTile__kind": "title",
+        "title__text": "Plant Status and Issues",
+        "designTile__align": "center",
+        "designTile__bold": true
+      }
+    },
+    {
+      "id": "7e9800d5-5540-48d5-86c4-62dc44b2b973",
+      "title": "",
+      "hideTitle": true,
+      "visualType": "designTile",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 4,
+        "width": 15,
+        "height": 1
+      },
+      "visualOptions": {
+        "designTile__kind": "title",
+        "title__text": "Floor View",
+        "designTile__align": "center",
+        "designTile__bold": true
+      }
+    },
+    {
+      "id": "9e50403d-23b1-4508-8dcb-5e71a14cb5dd",
+      "title": "Presses",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 6,
+        "width": 5,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "eda76780-8140-44e0-a394-db0a10dd33d2"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "61b907f2-d51e-480b-a6b6-e2a41cf5b427",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 9,
+        "width": 5,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "b397cdbc-11d3-43bb-a04a-687cefeeaf1b"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "b0ecd1ad-87e9-48d9-a7a3-94de7eab8b99",
+      "title": "Body Shop",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 13,
+        "y": 6,
+        "width": 5,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "4dfef9b6-82e5-470d-903a-16bdade80536"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "9270be0c-a3d9-426d-b65b-c51ed594b23b",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 13,
+        "y": 9,
+        "width": 5,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "6009af94-8367-4027-99de-ebf2dc77dfae"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "0ab83da8-9c10-41a3-a47b-d20451a61864",
+      "title": "Paint Booth",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 18,
+        "y": 6,
+        "width": 5,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "9cadac9c-ae91-400b-b09e-65a966833121"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "28ab06ee-92d8-4734-a2ac-e5dd0da5d192",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 18,
+        "y": 9,
+        "width": 5,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "7ddd7828-e92c-4f1a-a526-a4145cac5b76"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "71a62348-a482-497e-b172-e2c57ed341cf",
+      "title": "Curing Oven",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 10,
+        "width": 7,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "cf1a269c-0a82-4b0d-a8c2-a67296da0019"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "e0275a7c-1eb6-4890-9b84-2528f95e7391",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 13,
+        "width": 7,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "fb7cea7c-3811-4b58-b65c-5cf9f4f249e5"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "c9ef004b-31a8-4059-bfbb-641cf9ea8be5",
+      "title": "General Assembly",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 16,
+        "y": 10,
+        "width": 7,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "7bc492d9-2c58-421b-81b1-11514c5b162c"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "eef95e78-43cf-407c-8429-1812383ba2c5",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 16,
+        "y": 13,
+        "width": 7,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "679e5a0c-e95c-4be7-b601-d36179c4eeb8"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "b810b761-d830-4aea-8dda-901e8985bdf0",
+      "title": "",
+      "hideTitle": true,
+      "visualType": "designTile",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 14,
+        "width": 15,
+        "height": 1
+      },
+      "visualOptions": {
+        "designTile__kind": "title",
+        "title__text": "Utilities",
+        "designTile__fontSize": 18,
+        "designTile__align": "center"
+      }
+    },
+    {
+      "id": "ed328727-f1ed-407c-8b40-256b0f8d592a",
+      "title": "",
+      "hideTitle": true,
+      "visualType": "designTile",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 5,
+        "width": 15,
+        "height": 1
+      },
+      "visualOptions": {
+        "designTile__kind": "title",
+        "title__text": "Production Line",
+        "designTile__fontSize": 18,
+        "designTile__align": "center"
+      }
+    },
+    {
+      "id": "f5d30de9-9ed3-49de-9b5b-43dc925b831e",
+      "title": "Compressed Air",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 15,
+        "width": 5,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "1251011d-0792-45f3-b966-1fa00d698a63"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "26deb9b5-7f96-4c86-8e3f-e72b866bff25",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 18,
+        "width": 5,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "615bd9ae-70a1-4813-b15c-f5801ebe9433"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "26eee42d-b38b-4313-b541-384c0f7bd721",
+      "title": "Chiller",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 13,
+        "y": 15,
+        "width": 5,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "88aca9fe-5ad1-4ab4-9b55-2ad9dc32bce5"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "43341482-bd42-4d8d-8468-0bc507c46ec6",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 13,
+        "y": 18,
+        "width": 5,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "f97eb054-de92-4e49-a9d6-4af05061ad0f"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "3f2f9bab-bc98-44ab-9173-b0aa0a9b240a",
+      "title": "Power",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 18,
+        "y": 15,
+        "width": 5,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "8b239001-4128-4e14-8ec3-a8041dbb58df"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "Status",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "5d55a545-0e01-4e29-9622-5c331764539a",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "3f5e78cf-aaa5-4db0-a460-79a1e6df97af",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Process issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "9e4a3ab2-3476-461d-935c-af96e563aa00",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "dd6040c4-299b-47fc-b273-817d5ded780e",
+      "title": "Untitled",
+      "hideTitle": true,
+      "visualType": "markdown",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 18,
+        "y": 18,
+        "width": 5,
+        "height": 1
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "8f7e92d0-7b37-4d73-bf6a-25beebdfd155"
+      },
+      "visualOptions": {
+        "xColumn": "Detail",
+        "imageAllowlist": ""
+      }
+    },
+    {
+      "id": "be68be72-0494-47a0-b5e7-d1da937d1a97",
+      "title": "Data Status",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 0,
+        "y": 19,
+        "width": 4,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "be9394c1-0a3c-4c53-b47b-958968bea241"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "1fb4e3d1-1170-4d9f-9dcd-3d5f135e86a4",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "bfdcbbec-0faf-4793-b1d9-cb58d36e7f5d",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Warning"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "34a55a45-6380-4697-8cac-9a34449f38cd",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "120e1e81-25e1-44ab-834d-907e98625288",
+      "title": "Last OPC Message ",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 4,
+        "y": 19,
+        "width": 4,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "7e8fed59-49b9-403a-8349-756d61ede9d3"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "LastMessage",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "39ca88ce-b9e9-43d9-990e-11c40d3935fa",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "99354655-c704-4dda-9979-12e59a0fe5fa",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Delayed"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "611f5245-9c46-4b3c-94a5-8427b142b3ba",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "f9f06d45-4e00-4da2-b0d5-68fd7a555168",
+      "title": "Last Modbus Message",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 19,
+        "width": 4,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "65082a83-0c4e-49e3-bb37-7cc2418c0804"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "LastMessage",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "39ca88ce-b9e9-43d9-990e-11c40d3935fa",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "99354655-c704-4dda-9979-12e59a0fe5fa",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Delayed"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "611f5245-9c46-4b3c-94a5-8427b142b3ba",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "6162b60b-1492-40c4-9a87-23984a3392fc",
+      "title": "Last Sparkplug Message",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 12,
+        "y": 19,
+        "width": 4,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "e95658c2-8609-43f5-abb5-ef5483ef2f34"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "LastMessage",
+        "colorRulesDisabled": false,
+        "colorRules": [
+          {
+            "id": "39ca88ce-b9e9-43d9-990e-11c40d3935fa",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "OK"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "green",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "99354655-c704-4dda-9979-12e59a0fe5fa",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Delayed"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "yellow",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          },
+          {
+            "id": "611f5245-9c46-4b3c-94a5-8427b142b3ba",
+            "ruleType": "colorByCondition",
+            "applyToColumn": null,
+            "hideText": false,
+            "applyTo": "cells",
+            "conditions": [
+              {
+                "operator": "==",
+                "column": "Status",
+                "values": [
+                  "Data issue"
+                ]
+              }
+            ],
+            "chainingOperator": "and",
+            "colorStyle": "bold",
+            "color": "red",
+            "tag": "",
+            "icon": null,
+            "ruleName": "",
+            "visualType": "card"
+          }
+        ]
+      }
+    },
+    {
+      "id": "ac66012e-142e-4702-bd86-b3834ae9300b",
+      "title": "Data Issues",
+      "visualType": "table",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 16,
+        "y": 19,
+        "width": 7,
+        "height": 5
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "78952bdc-fa5e-4212-b443-f3495c5658ba"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "crossFilter": [],
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    },
+    {
+      "id": "b2941204-b935-40c2-8dfa-914563ea821a",
+      "title": "Vehicles Passed",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 1,
+        "width": 3,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "f11caf1a-8b31-4bcd-8840-db9c3c59ad2f"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": []
+      }
+    },
+    {
+      "id": "31232524-ce28-4640-9aff-32bcfdb92715",
+      "title": "Vehicles Failed",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 11,
+        "y": 1,
+        "width": 3,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "331da6a8-309a-4c4d-ad71-26b453372095"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": null,
+        "colorRulesDisabled": false,
+        "colorRules": []
+      }
+    },
+    {
+      "id": "158b1c05-09fa-4a7f-a02f-f6467c3d688f",
+      "title": "Last Veh Recorded",
+      "visualType": "card",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 14,
+        "y": 1,
+        "width": 3,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "33241fb9-5e47-4794-856d-d8c07149b2a5"
+      },
+      "visualOptions": {
+        "multiStat__textSize": "auto",
+        "multiStat__valueColumn": "LastVehicle",
+        "colorRulesDisabled": false,
+        "colorRules": []
+      }
+    },
+    {
+      "id": "8f348981-f23f-4503-b63e-11f40cc8ed59",
+      "title": "Failures by Type",
+      "visualType": "table",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 17,
+        "y": 1,
+        "width": 6,
+        "height": 3
+      },
+      "queryRef": {
+        "kind": "query",
+        "queryId": "7020817c-a385-488c-8752-358562cda5a5"
+      },
+      "visualOptions": {
+        "table__enableRenderLinks": true,
+        "colorRulesDisabled": true,
+        "crossFilter": [],
+        "crossFilterDisabled": false,
+        "drillthroughDisabled": false,
+        "drillthrough": [],
+        "table__renderLinks": [],
+        "colorRules": []
+      }
+    },
+    {
+      "id": "b6544bc7-fc6b-45ad-a229-bec306fef862",
+      "title": "",
+      "hideTitle": true,
+      "visualType": "designTile",
+      "pageId": "ced83d3c-f341-48f6-9b67-a6ed787c295c",
+      "layout": {
+        "x": 8,
+        "y": 0,
+        "width": 15,
+        "height": 1
+      },
+      "visualOptions": {
+        "designTile__kind": "title",
+        "title__text": "Today's production",
+        "designTile__align": "center",
+        "designTile__bold": true
+      }
+    }
+  ],
+  "baseQueries": [],
+  "parameters": [
+    {
+      "kind": "duration",
+      "id": "98668d8b-185b-4f17-9c72-c93146d77b11",
+      "displayName": "Time range",
+      "description": "",
+      "beginVariableName": "_startTime",
+      "endVariableName": "_endTime",
+      "defaultValue": {
+        "kind": "dynamic",
+        "count": 1,
+        "unit": "hours"
+      },
+      "showOnPages": {
+        "kind": "all"
+      }
+    }
+  ],
+  "dataSources": [
+    {
+      "kind": "kusto-trident",
+      "name": "PlantEH",
+      "clusterUri": "",
+      "databaseArtifactId": "c5084abc-6b38-4f49-b120-d80c33fa95c7",
+      "database": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+      "workspace": "00000000-0000-0000-0000-000000000000",
+      "id": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+    }
+  ],
+  "pages": [
+    {
+      "name": "Overview",
+      "id": "ced83d3c-f341-48f6-9b67-a6ed787c295c"
+    }
+  ],
+  "queries": [
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PlantShiftStatus()\r\n| project Status, Shift, MinutesLeft, PlantLocalTime",
+      "id": "ceb04561-ac28-409f-bdad-46c69de639de",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PlantShiftStatus()\r\n| project Display = strcat(iff(Status == \"On break\", \"Left in break: \", \"Time until next break: \"), MinutesLeft, \" min\")",
+      "id": "9bea9fca-4d74-4a6f-92ac-5c491fe87f1b",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "CurrentValues()\r\n| where OutOfRange\r\n| extend Direction = iff(isnotnull(HighLimit) and ValueNum > HighLimit, \"Above high\", \"Below low\")\r\n| extend Limit = iff(Direction == \"Above high\", HighLimit, LowLimit)\r\n| extend DeviationPct = iff(Limit != 0, round(100.0 * (ValueNum - Limit) / abs(Limit), 1), real(null))\r\n| project Area, AssetName, Tag = DisplayName, Value = round(ValueNum, 2), Unit,\r\n          LowLimit, HighLimit, Direction, DeviationPct, Since = SourceTs, IsStale, ProcessOrder\r\n| order by ProcessOrder asc, Tag asc\r\n| project-away ProcessOrder",
+      "id": "061e4dd6-88e8-41ee-8eff-c1885d590b19",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "CurrentValues()\r\n| where OutOfRange\r\n| count",
+      "id": "44f48e52-39a1-455b-b7bb-61fd50b47c63",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PressLatest()\r\n| extend DataIssue = LastUpdate < ago(10s)\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(), Running = countif(Running),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Running, \"/\", Total, \" running | \", ProcessIssues, \" process issue | \", DataIssues, \" no data\")\r\n| project Status, Detail",
+      "id": "eda76780-8140-44e0-a394-db0a10dd33d2",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PressLatest()\r\n| extend DataIssue = LastUpdate < ago(10s)\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(), Running = countif(Running),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Running, \"/\", Total, \" running | \", ProcessIssues, \" process issue | \", DataIssues, \" no data\")\r\n| project Status, Detail",
+      "id": "b397cdbc-11d3-43bb-a04a-687cefeeaf1b",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "WeldRobotLatest()\r\n| extend DataIssue = LastUpdate < ago(10s)\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(), Faulted = countif(Faulted and not(DataIssue)),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Faulted, \"/\", Total, \" faulted | \", ProcessIssues, \" process issue | \", DataIssues, \" no data\")\r\n| project Status, Detail",
+      "id": "4dfef9b6-82e5-470d-903a-16bdade80536",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "WeldRobotLatest()\r\n| extend DataIssue = LastUpdate < ago(10s)\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(), Faulted = countif(Faulted and not(DataIssue)),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Faulted, \"/\", Total, \" faulted | \", ProcessIssues, \" process issue | \", DataIssues, \" no data\")\r\n| project Status, Detail",
+      "id": "6009af94-8367-4027-99de-ebf2dc77dfae",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PaintBoothLatest()\r\n| extend DataIssue = not(coalesce(Online, false))\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| extend Status = case(ProcessIssue, \"Process issue\", DataIssue, \"Data issue\", \"OK\")\r\n| extend Detail = case(DataIssue,    strcat(\"Offline: \", OfflineReason),\r\n                       ProcessIssue, strcat(\"Out of range: \", strcat_array(OutOfRangeTags, \", \")),\r\n                       strcat(\"Humidity \", round(BoothHumidity, 1), \" %RH | \", iff(Spraying, \"Spraying\", \"Waiting\")))\r\n| project Status, Detail",
+      "id": "9cadac9c-ae91-400b-b09e-65a966833121",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PaintBoothLatest()\r\n| extend DataIssue = not(coalesce(Online, false))\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| extend Status = case(ProcessIssue, \"Process issue\", DataIssue, \"Data issue\", \"OK\")\r\n| extend Detail = case(DataIssue,    strcat(\"Offline: \", OfflineReason),\r\n                       ProcessIssue, strcat(\"Out of range: \", strcat_array(OutOfRangeTags, \", \")),\r\n                       strcat(\"Humidity \", round(BoothHumidity, 1), \" %RH | \", iff(Spraying, \"Spraying\", \"Waiting\")))\r\n| project Status, Detail",
+      "id": "7ddd7828-e92c-4f1a-a526-a4145cac5b76",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "OvenLatest()\r\n| extend DataIssue = not(coalesce(Online, false))\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| extend Status = case(ProcessIssue, \"Process issue\", DataIssue, \"Data issue\", \"OK\")\r\n| extend Detail = case(DataIssue,    strcat(\"Offline: \", OfflineReason),\r\n                       ProcessIssue, strcat(\"Out of range: \", strcat_array(OutOfRangeTags, \", \")),\r\n                       strcat(\"Zone 3 \", round(ZoneTemp3, 1), \" C | \", iff(SetbackMode, \"Setback\", \"Production\")))\r\n| project Status, Detail",
+      "id": "cf1a269c-0a82-4b0d-a8c2-a67296da0019",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "OvenLatest()\r\n| extend DataIssue = not(coalesce(Online, false))\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| extend Status = case(ProcessIssue, \"Process issue\", DataIssue, \"Data issue\", \"OK\")\r\n| extend Detail = case(DataIssue,    strcat(\"Offline: \", OfflineReason),\r\n                       ProcessIssue, strcat(\"Out of range: \", strcat_array(OutOfRangeTags, \", \")),\r\n                       strcat(\"Zone 3 \", round(ZoneTemp3, 1), \" C | \", iff(SetbackMode, \"Setback\", \"Production\")))\r\n| project Status, Detail",
+      "id": "fb7cea7c-3811-4b58-b65c-5cf9f4f249e5",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "AssemblyStationLatest()\r\n| extend DataIssue = not(coalesce(Online, false))\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(),\r\n            Andons = countif(AndonActive and not(DataIssue)),\r\n            OverTakt = countif(OverTakt and not(DataIssue)),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Andons, \" andon | \", OverTakt, \" over takt | \", DataIssues, \"/\", Total, \" offline\")\r\n| project Status, Detail",
+      "id": "7bc492d9-2c58-421b-81b1-11514c5b162c",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "AssemblyStationLatest()\r\n| extend DataIssue = not(coalesce(Online, false))\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(),\r\n            Andons = countif(AndonActive and not(DataIssue)),\r\n            OverTakt = countif(OverTakt and not(DataIssue)),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Andons, \" andon | \", OverTakt, \" over takt | \", DataIssues, \"/\", Total, \" offline\")\r\n| project Status, Detail",
+      "id": "679e5a0c-e95c-4be7-b601-d36179c4eeb8",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "CompressorLatest()\r\n| extend DataIssue = LastUpdate < ago(30s)\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(), Loaded = countif(Loaded),\r\n            HeaderPsi = minif(DischargePressure, not(DataIssue)),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Loaded, \"/\", Total, \" loaded | header \", round(HeaderPsi, 1), \" psi | \", ProcessIssues, \" process issue | \", DataIssues, \" no data\")\r\n| project Status, Detail",
+      "id": "1251011d-0792-45f3-b966-1fa00d698a63",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "CompressorLatest()\r\n| extend DataIssue = LastUpdate < ago(30s)\r\n| extend ProcessIssue = not(DataIssue) and array_length(OutOfRangeTags) > 0\r\n| summarize Total = count(), Loaded = countif(Loaded),\r\n            HeaderPsi = minif(DischargePressure, not(DataIssue)),\r\n            ProcessIssues = countif(ProcessIssue), DataIssues = countif(DataIssue)\r\n| extend Status = case(ProcessIssues > 0, \"Process issue\", DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(Loaded, \"/\", Total, \" loaded | header \", round(HeaderPsi, 1), \" psi | \", ProcessIssues, \" process issue | \", DataIssues, \" no data\")\r\n| project Status, Detail",
+      "id": "615bd9ae-70a1-4813-b15c-f5801ebe9433",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "ChillerLatest()\r\n| extend DataIssue = LastUpdate < ago(30s)\r\n| extend ProcessIssue = not(DataIssue) and (array_length(OutOfRangeTags) > 0 or HighReturnAlarm)\r\n| extend Status = case(ProcessIssue, \"Process issue\", DataIssue, \"Data issue\", \"OK\")\r\n| extend Detail = case(DataIssue,    \"No data\",\r\n                       ProcessIssue, strcat(\"Out of range: \", strcat_array(OutOfRangeTags, \", \")),\r\n                       strcat(iff(Running, \"Running\", \"Stopped\"), \" | supply \", round(SupplyTemp, 1), \" C | dT \", DeltaT, \" C\"))\r\n| project Status, Detail",
+      "id": "88aca9fe-5ad1-4ab4-9b55-2ad9dc32bce5",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "ChillerLatest()\r\n| extend DataIssue = LastUpdate < ago(30s)\r\n| extend ProcessIssue = not(DataIssue) and (array_length(OutOfRangeTags) > 0 or HighReturnAlarm)\r\n| extend Status = case(ProcessIssue, \"Process issue\", DataIssue, \"Data issue\", \"OK\")\r\n| extend Detail = case(DataIssue,    \"No data\",\r\n                       ProcessIssue, strcat(\"Out of range: \", strcat_array(OutOfRangeTags, \", \")),\r\n                       strcat(iff(Running, \"Running\", \"Stopped\"), \" | supply \", round(SupplyTemp, 1), \" C | dT \", DeltaT, \" C\"))\r\n| project Status, Detail",
+      "id": "f97eb054-de92-4e49-a9d6-4af05061ad0f",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PowerMeterLatest()\r\n| extend DataIssue = LastUpdate < ago(30s)\r\n| summarize Total = count(), PlantKW = sumif(ActivePower, not(DataIssue)), DataIssues = countif(DataIssue)\r\n| extend Status = iff(DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(round(PlantKW, 0), \" kW plant load | \", DataIssues, \"/\", Total, \" meters without data\")\r\n| project Status, Detail",
+      "id": "8b239001-4128-4e14-8ec3-a8041dbb58df",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "PowerMeterLatest()\r\n| extend DataIssue = LastUpdate < ago(30s)\r\n| summarize Total = count(), PlantKW = sumif(ActivePower, not(DataIssue)), DataIssues = countif(DataIssue)\r\n| extend Status = iff(DataIssues > 0, \"Data issue\", \"OK\")\r\n| extend Detail = strcat(round(PlantKW, 0), \" kW plant load | \", DataIssues, \"/\", Total, \" meters without data\")\r\n| project Status, Detail",
+      "id": "8f7e92d0-7b37-4d73-bf6a-25beebdfd155",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "AssetDataHealth()\r\n| summarize Total = count(),\r\n            Critical = countif(Severity == \"Critical\"),\r\n            Warning = countif(Severity == \"Warning\")\r\n| extend Status = case(Critical > 0, \"Data issue\", Warning > 0, \"Warning\", \"OK\")\r\n| extend Detail = strcat(Total - Critical, \"/\", Total, \" assets reporting | \", Critical, \" without data | \", Warning, \" with bad readings\")\r\n| project Status, Detail",
+      "id": "be9394c1-0a3c-4c53-b47b-958968bea241",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "OpcEvents\r\n| where ingestion_time() > ago(5m)\r\n| summarize LastReceived = max(ingestion_time()), Messages = count()\r\n| extend SecondsAgo = datetime_diff('second', now(), LastReceived), PerMinute = round(Messages / 5.0, 0)\r\n| extend LastMessage = case(isnull(LastReceived), \"5+ Minutes\",\r\n                            SecondsAgo < 60, strcat(SecondsAgo, \" Seconds\"),\r\n                            strcat(SecondsAgo / 60, \" Minutes\"))\r\n| extend Status = case(isnull(LastReceived) or SecondsAgo > 30, \"Data issue\",\r\n                       SecondsAgo > 10, \"Delayed\",\r\n                       \"OK\")\r\n| extend Detail = strcat(PerMinute, \" msg/min (expected ~120)\")\r\n| project Status, LastMessage, Detail",
+      "id": "7e8fed59-49b9-403a-8349-756d61ede9d3",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "ModbusEvents\r\n| where ingestion_time() > ago(5m)\r\n| summarize LastReceived = max(ingestion_time()), Messages = count(), Timeouts = countif(pollStatus != \"OK\")\r\n| extend SecondsAgo = datetime_diff('second', now(), LastReceived), PerMinute = round(Messages / 5.0, 0)\r\n| extend LastMessage = case(isnull(LastReceived), \"5+ Minutes\",\r\n                            SecondsAgo < 60, strcat(SecondsAgo, \" Seconds\"),\r\n                            strcat(SecondsAgo / 60, \" Minutes\"))\r\n| extend Status = case(isnull(LastReceived) or SecondsAgo > 60, \"Data issue\",\r\n                       SecondsAgo > 15, \"Delayed\",\r\n                       \"OK\")\r\n| extend Detail = strcat(PerMinute, \" msg/min (expected ~108) | \", Timeouts, \" poll timeouts\")\r\n| project Status, LastMessage, Detail",
+      "id": "65082a83-0c4e-49e3-bb37-7cc2418c0804",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "SparkplugEvents\r\n| where ingestion_time() > ago(5m)\r\n| summarize LastReceived = max(ingestion_time()), Messages = count(),\r\n            Deaths = countif(tostring(topic.type) in (\"DDEATH\", \"NDEATH\"))\r\n| extend SecondsAgo = datetime_diff('second', now(), LastReceived), PerMinute = round(Messages / 5.0, 0)\r\n| extend LastMessage = case(isnull(LastReceived), \"5+ Minutes\",\r\n                            SecondsAgo < 60, strcat(SecondsAgo, \" Seconds\"),\r\n                            strcat(SecondsAgo / 60, \" Minutes\"))\r\n| extend Status = case(isnull(LastReceived) or SecondsAgo > 120, \"Data issue\",\r\n                       SecondsAgo > 30, \"Delayed\",\r\n                       \"OK\")\r\n| extend Detail = strcat(PerMinute, \" msg/min | \", Deaths, \" death messages\")\r\n| project Status, LastMessage, Detail",
+      "id": "e95658c2-8609-43f5-abb5-ef5483ef2f34",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "AssetDataHealth()\r\n| where Severity != \"\"\r\n| project Severity, IssueType, Area, AssetName, SourceProtocol, Detail, LastSeen, ProcessOrder\r\n| order by Severity asc, ProcessOrder asc\r\n| project-away ProcessOrder",
+      "id": "78952bdc-fa5e-4212-b443-f3495c5658ba",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "let UtcOffset = -5h;\r\nlet DayStart = startofday(now() + UtcOffset) - UtcOffset;\r\nVehicles\r\n| where CompletedTs >= DayStart and FinalResult == \"PASS\"\r\n| count",
+      "id": "f11caf1a-8b31-4bcd-8840-db9c3c59ad2f",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "let UtcOffset = -5h;\r\nlet DayStart = startofday(now() + UtcOffset) - UtcOffset;\r\nVehicles\r\n| where CompletedTs >= DayStart and FinalResult == \"FAIL\"\r\n| count",
+      "id": "331da6a8-309a-4c4d-ad71-26b453372095",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "Vehicles\r\n| summarize LastCompleted = max(CompletedTs)\r\n| extend MinutesAgo = datetime_diff('minute', now(), LastCompleted)\r\n| extend LastVehicle = strcat(MinutesAgo, \" minutes\")\r\n| project LastVehicle, MinutesAgo, LastCompleted",
+      "id": "33241fb9-5e47-4794-856d-d8c07149b2a5",
+      "usedVariables": []
+    },
+    {
+      "dataSource": {
+        "kind": "inline",
+        "dataSourceId": "4081a306-dd8f-41d4-b738-08dad4ef5372"
+      },
+      "text": "let UtcOffset = -5h;\r\nlet DayStart = startofday(now() + UtcOffset) - UtcOffset;\r\nVehicles\r\n| where CompletedTs >= DayStart and FinalResult == \"FAIL\"\r\n| summarize Vehicles = count() by DefectCode\r\n| order by Vehicles desc",
+      "id": "7020817c-a385-488c-8752-358562cda5a5",
+      "usedVariables": []
+    }
+  ],
+  "embeddedApps": []
+}

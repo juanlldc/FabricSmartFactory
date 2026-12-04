@@ -1,0 +1,16 @@
+{
+  "OperationId": "1538c850-184a-4472-966e-b5d1596268bc",
+  "DisplayName": "Line_contains_Paint_Booth_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "3757820653234460672",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "101979028988205",
+      "AttributeName": "Line"
+    },
+    "SecondColumn": {
+      "EntityId": "124177487595598",
+      "AttributeName": "Line"
+    }
+  }
+}

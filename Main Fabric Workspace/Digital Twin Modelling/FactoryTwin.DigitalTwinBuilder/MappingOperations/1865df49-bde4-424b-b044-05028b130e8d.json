@@ -1,0 +1,45 @@
+{
+  "operationId": "1865df49-bde4-424b-b044-05028b130e8d",
+  "displayName": "AssemblyStation_TwinAssemblyStation1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "17757017697023",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "State",
+        "EntityTypePropertyName": "State"
+      },
+      {
+        "SourceColumn": "AndonActive",
+        "EntityTypePropertyName": "AndonActive"
+      },
+      {
+        "SourceColumn": "GoodCount",
+        "EntityTypePropertyName": "GoodCount"
+      },
+      {
+        "SourceColumn": "RejectCount",
+        "EntityTypePropertyName": "RejectCount"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinAssemblyStation1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

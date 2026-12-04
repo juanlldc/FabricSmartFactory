@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1700" height="890" viewBox="0 0 1700 890">
+<rect x="0.0" y="0.0" width="1700.0" height="890.0" rx="0" ry="0" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="40.0" y="52.0" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#201F1E" text-anchor="start">Contoso Motors Plant 1: assets and protocols</text>
+<text x="40.0" y="78.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#605E5C" text-anchor="start">29 simulated assets in five areas. Colour shows the protocol each asset reports on.</text>
+<rect x="50.0" y="120.0" width="290.0" height="300.0" rx="10" ry="10" fill="#EAF3FB" stroke="#0078D4" stroke-width="1.8"/>
+<text x="66.0" y="150.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#201F1E" text-anchor="start">Press shop</text>
+<text x="66.0" y="170.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Area PressShop, line PressLine1</text>
+<rect x="269.6" y="132.0" width="58.4" height="24.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="298.8" y="148.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OPC UA</text>
+<rect x="380.0" y="120.0" width="430.0" height="300.0" rx="10" ry="10" fill="#EAF3FB" stroke="#0078D4" stroke-width="1.8"/>
+<text x="396.0" y="150.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#201F1E" text-anchor="start">Body shop</text>
+<text x="396.0" y="170.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Area BodyShop, lines WeldCell01 to WeldCell04</text>
+<rect x="739.6" y="132.0" width="58.4" height="24.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="768.8" y="148.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OPC UA</text>
+<rect x="850.0" y="120.0" width="300.0" height="300.0" rx="10" ry="10" fill="#EAF5EA" stroke="#107C10" stroke-width="1.8"/>
+<text x="866.0" y="150.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#201F1E" text-anchor="start">Paint shop</text>
+<text x="866.0" y="170.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Area PaintShop, line PaintLine1</text>
+<rect x="1046.0" y="132.0" width="92.0" height="24.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1092.0" y="148.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Sparkplug B</text>
+<rect x="1330.0" y="120.0" width="320.0" height="300.0" rx="10" ry="10" fill="#EAF5EA" stroke="#107C10" stroke-width="1.8"/>
+<text x="1346.0" y="150.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#201F1E" text-anchor="start">General assembly</text>
+<text x="1346.0" y="170.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Area GeneralAssembly, line GA-Line</text>
+<rect x="1546.0" y="132.0" width="92.0" height="24.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1592.0" y="148.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Sparkplug B</text>
+<rect x="1190.0" y="215.0" width="100.0" height="110.0" rx="10" ry="10" fill="#FAF9F8" stroke="#605E5C" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1240.0" y="255.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="middle">Painted</text>
+<text x="1240.0" y="270.5" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="middle">body buffer</text>
+<text x="1240.0" y="286.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="middle">10 slots</text>
+<text x="1240.0" y="310.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="middle">no sensors</text>
+<rect x="66.0" y="215.0" width="58.0" height="34.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="95.0" y="236.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Press1</text>
+<path d="M 124.0 232.0 L 133.0 232.0" fill="none" stroke="#0078D4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="133.0" y="215.0" width="58.0" height="34.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="162.0" y="236.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Press2</text>
+<path d="M 191.0 232.0 L 200.0 232.0" fill="none" stroke="#0078D4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="200.0" y="215.0" width="58.0" height="34.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="229.0" y="236.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Press3</text>
+<path d="M 258.0 232.0 L 267.0 232.0" fill="none" stroke="#0078D4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="267.0" y="215.0" width="58.0" height="34.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="296.0" y="236.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Press4</text>
+<text x="66.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Tandem stamping presses.</text>
+<text x="66.0" y="295.5" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Tonnage, stroke rate, die,</text>
+<text x="66.0" y="311.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">motor temperature, pressures.</text>
+<rect x="396.0" y="195.0" width="94.0" height="96.0" rx="8" ry="8" fill="#FFFFFF" stroke="#0078D4" stroke-width="1"/>
+<text x="443.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="middle">WeldCell01</text>
+<rect x="404.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="422.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R1</text>
+<rect x="446.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="464.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R2</text>
+<text x="443.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">2 robots</text>
+<path d="M 490.0 243.0 L 500.0 243.0" fill="none" stroke="#0078D4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="500.0" y="195.0" width="94.0" height="96.0" rx="8" ry="8" fill="#FFFFFF" stroke="#0078D4" stroke-width="1"/>
+<text x="547.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="middle">WeldCell02</text>
+<rect x="508.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="526.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R1</text>
+<rect x="550.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="568.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R2</text>
+<text x="547.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">2 robots</text>
+<path d="M 594.0 243.0 L 604.0 243.0" fill="none" stroke="#0078D4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="604.0" y="195.0" width="94.0" height="96.0" rx="8" ry="8" fill="#FFFFFF" stroke="#0078D4" stroke-width="1"/>
+<text x="651.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="middle">WeldCell03</text>
+<rect x="612.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="630.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R1</text>
+<rect x="654.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="672.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R2</text>
+<text x="651.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">2 robots</text>
+<path d="M 698.0 243.0 L 708.0 243.0" fill="none" stroke="#0078D4" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="708.0" y="195.0" width="94.0" height="96.0" rx="8" ry="8" fill="#FFFFFF" stroke="#0078D4" stroke-width="1"/>
+<text x="755.0" y="214.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#201F1E" text-anchor="middle">WeldCell04</text>
+<rect x="716.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="734.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R1</text>
+<rect x="758.0" y="224.0" width="36.0" height="28.0" rx="6" ry="6" fill="#0078D4" stroke="none" stroke-width="1"/>
+<text x="776.0" y="242.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">R2</text>
+<text x="755.0" y="276.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">2 robots</text>
+<text x="396.0" y="316.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Spot-welding robots. AssetId is cell and robot, for example</text>
+<text x="396.0" y="331.5" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">WeldCell03-R1. The VIN is assigned here.</text>
+<rect x="880.0" y="215.0" width="100.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="930.0" y="236.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Booth1</text>
+<rect x="1020.0" y="215.0" width="100.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1070.0" y="236.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Oven1</text>
+<path d="M 980.0 232.0 L 1018.0 232.0" fill="none" stroke="#107C10" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1018.0,232.0 1006.6,226.5 1006.6,237.5" fill="#107C10"/>
+<text x="866.0" y="280.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Paint booth and curing oven.</text>
+<text x="866.0" y="295.5" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Edge node Paint-Edge.</text>
+<text x="866.0" y="311.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Reports a value only when it changes.</text>
+<rect x="1346.0" y="195.0" width="90.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1391.0" y="216.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GA-ST1</text>
+<rect x="1445.0" y="195.0" width="90.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1490.0" y="216.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GA-ST2</text>
+<rect x="1544.0" y="195.0" width="90.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1589.0" y="216.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GA-ST3</text>
+<rect x="1346.0" y="239.0" width="90.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1391.0" y="260.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GA-ST4</text>
+<rect x="1445.0" y="239.0" width="90.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1490.0" y="260.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GA-ST5</text>
+<rect x="1544.0" y="239.0" width="90.0" height="34.0" rx="6" ry="6" fill="#107C10" stroke="none" stroke-width="1"/>
+<text x="1589.0" y="260.3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">GA-ST6</text>
+<text x="1346.0" y="304.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Six stations in sequence. Edge node GA-Edge.</text>
+<text x="1346.0" y="319.5" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">GA-ST6 does final inspection (PASS / FAIL).</text>
+<rect x="62.0" y="368.0" width="266.0" height="38.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="72.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#605E5C" text-anchor="start">MQTT topic</text>
+<text x="72.0" y="398.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">opcua/json/data/Plant1-PressShop</text>
+<rect x="392.0" y="368.0" width="406.0" height="38.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="402.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#605E5C" text-anchor="start">MQTT topic</text>
+<text x="402.0" y="398.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">opcua/json/data/Plant1-BodyShop</text>
+<rect x="862.0" y="368.0" width="276.0" height="38.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="872.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#605E5C" text-anchor="start">MQTT topic</text>
+<text x="872.0" y="398.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">spBv1.0/Plant1/{type}/Paint-Edge/{device}</text>
+<rect x="1342.0" y="368.0" width="296.0" height="38.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="1352.0" y="383.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#605E5C" text-anchor="start">MQTT topic</text>
+<text x="1352.0" y="398.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">spBv1.0/Plant1/{type}/GA-Edge/{device}</text>
+<path d="M 340.0 270.0 L 378.0 270.0" fill="none" stroke="#201F1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="378.0,270.0 365.4,263.9 365.4,276.1" fill="#201F1E"/>
+<path d="M 810.0 270.0 L 848.0 270.0" fill="none" stroke="#201F1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="848.0,270.0 835.4,263.9 835.4,276.1" fill="#201F1E"/>
+<path d="M 1150.0 270.0 L 1188.0 270.0" fill="none" stroke="#201F1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1188.0,270.0 1175.4,263.9 1175.4,276.1" fill="#201F1E"/>
+<path d="M 1290.0 270.0 L 1328.0 270.0" fill="none" stroke="#201F1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1328.0,270.0 1315.4,263.9 1315.4,276.1" fill="#201F1E"/>
+<text x="40.0" y="108.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#605E5C" text-anchor="start">Production flow</text>
+<path d="M 142.0 104.0 L 200.0 104.0" fill="none" stroke="#201F1E" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="200.0,104.0 187.4,97.9 187.4,110.1" fill="#201F1E"/>
+<rect x="50.0" y="610.0" width="1600.0" height="190.0" rx="10" ry="10" fill="#FBEEE6" stroke="#CA5010" stroke-width="1.8"/>
+<text x="66.0" y="640.0" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="bold" fill="#201F1E" text-anchor="start">Utilities</text>
+<text x="66.0" y="660.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Area Utilities. Polled by gateway GW-UTIL-01 every 5 s.</text>
+<rect x="1552.7" y="622.0" width="85.3" height="24.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="1595.4" y="638.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Modbus TCP</text>
+<rect x="470.0" y="678.0" width="340.0" height="62.0" rx="8" ry="8" fill="#FFFFFF" stroke="#CA5010" stroke-width="1"/>
+<text x="480.0" y="694.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#605E5C" text-anchor="start">Compressed air</text>
+<rect x="480.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="530.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Comp01</text>
+<rect x="588.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="638.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Comp02</text>
+<rect x="696.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="746.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Comp03</text>
+<rect x="850.0" y="678.0" width="124.0" height="62.0" rx="8" ry="8" fill="#FFFFFF" stroke="#CA5010" stroke-width="1"/>
+<text x="860.0" y="694.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#605E5C" text-anchor="start">Cooling</text>
+<rect x="860.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="910.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Chiller1</text>
+<rect x="1010.0" y="678.0" width="556.0" height="62.0" rx="8" ry="8" fill="#FFFFFF" stroke="#CA5010" stroke-width="1"/>
+<text x="1020.0" y="694.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="bold" fill="#605E5C" text-anchor="start">Energy metering</text>
+<rect x="1020.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="1070.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PM-Press</text>
+<rect x="1128.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="1178.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PM-BIW</text>
+<rect x="1236.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="1286.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PM-Paint</text>
+<rect x="1344.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="1394.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PM-GA</text>
+<rect x="1452.0" y="702.0" width="100.0" height="30.0" rx="6" ry="6" fill="#CA5010" stroke="none" stroke-width="1"/>
+<text x="1502.0" y="721.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">PM-Utilities</text>
+<rect x="62.0" y="750.0" width="420.0" height="38.0" rx="6" ry="6" fill="#FFFFFF" stroke="#C8C6C4" stroke-width="1"/>
+<text x="72.0" y="765.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" fill="#605E5C" text-anchor="start">MQTT topic</text>
+<text x="72.0" y="780.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="start">modbus/GW-UTIL-01/{unitId}</text>
+<text x="500.0" y="774.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">Raw register values. Names, units and scaling are applied in the Eventhouse.</text>
+<text x="66.0" y="694.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">3 air compressors on one shared header,</text>
+<text x="66.0" y="709.5" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">1 process chiller, 5 power meters.</text>
+<path d="M 640.0 678.0 L 640.0 468.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 155.0 468.0 L 960.0 468.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 155.0 468.0 L 155.0 422.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="155.0,422.0 149.2,434.0 160.8,434.0" fill="#8764B8"/>
+<path d="M 555.0 468.0 L 555.0 422.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="555.0,422.0 549.2,434.0 560.8,434.0" fill="#8764B8"/>
+<path d="M 960.0 468.0 L 960.0 422.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="960.0,422.0 954.2,434.0 965.8,434.0" fill="#8764B8"/>
+<rect x="301.9" y="458.2" width="106.2" height="19.6" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="355.0" y="472.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#8764B8" text-anchor="middle">compressed air</text>
+<path d="M 912.0 678.0 L 912.0 508.0" fill="none" stroke="#038387" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 595.0 508.0 L 1000.0 508.0" fill="none" stroke="#038387" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M 595.0 508.0 L 595.0 422.0" fill="none" stroke="#038387" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="595.0,422.0 589.2,434.0 600.8,434.0" fill="#038387"/>
+<path d="M 1000.0 508.0 L 1000.0 422.0" fill="none" stroke="#038387" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1000.0,422.0 994.2,434.0 1005.8,434.0" fill="#038387"/>
+<rect x="740.3" y="498.2" width="99.5" height="19.6" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="790.0" y="512.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#038387" text-anchor="middle">cooling water</text>
+<path d="M 1288.0 678.0 L 1288.0 548.0" fill="none" stroke="#986F0B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 235.0 548.0 L 1530.0 548.0" fill="none" stroke="#986F0B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 235.0 548.0 L 235.0 422.0" fill="none" stroke="#986F0B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="235.0,422.0 229.2,434.0 240.8,434.0" fill="#986F0B"/>
+<path d="M 635.0 548.0 L 635.0 422.0" fill="none" stroke="#986F0B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="635.0,422.0 629.2,434.0 640.8,434.0" fill="#986F0B"/>
+<path d="M 1040.0 548.0 L 1040.0 422.0" fill="none" stroke="#986F0B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="1040.0,422.0 1034.2,434.0 1045.8,434.0" fill="#986F0B"/>
+<path d="M 1530.0 548.0 L 1530.0 422.0" fill="none" stroke="#986F0B" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="1530.0,422.0 1524.2,434.0 1535.8,434.0" fill="#986F0B"/>
+<rect x="1036.3" y="538.2" width="247.5" height="19.6" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="1160.0" y="552.1" font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" fill="#986F0B" text-anchor="middle">energy metering, one meter per area</text>
+<text x="50.0" y="846.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#605E5C" text-anchor="start">Protocols</text>
+<rect x="130.0" y="834.0" width="16.0" height="16.0" rx="3" ry="3" fill="#0078D4" stroke="none" stroke-width="1.2"/>
+<text x="154.0" y="846.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#201F1E" text-anchor="start">OPC UA PubSub JSON, every 1 s</text>
+<rect x="374.4" y="834.0" width="16.0" height="16.0" rx="3" ry="3" fill="#107C10" stroke="none" stroke-width="1.2"/>
+<text x="398.4" y="846.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#201F1E" text-anchor="start">Sparkplug B as Ignition JSON, on change</text>
+<rect x="682.5" y="834.0" width="16.0" height="16.0" rx="3" ry="3" fill="#CA5010" stroke="none" stroke-width="1.2"/>
+<text x="706.5" y="846.0" font-family="Arial, Helvetica, sans-serif" font-size="12" fill="#201F1E" text-anchor="start">Modbus TCP raw registers, every 5 s</text>
+<text x="50.0" y="876.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#605E5C" text-anchor="start">In the Sparkplug topics, {type} is NBIRTH, DBIRTH, DDATA or DDEATH. PM-Utilities measures the utilities area itself.</text>
+</svg>

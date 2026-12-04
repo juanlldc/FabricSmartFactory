@@ -1,0 +1,40 @@
+{
+  "Id": "101979028988205",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Line",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "6683297643771002880",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6683297643771002881",
+      "Name": "NodeId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6683297643771002882",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6683297643771002883",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "6683297643771002884",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": []
+}

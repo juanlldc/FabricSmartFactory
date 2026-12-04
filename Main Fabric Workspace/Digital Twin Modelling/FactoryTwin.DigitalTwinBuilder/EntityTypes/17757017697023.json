@@ -1,0 +1,83 @@
+{
+  "Id": "17757017697023",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "AssemblyStation",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "1163723911792099328",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099329",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099330",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099331",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099332",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099333",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099334",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "1163723911792099328",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099329",
+      "Name": "State",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099330",
+      "Name": "AndonActive",
+      "ValueType": "Bool",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099331",
+      "Name": "GoodCount",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "1163723911792099332",
+      "Name": "RejectCount",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ]
+}

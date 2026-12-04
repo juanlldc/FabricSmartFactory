@@ -1,0 +1,101 @@
+{
+  "operationId": "a07e034e-863d-4995-a2f8-74f24a269def",
+  "displayName": "Weld_Robot_TwinWeldRobot1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "4729296379258",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "Axis1TorqueAvg",
+        "EntityTypePropertyName": "Axis1TorqueAvg"
+      },
+      {
+        "SourceColumn": "Axis2GearboxTempAvg",
+        "EntityTypePropertyName": "Axis2GearboxTempAvg"
+      },
+      {
+        "SourceColumn": "Axis2TorqueAvg",
+        "EntityTypePropertyName": "Axis2TorqueAvg"
+      },
+      {
+        "SourceColumn": "Axis3GearboxTempAvg",
+        "EntityTypePropertyName": "Axis3GearboxTempAvg"
+      },
+      {
+        "SourceColumn": "Axis3TorqueAvg",
+        "EntityTypePropertyName": "Axis3TorqueAvg"
+      },
+      {
+        "SourceColumn": "Axis4TorqueAvg",
+        "EntityTypePropertyName": "Axis4TorqueAvg"
+      },
+      {
+        "SourceColumn": "Axis5TorqueAvg",
+        "EntityTypePropertyName": "Axis5TorqueAvg"
+      },
+      {
+        "SourceColumn": "Axis6TorqueAvg",
+        "EntityTypePropertyName": "Axis6TorqueAvg"
+      },
+      {
+        "SourceColumn": "WeldCurrentAvg",
+        "EntityTypePropertyName": "WeldCurrentAvg"
+      },
+      {
+        "SourceColumn": "WeldCurrentMax",
+        "EntityTypePropertyName": "WeldCurrentMax"
+      },
+      {
+        "SourceColumn": "WeldCurrentMin",
+        "EntityTypePropertyName": "WeldCurrentMin"
+      },
+      {
+        "SourceColumn": "WeldVoltageAvg",
+        "EntityTypePropertyName": "WeldVoltageAvg"
+      },
+      {
+        "SourceColumn": "WeldTimeAvg",
+        "EntityTypePropertyName": "WeldTimeAvg"
+      },
+      {
+        "SourceColumn": "CycleTimeAvg",
+        "EntityTypePropertyName": "CycleTimeAvg"
+      },
+      {
+        "SourceColumn": "WeldsSinceDressMax",
+        "EntityTypePropertyName": "WeldsSinceDressMax"
+      },
+      {
+        "SourceColumn": "TipDressCount",
+        "EntityTypePropertyName": "TipDressCount"
+      },
+      {
+        "SourceColumn": "FaultCodeMax",
+        "EntityTypePropertyName": "FaultCodeMax"
+      },
+      {
+        "SourceColumn": "ProgramId",
+        "EntityTypePropertyName": "ProgramId"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinWeldRobot1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

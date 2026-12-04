@@ -1,0 +1,223 @@
+[
+  {
+    "name": "Vehicles",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/Vehicles",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "VehiclePassage",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/VehiclePassage",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinWeldRobot1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinWeldRobot1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinPress1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinPress1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinPowerMeter1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinPowerMeter1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinPaintBooth1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinPaintBooth1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinOven1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinOven1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinCompressor1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinCompressor1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinChiller1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinChiller1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TwinAssemblyStation1m",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TwinAssemblyStation1m",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "TagMetadata",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/TagMetadata",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "PlantHierarchy",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/PlantHierarchy",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "AssetSupplies",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/AssetSupplies",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "Assets",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/Assets",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "AssetLocation",
+    "path": "/Tables/dbo",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/AssetLocation",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "Vehicles",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/Vehicles",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  },
+  {
+    "name": "VehiclePassage",
+    "path": "/Files",
+    "target": {
+      "type": "OneLake",
+      "oneLake": {
+        "path": "Tables/VehiclePassage",
+        "itemId": "64aa7e32-356e-817f-4dcf-53fb25a7e1ef",
+        "workspaceId": "00000000-0000-0000-0000-000000000000",
+        "artifactType": "KustoDatabase"
+      }
+    }
+  }
+]

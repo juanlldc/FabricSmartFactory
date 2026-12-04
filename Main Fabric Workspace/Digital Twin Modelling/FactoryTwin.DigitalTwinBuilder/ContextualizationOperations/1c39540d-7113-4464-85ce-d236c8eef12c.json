@@ -1,0 +1,16 @@
+{
+  "OperationId": "1c39540d-7113-4464-85ce-d236c8eef12c",
+  "DisplayName": "Site_contains_Area_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "7124909586924401664",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "18916993703184",
+      "AttributeName": "Site"
+    },
+    "SecondColumn": {
+      "EntityId": "135940186961302",
+      "AttributeName": "Site"
+    }
+  }
+}

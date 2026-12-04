@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1010" viewBox="0 0 1740 1010">
+<rect x="0.0" y="0.0" width="1740.0" height="1010.0" rx="0" ry="0" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="40.0" y="52.0" font-family="Arial, Helvetica, sans-serif" font-size="26" font-weight="bold" fill="#201F1E" text-anchor="start">Eventhouse PlantEH: tables, views and functions</text>
+<text x="40.0" y="78.0" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#605E5C" text-anchor="start">Medallion layers inside the KQL database, plus the dimension and twin tables that sit beside them.</text>
+<rect x="60.0" y="114.0" width="6.0" height="34.0" rx="2" ry="2" fill="#A0522D" stroke="none" stroke-width="1.2"/>
+<text x="76.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#201F1E" text-anchor="start">BRONZE</text>
+<text x="76.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Raw messages, as received</text>
+<rect x="480.0" y="114.0" width="6.0" height="34.0" rx="2" ry="2" fill="#7A7A7A" stroke="none" stroke-width="1.2"/>
+<text x="496.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#201F1E" text-anchor="start">SILVER</text>
+<text x="496.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Typed, one row per reading</text>
+<rect x="910.0" y="114.0" width="6.0" height="34.0" rx="2" ry="2" fill="#C19C00" stroke="none" stroke-width="1.2"/>
+<text x="926.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#201F1E" text-anchor="start">GOLD: materialized views</text>
+<text x="926.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Kept up to date as data arrives</text>
+<rect x="1330.0" y="114.0" width="6.0" height="34.0" rx="2" ry="2" fill="#0078D4" stroke="none" stroke-width="1.2"/>
+<text x="1346.0" y="130.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#201F1E" text-anchor="start">GOLD: functions</text>
+<text x="1346.0" y="146.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">Computed when queried</text>
+<rect x="60.0" y="200.0" width="270.0" height="64.0" rx="6" ry="6" fill="#F4E3D3" stroke="#A0522D" stroke-width="1.6"/>
+<text x="74.0" y="225.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">SparkplugEvents</text>
+<text x="74.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">topic, payload (nested JSON)</text>
+<rect x="60.0" y="300.0" width="270.0" height="64.0" rx="6" ry="6" fill="#F4E3D3" stroke="#A0522D" stroke-width="1.6"/>
+<text x="74.0" y="325.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">OpcUaEvents</text>
+<text x="74.0" y="344.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">one row per publisher message</text>
+<rect x="60.0" y="400.0" width="270.0" height="64.0" rx="6" ry="6" fill="#F4E3D3" stroke="#A0522D" stroke-width="1.6"/>
+<text x="74.0" y="425.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">ModbusEvents</text>
+<text x="74.0" y="444.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">one row per gateway poll</text>
+<path d="M 20.0 232.0 L 58.0 232.0" fill="none" stroke="#201F1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="58.0,232.0 46.0,226.2 46.0,237.8" fill="#201F1E"/>
+<path d="M 20.0 332.0 L 58.0 332.0" fill="none" stroke="#201F1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="58.0,332.0 46.0,326.2 46.0,337.8" fill="#201F1E"/>
+<path d="M 20.0 432.0 L 58.0 432.0" fill="none" stroke="#201F1E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="58.0,432.0 46.0,426.2 46.0,437.8" fill="#201F1E"/>
+<text x="20.0" y="484.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">from the Eventstream, one destination per protocol</text>
+<rect x="480.0" y="200.0" width="280.0" height="264.0" rx="6" ry="6" fill="#ECECEC" stroke="#7A7A7A" stroke-width="1.8"/>
+<text x="494.0" y="228.0" font-family="Consolas, 'Courier New', monospace" font-size="14" font-weight="bold" fill="#201F1E" text-anchor="start">PlantTelemetry</text>
+<text x="494.0" y="252.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">One row per asset, tag and reading,</text>
+<text x="494.0" y="266.9" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">the same shape for all three protocols.</text>
+<text x="494.0" y="296.0" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#201F1E" text-anchor="start">SourceTs, MsgTs</text>
+<text x="494.0" y="312.0" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#201F1E" text-anchor="start">Site, Area, Line</text>
+<text x="494.0" y="328.0" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#201F1E" text-anchor="start">AssetId, AssetType</text>
+<text x="494.0" y="344.0" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#201F1E" text-anchor="start">Tag, ValueNum, ValueStr</text>
+<text x="494.0" y="360.0" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#201F1E" text-anchor="start">StatusCode, StatusSymbol</text>
+<text x="494.0" y="376.0" font-family="Consolas, 'Courier New', monospace" font-size="11" fill="#201F1E" text-anchor="start">SourceProtocol</text>
+<text x="494.0" y="408.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">About 15 million rows a day.</text>
+<text x="494.0" y="430.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">Read directly by the Operations agent.</text>
+<path d="M 330.0 232.0 L 478.0 232.0" fill="none" stroke="#7A7A7A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="478.0,232.0 466.0,226.2 466.0,237.8" fill="#7A7A7A"/>
+<rect x="348.6" y="223.1" width="112.8" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="405.0" y="235.8" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="middle">ParseSparkplug()</text>
+<path d="M 330.0 332.0 L 478.0 332.0" fill="none" stroke="#7A7A7A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="478.0,332.0 466.0,326.2 466.0,337.8" fill="#7A7A7A"/>
+<rect x="361.2" y="323.1" width="87.6" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="405.0" y="335.8" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="middle">ParseOpcUa()</text>
+<path d="M 330.0 432.0 L 478.0 432.0" fill="none" stroke="#7A7A7A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="478.0,432.0 466.0,426.2 466.0,437.8" fill="#7A7A7A"/>
+<rect x="358.1" y="423.1" width="93.9" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="405.0" y="435.8" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="middle">ParseModbus()</text>
+<text x="340.0" y="484.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">update policy</text>
+<rect x="910.0" y="200.0" width="290.0" height="64.0" rx="6" ry="6" fill="#FFF4CE" stroke="#C19C00" stroke-width="1.6"/>
+<rect x="914.0" y="204.0" width="282.0" height="56.0" rx="4" ry="4" fill="none" stroke="#C19C00" stroke-width="0.9"/>
+<text x="924.0" y="225.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">SparkplugDeviceState</text>
+<text x="924.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">latest birth or death per device</text>
+<rect x="910.0" y="290.0" width="290.0" height="64.0" rx="6" ry="6" fill="#FFF4CE" stroke="#C19C00" stroke-width="1.6"/>
+<rect x="914.0" y="294.0" width="282.0" height="56.0" rx="4" ry="4" fill="none" stroke="#C19C00" stroke-width="0.9"/>
+<text x="924.0" y="315.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">LatestTagValue</text>
+<text x="924.0" y="334.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">latest reading per asset and tag</text>
+<rect x="910.0" y="380.0" width="290.0" height="64.0" rx="6" ry="6" fill="#FFF4CE" stroke="#C19C00" stroke-width="1.6"/>
+<rect x="914.0" y="384.0" width="282.0" height="56.0" rx="4" ry="4" fill="none" stroke="#C19C00" stroke-width="0.9"/>
+<text x="924.0" y="405.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">TagStats1m</text>
+<text x="924.0" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">avg, min, max per minute</text>
+<rect x="910.0" y="470.0" width="290.0" height="64.0" rx="6" ry="6" fill="#FFF4CE" stroke="#C19C00" stroke-width="1.6"/>
+<rect x="914.0" y="474.0" width="282.0" height="56.0" rx="4" ry="4" fill="none" stroke="#C19C00" stroke-width="0.9"/>
+<text x="924.0" y="495.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">TagStats1h</text>
+<text x="924.0" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">avg, min, max per hour</text>
+<path d="M 760.0 322.0 L 835.0 322.0 L 835.0 322.0 L 908.0 322.0" fill="none" stroke="#C19C00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="908.0,322.0 896.0,316.2 896.0,327.8" fill="#C19C00"/>
+<path d="M 760.0 412.0 L 835.0 412.0 L 835.0 412.0 L 908.0 412.0" fill="none" stroke="#C19C00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="908.0,412.0 896.0,406.2 896.0,417.8" fill="#C19C00"/>
+<path d="M 760.0 444.0 L 835.0 444.0 L 835.0 502.0 L 908.0 502.0" fill="none" stroke="#C19C00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="908.0,502.0 896.0,496.2 896.0,507.8" fill="#C19C00"/>
+<path d="M 195.0 200.0 L 195.0 176.0 L 870.0 176.0 L 870.0 232.0 L 908.0 232.0" fill="none" stroke="#C19C00" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="908.0,232.0 896.0,226.2 896.0,237.8" fill="#C19C00"/>
+<rect x="473.3" y="167.1" width="173.4" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="560.0" y="179.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">birth and death messages only</text>
+<rect x="1330.0" y="200.0" width="320.0" height="64.0" rx="16" ry="16" fill="#E5F1FB" stroke="#0078D4" stroke-width="1.6"/>
+<text x="1344.0" y="225.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">SparkplugDeviceStatus()</text>
+<text x="1344.0" y="244.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">device online or offline, and why</text>
+<rect x="1330.0" y="290.0" width="320.0" height="64.0" rx="16" ry="16" fill="#E5F1FB" stroke="#0078D4" stroke-width="1.6"/>
+<text x="1344.0" y="315.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">CurrentValues()</text>
+<text x="1344.0" y="334.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">every tag with unit, limits, flags</text>
+<rect x="1330.0" y="380.0" width="320.0" height="64.0" rx="16" ry="16" fill="#E5F1FB" stroke="#0078D4" stroke-width="1.6"/>
+<text x="1344.0" y="405.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">&lt;AssetType&gt;Latest()  x 8</text>
+<text x="1344.0" y="424.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">one row per machine, e.g. PressLatest()</text>
+<rect x="1330.0" y="470.0" width="320.0" height="64.0" rx="16" ry="16" fill="#E5F1FB" stroke="#0078D4" stroke-width="1.6"/>
+<text x="1344.0" y="495.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">AssetDataHealth()</text>
+<text x="1344.0" y="514.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">is each asset reporting</text>
+<rect x="1330.0" y="560.0" width="320.0" height="64.0" rx="16" ry="16" fill="#E5F1FB" stroke="#0078D4" stroke-width="1.6"/>
+<text x="1344.0" y="585.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">PlantShiftStatus()</text>
+<text x="1344.0" y="604.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">current shift and planned breaks</text>
+<path d="M 1200.0 232.0 L 1328.0 232.0" fill="none" stroke="#0078D4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1328.0,232.0 1316.0,226.2 1316.0,237.8" fill="#0078D4"/>
+<path d="M 1200.0 322.0 L 1265.0 322.0 L 1265.0 322.0 L 1328.0 322.0" fill="none" stroke="#0078D4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1328.0,322.0 1316.0,316.2 1316.0,327.8" fill="#0078D4"/>
+<path d="M 1200.0 322.0 L 1265.0 322.0 L 1265.0 412.0 L 1328.0 412.0" fill="none" stroke="#0078D4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1328.0,412.0 1316.0,406.2 1316.0,417.8" fill="#0078D4"/>
+<path d="M 1200.0 322.0 L 1265.0 322.0 L 1265.0 502.0 L 1328.0 502.0" fill="none" stroke="#0078D4" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1328.0,502.0 1316.0,496.2 1316.0,507.8" fill="#0078D4"/>
+<text x="1330.0" y="650.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">Read by the Real-Time Dashboard, the Data agent</text>
+<text x="1330.0" y="665.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">and the semantic model. The two TagStats views</text>
+<text x="1330.0" y="680.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">are queried directly for trends.</text>
+<rect x="60.0" y="714.0" width="760.0" height="190.0" rx="10" ry="10" fill="#F7FCF7" stroke="#107C10" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="76.0" y="738.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">TWIN TABLES</text>
+<text x="176.0" y="738.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">appended every 5 minutes by the twin load pipeline, 1-minute resolution</text>
+<rect x="90.0" y="770.0" width="250.0" height="64.0" rx="6" ry="6" fill="#DFF6DD" stroke="#107C10" stroke-width="1.2"/>
+<rect x="85.0" y="765.0" width="250.0" height="64.0" rx="6" ry="6" fill="#DFF6DD" stroke="#107C10" stroke-width="1.2"/>
+<rect x="80.0" y="760.0" width="250.0" height="64.0" rx="6" ry="6" fill="#DFF6DD" stroke="#107C10" stroke-width="1.6"/>
+<text x="94.0" y="785.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">Twin&lt;AssetType&gt;1m  x 8</text>
+<text x="94.0" y="804.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">e.g. TwinPress1m</text>
+<rect x="268.0" y="751.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="296.0" y="764.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<rect x="366.0" y="760.0" width="206.0" height="64.0" rx="6" ry="6" fill="#DFF6DD" stroke="#107C10" stroke-width="1.6"/>
+<text x="380.0" y="785.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">VehiclePassage</text>
+<text x="380.0" y="804.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">one vehicle at one asset</text>
+<rect x="510.0" y="751.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="538.0" y="764.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<rect x="608.0" y="760.0" width="196.0" height="64.0" rx="6" ry="6" fill="#DFF6DD" stroke="#107C10" stroke-width="1.6"/>
+<text x="622.0" y="785.0" font-family="Consolas, 'Courier New', monospace" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">Vehicles</text>
+<text x="622.0" y="804.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="start">finished vehicles, result</text>
+<rect x="742.0" y="751.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="770.0" y="764.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<path d="M 572.0 792.0 L 606.0 792.0" fill="none" stroke="#107C10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="606.0,792.0 594.0,786.2 594.0,797.8" fill="#107C10"/>
+<text x="76.0" y="864.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">Each table has a &lt;Table&gt;_Next() function that returns the rows not loaded yet.</text>
+<path d="M 620.0 464.0 L 620.0 712.0" fill="none" stroke="#107C10" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="620.0,712.0 625.8,700.0 614.2,700.0" fill="#107C10"/>
+<rect x="538.4" y="631.1" width="163.2" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="620.0" y="643.8" font-family="Consolas, 'Courier New', monospace" font-size="10.5" fill="#201F1E" text-anchor="middle">pipeline: .set-or-append</text>
+<rect x="850.0" y="714.0" width="392.0" height="190.0" rx="10" ry="10" fill="#FAF7FD" stroke="#8764B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="866.0" y="738.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">RELATIONSHIP TABLES</text>
+<text x="866.0" y="754.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">derived from Assets, for the digital twin</text>
+<rect x="866.0" y="780.0" width="116.0" height="48.0" rx="6" ry="6" fill="#F1E9F7" stroke="#8764B8" stroke-width="1.6"/>
+<text x="880.0" y="808.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="start">PlantHierarchy</text>
+<rect x="920.0" y="771.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="948.0" y="784.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<rect x="990.0" y="780.0" width="116.0" height="48.0" rx="6" ry="6" fill="#F1E9F7" stroke="#8764B8" stroke-width="1.6"/>
+<text x="1004.0" y="808.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="start">AssetLocation</text>
+<rect x="1044.0" y="771.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="1072.0" y="784.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<rect x="1114.0" y="780.0" width="116.0" height="48.0" rx="6" ry="6" fill="#F1E9F7" stroke="#8764B8" stroke-width="1.6"/>
+<text x="1128.0" y="808.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="start">AssetSupplies</text>
+<rect x="1168.0" y="771.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="1196.0" y="784.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<text x="866.0" y="864.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">Site, area and line nodes, and what each utility supplies.</text>
+<rect x="1272.0" y="714.0" width="388.0" height="190.0" rx="10" ry="10" fill="#FAF7FD" stroke="#8764B8" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="1288.0" y="738.0" font-family="Arial, Helvetica, sans-serif" font-size="12.5" font-weight="bold" fill="#201F1E" text-anchor="start">DIMENSIONS</text>
+<text x="1288.0" y="754.0" font-family="Arial, Helvetica, sans-serif" font-size="11" fill="#605E5C" text-anchor="start">small reference tables, replaced as a whole</text>
+<rect x="1288.0" y="780.0" width="92.0" height="48.0" rx="6" ry="6" fill="#F1E9F7" stroke="#8764B8" stroke-width="1.6"/>
+<text x="1302.0" y="808.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="start">Assets</text>
+<rect x="1318.0" y="771.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="1346.0" y="784.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<rect x="1390.0" y="780.0" width="122.0" height="48.0" rx="6" ry="6" fill="#F1E9F7" stroke="#8764B8" stroke-width="1.6"/>
+<text x="1404.0" y="808.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="start">TagMetadata</text>
+<rect x="1450.0" y="771.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="1478.0" y="784.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<rect x="1522.0" y="780.0" width="126.0" height="48.0" rx="6" ry="6" fill="#F1E9F7" stroke="#8764B8" stroke-width="1.6"/>
+<text x="1536.0" y="808.0" font-family="Consolas, 'Courier New', monospace" font-size="10.5" font-weight="bold" fill="#201F1E" text-anchor="start">ShiftSchedule</text>
+<text x="1288.0" y="864.0" font-family="Arial, Helvetica, sans-serif" font-size="10.5" font-style="italic" fill="#605E5C" text-anchor="start">Units, limits and names are joined at query time.</text>
+<path d="M 1288.0 804.0 L 1244.0 804.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<polygon points="1244.0,804.0 1256.0,809.8 1256.0,798.2" fill="#8764B8"/>
+<path d="M 1600.0 714.0 L 1600.0 736.0 L 1695.0 736.0 L 1695.0 232.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<path d="M 1695.0 232.0 L 1652.0 232.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="1652.0,232.0 1664.0,237.8 1664.0,226.2" fill="#8764B8"/>
+<path d="M 1695.0 322.0 L 1652.0 322.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="1652.0,322.0 1664.0,327.8 1664.0,316.2" fill="#8764B8"/>
+<path d="M 1695.0 412.0 L 1652.0 412.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="1652.0,412.0 1664.0,417.8 1664.0,406.2" fill="#8764B8"/>
+<path d="M 1695.0 502.0 L 1652.0 502.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="1652.0,502.0 1664.0,507.8 1664.0,496.2" fill="#8764B8"/>
+<path d="M 1695.0 592.0 L 1652.0 592.0" fill="none" stroke="#8764B8" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="6 4"/>
+<polygon points="1652.0,592.0 1664.0,597.8 1664.0,586.2" fill="#8764B8"/>
+<rect x="1672.3" y="681.1" width="45.4" height="17.8" rx="4" ry="4" fill="#FFFFFF" stroke="none" stroke-width="1.2"/>
+<text x="1695.0" y="693.8" font-family="Arial, Helvetica, sans-serif" font-size="10.5" fill="#605E5C" text-anchor="middle">lookup</text>
+<text x="60.0" y="962.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#605E5C" text-anchor="start">Shapes</text>
+<rect x="130.0" y="948.0" width="30.0" height="20.0" rx="4" ry="4" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.4"/>
+<text x="168.0" y="962.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#201F1E" text-anchor="start">table</text>
+<rect x="230.0" y="948.0" width="30.0" height="20.0" rx="4" ry="4" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.4"/>
+<rect x="233.0" y="951.0" width="24.0" height="14.0" rx="3" ry="3" fill="none" stroke="#605E5C" stroke-width="0.9"/>
+<text x="268.0" y="962.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#201F1E" text-anchor="start">materialized view</text>
+<rect x="400.0" y="948.0" width="30.0" height="20.0" rx="10" ry="10" fill="#FFFFFF" stroke="#605E5C" stroke-width="1.4"/>
+<text x="438.0" y="962.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#201F1E" text-anchor="start">function</text>
+<rect x="520.0" y="949.0" width="56.0" height="18.0" rx="9" ry="9" fill="#038387" stroke="none" stroke-width="1.2"/>
+<text x="548.0" y="962.0" font-family="Arial, Helvetica, sans-serif" font-size="9.5" font-weight="bold" fill="#FFFFFF" text-anchor="middle">OneLake</text>
+<text x="586.0" y="962.0" font-family="Arial, Helvetica, sans-serif" font-size="11.5" fill="#201F1E" text-anchor="start">available in OneLake and shortcut into the twin's source Lakehouse</text>
+</svg>

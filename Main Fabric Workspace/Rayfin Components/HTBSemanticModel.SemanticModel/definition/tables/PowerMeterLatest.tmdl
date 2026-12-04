@@ -1,0 +1,145 @@
+table PowerMeterLatest
+	lineageTag: bd09f123-896c-41c8-9202-8ce24b1b0b6a
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 125468eb-f50b-4d4d-a21e-bfa06a32bfd3
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 32334483-e3c5-41a0-a9e0-e9c1d21487ea
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b9807cfd-fa59-4e34-b14b-fb7798e6bc95
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: cefa0ff9-7590-4082-a61c-5eca891b0f09
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: 3d21e15c-1a1f-460f-b992-c4989d1b98b8
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column ActivePower
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 47aa7c48-dc9b-47f5-b259-fdc39f02a086
+		summarizeBy: sum
+		sourceColumn: ActivePower
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column EnergyKWh
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 08fe632c-7ad8-4380-ae8d-ab66846668e0
+		summarizeBy: sum
+		sourceColumn: EnergyKWh
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Limits
+		dataType: string
+		lineageTag: 246a8b87-9e42-43c4-bb10-147b81681a47
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: e80f9d75-81aa-4a70-8ec1-04e208e43663
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: eeef965f-78e3-4ab2-928a-7ca908baee56
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 83dca69d-97ea-4043-b538-e0c76dd1cfcc
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 10634ea1-ffcf-4799-afbf-1488b37e1fcb
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Supplies
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 37555d73-090e-4dc9-ab34-ecf899e27cc5
+		summarizeBy: none
+		sourceColumn: Supplies
+
+		annotation SummarizationSetBy = Automatic
+
+	column PlantSharePct
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 1ed72807-b19c-4a1c-8594-4a8efa67f84f
+		summarizeBy: sum
+		sourceColumn: PlantSharePct
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition PowerMeterLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    PowerMeterLatest1 = Source{[Name="PowerMeterLatest"]}[Data]
+				in
+				    PowerMeterLatest1
+
+	annotation PBI_ResultType = Table
+

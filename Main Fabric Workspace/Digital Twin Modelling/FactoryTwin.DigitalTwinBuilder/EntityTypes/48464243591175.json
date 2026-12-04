@@ -1,0 +1,40 @@
+{
+  "Id": "48464243591175",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "UtilitySupply",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "3176152667991244800",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3176152667991244801",
+      "Name": "SuppliedAreaId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3176152667991244802",
+      "Name": "SupplyType",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3176152667991244803",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "3176152667991244804",
+      "Name": "SupplierAssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": []
+}

@@ -1,0 +1,95 @@
+{
+  "Id": "124177487595598",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "Paint_Booth",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "8138095827065110528",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110529",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110530",
+      "Name": "Site",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110531",
+      "Name": "Area",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110532",
+      "Name": "Line",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110533",
+      "Name": "Supplies",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110534",
+      "Name": "ProcessOrder",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": [
+    {
+      "Id": "8138095827065110528",
+      "Name": "Timestamp",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110529",
+      "Name": "BoothTempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110530",
+      "Name": "BoothHumidityAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110531",
+      "Name": "BoothHumidityMax",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110532",
+      "Name": "AirflowVelocityAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110533",
+      "Name": "DownDraftPressureAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "8138095827065110534",
+      "Name": "PaintFlowRateAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    }
+  ]
+}

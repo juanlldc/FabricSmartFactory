@@ -1,0 +1,22 @@
+{
+  "queryset": {
+    "version": "1.0.0",
+    "dataSources": [
+      {
+        "id": "269aae59-8a5b-45e9-877a-4d51d90d1954",
+        "clusterUri": "https://eventhouse.example.invalid",
+        "type": "Fabric",
+        "databaseItemId": "c5084abc-6b38-4f49-b120-d80c33fa95c7"
+      }
+    ],
+    "tabs": [
+      {
+        "id": "65a272ed-f89c-4782-9daf-9431c33cb507",
+        "content": ".create table RawOpcUa (data: dynamic)\n.create table RawSparkplug (data: dynamic)\n.create table RawModbus (data: dynamic)\n\n.create table RawOpcUa ingestion json mapping 'RawMap' '[{\"column\":\"data\",\"Properties\":{\"Path\":\"$\"}}]'\n.create table RawSparkplug ingestion json mapping 'RawMap' '[{\"column\":\"data\",\"Properties\":{\"Path\":\"$\"}}]'\n.create table RawModbus ingestion json mapping 'RawMap' '[{\"column\":\"data\",\"Properties\":{\"Path\":\"$\"}}]'\n",
+        "title": "Tab",
+        "dataSourceId": "269aae59-8a5b-45e9-877a-4d51d90d1954"
+      }
+    ],
+    "querysetType": "Embedded"
+  }
+}

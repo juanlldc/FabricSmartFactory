@@ -1,0 +1,45 @@
+{
+  "operationId": "9b5e979a-0f6b-474b-8cf2-2945ac485cfa",
+  "displayName": "Chiller_TwinChiller1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "116368224289707",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "SupplyTempAvg",
+        "EntityTypePropertyName": "SupplyTempAvg"
+      },
+      {
+        "SourceColumn": "ReturnTempAvg",
+        "EntityTypePropertyName": "ReturnTempAvg"
+      },
+      {
+        "SourceColumn": "SupplyTempMax",
+        "EntityTypePropertyName": "SupplyTempMax"
+      },
+      {
+        "SourceColumn": "StatusWord",
+        "EntityTypePropertyName": "StatusWord"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinChiller1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

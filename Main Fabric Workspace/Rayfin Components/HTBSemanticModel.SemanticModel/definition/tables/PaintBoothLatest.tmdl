@@ -1,0 +1,206 @@
+table PaintBoothLatest
+	lineageTag: 31546365-8f8c-481b-9316-d6c144bf90df
+
+	column Site
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 11101588-accd-4759-8b32-8424d92d4657
+		summarizeBy: none
+		sourceColumn: Site
+
+		annotation SummarizationSetBy = Automatic
+
+	column Area
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d4e0bbae-2453-4d9a-9a35-f861343aacd6
+		summarizeBy: none
+		sourceColumn: Area
+
+		annotation SummarizationSetBy = Automatic
+
+	column Line
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 687170bf-6bfb-49f8-b865-d6a34362dcca
+		summarizeBy: none
+		sourceColumn: Line
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetId
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: b858c931-bfd0-46d6-b023-e1b3d31e95da
+		summarizeBy: none
+		sourceColumn: AssetId
+
+		annotation SummarizationSetBy = Automatic
+
+	column LastUpdate
+		dataType: dateTime
+		formatString: General Date
+		sourceProviderType: datetimeoffset
+		lineageTag: 85868174-cdfa-4829-848c-6d4d9e477fc4
+		summarizeBy: none
+		sourceColumn: LastUpdate
+
+		annotation SummarizationSetBy = Automatic
+
+	column BoothTemp
+		dataType: double
+		sourceProviderType: double
+		lineageTag: ac009196-0475-4ac4-b45d-915cdffdd792
+		summarizeBy: sum
+		sourceColumn: BoothTemp
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column BoothHumidity
+		dataType: double
+		sourceProviderType: double
+		lineageTag: cd9fe05e-39e5-4841-98bd-610cf5e3dadc
+		summarizeBy: sum
+		sourceColumn: BoothHumidity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column AirflowVelocity
+		dataType: double
+		sourceProviderType: double
+		lineageTag: d181db83-4b02-441d-8745-68804ecf0bc4
+		summarizeBy: sum
+		sourceColumn: AirflowVelocity
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column DownDraftPressure
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 00a954bd-023b-4c0a-ab34-ac5fbfc6cb65
+		summarizeBy: sum
+		sourceColumn: DownDraftPressure
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column PaintFlowRate
+		dataType: double
+		sourceProviderType: double
+		lineageTag: 7875ba6a-55fd-4210-a9bb-6b34d6da8da9
+		summarizeBy: sum
+		sourceColumn: PaintFlowRate
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column CurrentVIN
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: a8334089-886f-4135-86c5-423dc06621b2
+		summarizeBy: none
+		sourceColumn: CurrentVIN
+
+		annotation SummarizationSetBy = Automatic
+
+	column HumidityRisk
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: bc1c95e5-5c8d-4454-a46f-88d878adda9c
+		summarizeBy: none
+		sourceColumn: HumidityRisk
+
+		annotation SummarizationSetBy = Automatic
+
+	column Limits
+		dataType: string
+		lineageTag: 40d70daa-f3a3-4235-ae32-45735dbc8a2c
+		summarizeBy: none
+		sourceColumn: Limits
+
+		annotation SummarizationSetBy = Automatic
+
+	column OutOfRangeTags
+		dataType: string
+		lineageTag: f00eaaa4-9bb0-49d5-a808-073f591766bd
+		summarizeBy: none
+		sourceColumn: OutOfRangeTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column BadTags
+		dataType: string
+		lineageTag: c1cbfe96-5e90-49dd-bc0d-8212e33424de
+		summarizeBy: none
+		sourceColumn: BadTags
+
+		annotation SummarizationSetBy = Automatic
+
+	column Spraying
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: e27977d7-66bb-438b-ad64-06626052feb7
+		summarizeBy: none
+		sourceColumn: Spraying
+
+		annotation SummarizationSetBy = Automatic
+
+	column AssetName
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: 859ebbc5-dd6b-4aff-b829-bef40d9be5d3
+		summarizeBy: none
+		sourceColumn: AssetName
+
+		annotation SummarizationSetBy = Automatic
+
+	column ProcessOrder
+		dataType: int64
+		formatString: 0
+		sourceProviderType: int
+		lineageTag: 968329fe-1cfa-4192-b442-b17e2cb0f645
+		summarizeBy: sum
+		sourceColumn: ProcessOrder
+
+		annotation SummarizationSetBy = Automatic
+
+	column Online
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		sourceProviderType: bit
+		lineageTag: 8ae9ca02-b03c-4460-b922-63b36813ecc7
+		summarizeBy: none
+		sourceColumn: Online
+
+		annotation SummarizationSetBy = Automatic
+
+	column OfflineReason
+		dataType: string
+		sourceProviderType: nvarchar(max)
+		lineageTag: d64131aa-7c0f-437c-9b7c-d317e6d6e3cf
+		summarizeBy: none
+		sourceColumn: OfflineReason
+
+		annotation SummarizationSetBy = Automatic
+
+	partition PaintBoothLatest = m
+		mode: directQuery
+		source =
+				let
+				    Source = AzureDataExplorer.Contents("https://eventhouse.example.invalid", "PlantEH"),
+				    PaintBoothLatest1 = Source{[Name="PaintBoothLatest"]}[Data]
+				in
+				    PaintBoothLatest1
+
+	annotation PBI_ResultType = Table
+

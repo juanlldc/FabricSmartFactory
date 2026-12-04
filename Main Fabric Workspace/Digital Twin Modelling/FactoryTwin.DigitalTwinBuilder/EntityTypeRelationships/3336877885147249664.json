@@ -1,0 +1,8 @@
+{
+  "Id": "3336877885147249664",
+  "Namespace": "usertypes",
+  "RelationshipCardinality": "OneToMany",
+  "Name": "supplies",
+  "FirstEntityTypeId": "116368224289707",
+  "SecondEntityTypeId": "48464243591175"
+}

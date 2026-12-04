@@ -1,0 +1,88 @@
+{
+  "Id": "4035505183543",
+  "Namespace": "usertypes",
+  "BaseEntityTypeId": "1",
+  "Name": "VehiclePassage",
+  "IsLocked": false,
+  "Properties": [
+    {
+      "Id": "264470867708674048",
+      "Name": "DisplayName",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674049",
+      "Name": "AssetId",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674050",
+      "Name": "AssetType",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674051",
+      "Name": "EnterTs",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674052",
+      "Name": "ExitTs",
+      "ValueType": "DateTime",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674053",
+      "Name": "DurationSec",
+      "ValueType": "BigInt",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674054",
+      "Name": "OvenZone3TempAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674055",
+      "Name": "WeldCurrentAvg",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674056",
+      "Name": "TorqueAngle",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674057",
+      "Name": "TorqueNm",
+      "ValueType": "Double",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674058",
+      "Name": "TorqueResult",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674059",
+      "Name": "EnterTsText",
+      "ValueType": "String",
+      "IsLocked": false
+    },
+    {
+      "Id": "264470867708674060",
+      "Name": "ExitTsText",
+      "ValueType": "String",
+      "IsLocked": false
+    }
+  ],
+  "TimeseriesProperties": []
+}

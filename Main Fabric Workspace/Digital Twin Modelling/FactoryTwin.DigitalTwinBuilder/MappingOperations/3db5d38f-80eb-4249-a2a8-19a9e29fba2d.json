@@ -1,0 +1,65 @@
+{
+  "operationId": "3db5d38f-80eb-4249-a2a8-19a9e29fba2d",
+  "displayName": "Compressor_TwinCompressor1m_TimeSeries",
+  "operationType": "Mapping",
+  "entityTypeId": "51701436439277",
+  "mappingOperationProperties": {
+    "MappingType": "TimeSeries",
+    "MappedProperties": [
+      {
+        "SourceColumn": "Ts",
+        "EntityTypePropertyName": "Timestamp"
+      },
+      {
+        "SourceColumn": "DischargePressureAvg",
+        "EntityTypePropertyName": "DischargePressureAvg"
+      },
+      {
+        "SourceColumn": "DischargePressureMin",
+        "EntityTypePropertyName": "DischargePressureMin"
+      },
+      {
+        "SourceColumn": "MotorCurrentAvg",
+        "EntityTypePropertyName": "MotorCurrentAvg"
+      },
+      {
+        "SourceColumn": "LoadPctAvg",
+        "EntityTypePropertyName": "LoadPctAvg"
+      },
+      {
+        "SourceColumn": "LoadPctMax",
+        "EntityTypePropertyName": "LoadPctMax"
+      },
+      {
+        "SourceColumn": "DischargeTempAvg",
+        "EntityTypePropertyName": "DischargeTempAvg"
+      },
+      {
+        "SourceColumn": "DischargeTempMax",
+        "EntityTypePropertyName": "DischargeTempMax"
+      },
+      {
+        "SourceColumn": "RunHours",
+        "EntityTypePropertyName": "RunHours"
+      },
+      {
+        "SourceColumn": "FaultWordMax",
+        "EntityTypePropertyName": "FaultWordMax"
+      }
+    ],
+    "ProcessingType": "Incremental",
+    "EntityInstanceIdSchema": [],
+    "TimeseriesEntityLinkProperties": {
+      "EntityProperty": "AssetId",
+      "TimeseriesProperty": "AssetId"
+    }
+  },
+  "sourceTableProperties": {
+    "SourceType": "LakehouseTables",
+    "WorkspaceId": "00000000-0000-0000-0000-000000000000",
+    "ItemId": "6cae806c-dba2-b284-406f-0a84a9a92635",
+    "SourceTableName": "TwinCompressor1m",
+    "SourceSchema": "dbo"
+  },
+  "filters": null
+}

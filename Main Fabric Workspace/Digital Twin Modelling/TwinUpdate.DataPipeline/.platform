@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "DataPipeline",
+    "displayName": "TwinUpdate"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "491f8d22-0039-856d-469b-0aa61820e539"
+  }
+}

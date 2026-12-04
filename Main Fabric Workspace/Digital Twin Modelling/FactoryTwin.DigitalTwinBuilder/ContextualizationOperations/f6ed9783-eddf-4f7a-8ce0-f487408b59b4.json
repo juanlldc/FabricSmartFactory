@@ -1,0 +1,16 @@
+{
+  "OperationId": "f6ed9783-eddf-4f7a-8ce0-f487408b59b4",
+  "DisplayName": "Line_contains_Weld_Robot_Contextualization",
+  "OperationType": "Contextualization",
+  "EntityTypeRelationshipId": "6951902476300638208",
+  "JoinColumns": {
+    "FirstColumn": {
+      "EntityId": "101979028988205",
+      "AttributeName": "Line"
+    },
+    "SecondColumn": {
+      "EntityId": "4729296379258",
+      "AttributeName": "Line"
+    }
+  }
+}
